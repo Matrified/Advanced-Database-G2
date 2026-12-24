@@ -1,0 +1,70 @@
+-- 03_queries_template.sql
+-- Storage-engine comparison (Task 4.8). fact_order_line_col is replaced by the driver script.
+-- Same schema, same real rows (1,458,161) in all three tables.
+-- Run: scripts/etl/04_bench_storage.py
+
+\echo ===Q1 aggregation: monthly revenue report===
+===Q1 aggregation: monthly revenue report===
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT year_month,
+       COUNT(*) AS order_lines,
+       SUM(quantity) AS units,
+       CAST(SUM(gross_amount) AS NUMERIC(18,2)) AS revenue_cny
+FROM fact_order_line_col
+GROUP BY year_month
+ORDER BY year_month;
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=34.35..34.35 rows=200 width=40) (actual time=46.467..46.467 rows=13 loops=1)
+   ->  Vector Sort  (cost=33.85..34.35 rows=200 width=40) (actual time=46.456..46.456 rows=13 loops=1)
+         Sort Key: year_month
+         Sort Method: quicksort  Memory: 3kB
+         ->  Vector Hash Aggregate  (cost=23.21..26.21 rows=200 width=40) (actual time=46.237..46.238 rows=13 loops=1)
+               Group By Key: year_month
+               ->  CStore Scan on fact_order_line_col  (cost=0.00..11.20 rows=1201 width=16) (actual time=0.069..9.204 rows=1458161 loops=1)
+ Total runtime: 47.186 ms
+(8 rows)
+
+
+\echo ===Q2 selective columns with filter: high-value lines in Nov 2018===
+===Q2 selective columns with filter: high-value lines in Nov 2018===
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT date_key, user_key, item_key, gross_amount
+FROM fact_order_line_col
+WHERE year_month = 201811
+  AND gross_amount >= 5000
+ORDER BY gross_amount DESC
+LIMIT 100;
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=17.22..17.22 rows=2 width=20) (actual time=30.956..30.957 rows=100 loops=1)
+   ->  Vector Limit  (cost=17.22..17.22 rows=2 width=20) (actual time=30.932..30.933 rows=100 loops=1)
+         ->  Vector Sort  (cost=17.22..17.22 rows=2 width=20) (actual time=30.929..30.929 rows=100 loops=1)
+               Sort Key: gross_amount DESC
+               Sort Method: top-N heapsort  Memory: 12kB
+               ->  CStore Scan on fact_order_line_col  (cost=0.00..17.21 rows=2 width=20) (actual time=0.178..30.455 rows=1305 loops=1)
+                     Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+                     Rows Removed by Filter: 1456856
+ Total runtime: 31.617 ms
+(9 rows)
+
+
+\echo ===Q3 full scan with multiple aggregations: annual BI summary===
+===Q3 full scan with multiple aggregations: annual BI summary===
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT COUNT(*) AS total_lines,
+       SUM(quantity) AS total_units,
+       CAST(AVG(CAST(quantity AS DOUBLE PRECISION)) AS NUMERIC(18,2)) AS avg_units,
+       MAX(unit_price) AS max_price,
+       MIN(unit_price) AS min_price,
+       CAST(SUM(gross_amount) AS NUMERIC(18,2)) AS total_gross_amount,
+       CAST(AVG(gross_amount) AS NUMERIC(18,2)) AS avg_gross_amount
+FROM fact_order_line_col;
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=35.25..35.25 rows=1 width=124) (actual time=69.928..69.930 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=35.23..35.25 rows=1 width=124) (actual time=69.924..69.925 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..11.20 rows=1201 width=20) (actual time=0.073..10.626 rows=1458161 loops=1)
+ Total runtime: 70.728 ms
+(4 rows)
+

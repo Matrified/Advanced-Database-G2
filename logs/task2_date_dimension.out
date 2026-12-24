@@ -1,0 +1,103 @@
+-- 01_date_dimension_checks.sql
+-- Task 2.3 date dimension evidence: holiday list, holiday distribution by quarter,
+-- and holiday vs ordinary weekday transaction volume.
+-- 1. Required query: all holiday rows in dim_date (31 rows, China public holidays)
+SELECT date_key, full_date, day_name, quarter, holiday_name
+FROM dim_date
+WHERE is_holiday = TRUE
+ORDER BY full_date;
+ date_key |      full_date      | day_name  | quarter |         holiday_name          
+----------+---------------------+-----------+---------+-------------------------------
+ 20180218 | 2018-02-18 00:00:00 | Sunday    |       1 | Spring Festival (春节)
+ 20180219 | 2018-02-19 00:00:00 | Monday    |       1 | Spring Festival (春节)
+ 20180220 | 2018-02-20 00:00:00 | Tuesday   |       1 | Spring Festival (春节)
+ 20180221 | 2018-02-21 00:00:00 | Wednesday |       1 | Spring Festival (春节)
+ 20180405 | 2018-04-05 00:00:00 | Thursday  |       2 | Qingming Festival (清明节)
+ 20180406 | 2018-04-06 00:00:00 | Friday    |       2 | Qingming Festival (清明节)
+ 20180407 | 2018-04-07 00:00:00 | Saturday  |       2 | Qingming Festival (清明节)
+ 20180429 | 2018-04-29 00:00:00 | Sunday    |       2 | Labour Day (劳动节)
+ 20180430 | 2018-04-30 00:00:00 | Monday    |       2 | Labour Day (劳动节)
+ 20180501 | 2018-05-01 00:00:00 | Tuesday   |       2 | Labour Day (劳动节)
+ 20180616 | 2018-06-16 00:00:00 | Saturday  |       2 | Dragon Boat Festival (端午节)
+ 20180617 | 2018-06-17 00:00:00 | Sunday    |       2 | Dragon Boat Festival (端午节)
+ 20180618 | 2018-06-18 00:00:00 | Monday    |       2 | Dragon Boat Festival (端午节)
+ 20180922 | 2018-09-22 00:00:00 | Saturday  |       3 | Mid-Autumn Festival (中秋节)
+ 20180923 | 2018-09-23 00:00:00 | Sunday    |       3 | Mid-Autumn Festival (中秋节)
+ 20180924 | 2018-09-24 00:00:00 | Monday    |       3 | Mid-Autumn Festival (中秋节)
+ 20181001 | 2018-10-01 00:00:00 | Monday    |       4 | National Day (国庆节)
+ 20181002 | 2018-10-02 00:00:00 | Tuesday   |       4 | National Day (国庆节)
+ 20181003 | 2018-10-03 00:00:00 | Wednesday |       4 | National Day (国庆节)
+ 20181004 | 2018-10-04 00:00:00 | Thursday  |       4 | National Day (国庆节)
+ 20181005 | 2018-10-05 00:00:00 | Friday    |       4 | National Day (国庆节)
+ 20181006 | 2018-10-06 00:00:00 | Saturday  |       4 | National Day (国庆节)
+ 20181007 | 2018-10-07 00:00:00 | Sunday    |       4 | National Day (国庆节)
+ 20190101 | 2019-01-01 00:00:00 | Tuesday   |       1 | New Year's Day (元旦)
+ 20190204 | 2019-02-04 00:00:00 | Monday    |       1 | Spring Festival (春节)
+ 20190205 | 2019-02-05 00:00:00 | Tuesday   |       1 | Spring Festival (春节)
+ 20190206 | 2019-02-06 00:00:00 | Wednesday |       1 | Spring Festival (春节)
+ 20190207 | 2019-02-07 00:00:00 | Thursday  |       1 | Spring Festival (春节)
+ 20190208 | 2019-02-08 00:00:00 | Friday    |       1 | Spring Festival (春节)
+ 20190209 | 2019-02-09 00:00:00 | Saturday  |       1 | Spring Festival (春节)
+ 20190210 | 2019-02-10 00:00:00 | Sunday    |       1 | Spring Festival (春节)
+(31 rows)
+
+-- 2. Holiday distribution by quarter
+SELECT 'Q' || CAST(quarter AS VARCHAR) AS quarter, COUNT(*) AS holiday_dates
+FROM dim_date
+WHERE is_holiday = TRUE
+GROUP BY quarter
+ORDER BY quarter;
+ quarter | holiday_dates 
+---------+---------------
+ Q1      |            12
+ Q2      |             9
+ Q3      |             3
+ Q4      |             7
+(4 rows)
+
+-- 3. Transaction volume by day type (holiday / ordinary weekday / weekend)
+--    Uses real order rows only. Lines per day = order lines / calendar days in that type.
+SELECT CASE WHEN d.is_holiday THEN 'Holiday'
+            WHEN d.is_weekend THEN 'Weekend'
+            ELSE 'Ordinary weekday' END AS day_type,
+       COUNT(DISTINCT d.full_date) AS calendar_days,
+       COUNT(*) AS order_lines,
+       ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT d.full_date), 1) AS order_lines_per_day
+FROM fact_order_line f
+JOIN dim_date d ON d.date_key = f.date_key
+GROUP BY 1
+ORDER BY 3 DESC;
+     day_type     | calendar_days | order_lines | order_lines_per_day 
+------------------+---------------+-------------+---------------------
+ Ordinary weekday |           241 |      964862 |              4003.6
+ Weekend          |            94 |      387207 |              4119.2
+ Holiday          |            31 |      106092 |              3422.3
+(3 rows)
+
+-- 4. Average daily units and lines per holiday date (top 10 busiest holiday dates)
+WITH day_agg AS (
+    SELECT f.date_key, d.full_date, d.holiday_name,
+           COUNT(*) AS order_lines, SUM(f.quantity) AS units
+    FROM fact_order_line f
+    JOIN dim_date d ON d.date_key = f.date_key
+    WHERE d.is_holiday = TRUE
+    GROUP BY f.date_key, d.full_date, d.holiday_name
+)
+SELECT full_date, holiday_name, order_lines, units
+FROM day_agg
+ORDER BY order_lines DESC
+LIMIT 10;
+      full_date      |         holiday_name          | order_lines | units 
+---------------------+-------------------------------+-------------+-------
+ 2018-06-18 00:00:00 | Dragon Boat Festival (端午节) |       17664 | 26554
+ 2018-06-16 00:00:00 | Dragon Boat Festival (端午节) |        6543 |  9936
+ 2018-06-17 00:00:00 | Dragon Boat Festival (端午节) |        5634 |  8460
+ 2019-01-01 00:00:00 | New Year's Day (元旦)         |        4985 |  6786
+ 2018-10-07 00:00:00 | National Day (国庆节)         |        4162 |  6024
+ 2018-09-22 00:00:00 | Mid-Autumn Festival (中秋节)  |        3809 |  5652
+ 2018-10-01 00:00:00 | National Day (国庆节)         |        3799 |  5534
+ 2018-10-06 00:00:00 | National Day (国庆节)         |        3652 |  4787
+ 2018-09-24 00:00:00 | Mid-Autumn Festival (中秋节)  |        3526 |  5376
+ 2019-02-10 00:00:00 | Spring Festival (春节)        |        3421 |  4863
+(10 rows)
+

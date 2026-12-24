@@ -1,0 +1,25 @@
+-- 06_use_view.sql
+-- Use the manager view: November 2018 top categories.
+SELECT year_month, month_name, category, order_lines, units, revenue_cny, buyers
+FROM vw_monthly_category_revenue
+WHERE year_month = 201811
+ORDER BY revenue_cny DESC
+LIMIT 5;
+ year_month | month_name |  category  | order_lines | units | revenue_cny | buyers 
+------------+------------+------------+-------------+-------+-------------+--------
+     201811 | November   | 家用电器   |        9415 | 10434 | 11974338.31 |   6578
+     201811 | November   | 电脑、办公 |       10806 | 16775 |  6643046.86 |   5173
+     201811 | November   | 手机通讯   |        6335 |  7097 |  4208295.32 |   4445
+     201811 | November   | 食品饮料   |       40212 | 76424 |  3112087.58 |   8969
+     201811 | November   | 母婴       |       11884 | 18465 |  2551569.02 |   4389
+(5 rows)
+
+-- The comment that documents the view
+SELECT c.relname AS view_name, d.description
+FROM pg_class c JOIN pg_description d ON c.oid = d.objoid
+WHERE c.relname = 'vw_monthly_category_revenue' AND d.objsubid = 0;
+          view_name          |                                                                                       description                                                                                       
+-----------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ vw_monthly_category_revenue | Business question answered: which top-level product categories earn the most revenue each month, from how many buyers and order lines? Used by the category manager for monthly review.
+(1 row)
+

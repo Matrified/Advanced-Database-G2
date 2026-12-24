@@ -1,0 +1,68 @@
+-- 02_complex_query.sql  (Task 4.4 Complex query)
+-- Manager question: "In Q4 2018 (the National Day week and the November-December peak),
+-- which top-level categories should we invest in, watch, or review?"
+-- 5 tables joined, WHERE filter, CASE creates three action segments.
+SELECT c.cid1_name                                             AS category,
+       COUNT(*)                                                AS order_lines,
+       SUM(f.quantity)                                         AS units,
+       ROUND(SUM(f.gross_amount), 2)                           AS revenue_cny,
+       COUNT(DISTINCT f.user_key)                              AS buyers,
+       ROUND(AVG(i.listed_price), 2)                           AS avg_listed_price,
+       CASE
+           WHEN SUM(f.gross_amount) >= 5000000 AND AVG(i.listed_price) >= 150 THEN 'Invest - expand range'
+           WHEN SUM(f.gross_amount) >= 1500000 THEN 'Monitor - keep stock'
+           ELSE 'Review - low value'
+       END                                                     AS action_segment
+FROM fact_order_line f
+JOIN dim_date     d ON f.date_key  = d.date_key
+JOIN dim_user     u ON f.user_key  = u.user_key
+JOIN dim_item     i ON f.item_key  = i.item_key
+JOIN dim_category c ON i.category_key = c.category_key
+WHERE d.year = 2018
+  AND d.quarter = 4
+  AND c.category_key <> 0
+  AND i.listed_price IS NOT NULL
+GROUP BY c.cid1_name
+ORDER BY revenue_cny DESC;
+     category      | order_lines | units  | revenue_cny | buyers | avg_listed_price |    action_segment     
+-------------------+-------------+--------+-------------+--------+------------------+-----------------------
+ 家用电器          |       22854 |  26450 | 25332802.36 |  13967 |          1044.34 | Invest - expand range
+ 电脑、办公        |       26607 |  40545 | 14388421.47 |  10659 |           494.06 | Invest - expand range
+ 手机通讯          |       16123 |  18035 |  9873318.71 |   9878 |           598.56 | Invest - expand range
+ 食品饮料          |       96321 | 176758 |  7363184.56 |  15783 |            47.78 | Monitor - keep stock
+ 母婴              |       29071 |  43306 |  6080678.55 |   7608 |           145.28 | Monitor - keep stock
+ 服饰内衣          |       20133 |  23962 |  4824857.03 |   8163 |           221.54 | Monitor - keep stock
+ 家装建材          |       10369 |  32409 |  4733341.55 |   4380 |           336.86 | Monitor - keep stock
+ 运动户外          |       10614 |  14297 |  3851379.54 |   5823 |           343.49 | Monitor - keep stock
+ 数码              |        7565 |   9140 |  3828488.26 |   5400 |           469.52 | Monitor - keep stock
+ 医药保健          |       15924 |  24204 |  3400262.12 |   8409 |           161.20 | Monitor - keep stock
+ 美妆护肤          |       18206 |  23263 |  3384894.33 |   7859 |           158.50 | Monitor - keep stock
+ 家具              |        2694 |   3618 |  2879772.45 |   1898 |          1005.91 | Monitor - keep stock
+ 酒类              |        4566 |   7303 |  2672765.13 |   2201 |           414.59 | Monitor - keep stock
+ 家庭清洁/纸品     |       27904 |  47469 |  2588940.54 |   9669 |            61.25 | Monitor - keep stock
+ 个人护理          |       27483 |  48595 |  2380638.38 |   9710 |            59.82 | Monitor - keep stock
+ 厨具              |       11945 |  16492 |  1725872.69 |   6341 |           124.39 | Monitor - keep stock
+ 家纺              |        5625 |   8062 |  1696047.47 |   3298 |           265.84 | Monitor - keep stock
+ 汽车用品          |        9393 |  12152 |  1689648.37 |   4374 |           148.37 | Monitor - keep stock
+ 生鲜              |       18073 |  31042 |  1654545.80 |   3872 |            62.03 | Monitor - keep stock
+ 图书              |       21623 |  26974 |  1477619.86 |   5325 |            54.73 | Review - low value
+ 鞋靴              |        4479 |   4795 |  1244913.58 |   2889 |           269.44 | Review - low value
+ 家居日用          |        8040 |  12462 |   983585.22 |   4424 |            97.18 | Review - low value
+ 玩具乐器          |        4985 |   5792 |   955919.78 |   2716 |           185.31 | Review - low value
+ 礼品              |        3384 |   6514 |   933524.94 |   2355 |           251.88 | Review - low value
+ 钟表              |         938 |    950 |   909254.50 |    813 |           968.45 | Review - low value
+ 箱包皮具          |        2801 |   3010 |   824243.92 |   2243 |           287.78 | Review - low value
+ 珠宝首饰          |        1259 |   1505 |   769943.69 |    818 |           593.15 | Review - low value
+ 宠物生活          |        4876 |   7814 |   703612.01 |   1595 |           112.31 | Review - low value
+ 二手商品          |         196 |    228 |   386380.72 |    166 |          1953.28 | Review - low value
+ 处方药            |        1240 |   4247 |   373046.66 |    758 |           134.94 | Review - low value
+ 农资园艺          |        1331 |   2270 |    54866.98 |    502 |            28.93 | Review - low value
+ 教育培训          |          32 |     37 |    41418.84 |     26 |          1292.78 | Review - low value
+ 文娱              |         289 |    792 |    25725.90 |    138 |            83.06 | Review - low value
+ 邮币              |         205 |    339 |    20482.28 |     56 |            82.79 | Review - low value
+ 工业品            |          86 |    177 |    18069.13 |     64 |           172.96 | Review - low value
+ 本地生活/旅游出行 |           2 |      2 |     1485.00 |      2 |           742.50 | Review - low value
+ 影视              |           2 |      2 |      373.00 |      2 |           186.50 | Review - low value
+ 整车              |           3 |      3 |        3.00 |      1 |             1.00 | Review - low value
+(38 rows)
+

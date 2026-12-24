@@ -1,0 +1,70 @@
+-- 03_queries_template.sql
+-- Storage-engine comparison (Task 4.8). fact_order_line_mot is replaced by the driver script.
+-- Same schema, same real rows (1,458,161) in all three tables.
+-- Run: scripts/etl/04_bench_storage.py
+
+\echo ===Q1 aggregation: monthly revenue report===
+===Q1 aggregation: monthly revenue report===
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT year_month,
+       COUNT(*) AS order_lines,
+       SUM(quantity) AS units,
+       CAST(SUM(gross_amount) AS NUMERIC(18,2)) AS revenue_cny
+FROM fact_order_line_mot
+GROUP BY year_month
+ORDER BY year_month;
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=160408.35..160408.85 rows=200 width=40) (actual time=424.888..424.890 rows=13 loops=1)
+   Sort Key: year_month
+   Sort Method: quicksort  Memory: 26kB
+   ->  HashAggregate  (cost=160397.71..160400.71 rows=200 width=40) (actual time=424.850..424.864 rows=13 loops=1)
+         Group By Key: year_month
+         ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=16) (actual time=0.090..173.360 rows=1458161 loops=1)
+               ->  Memory Engine returned rows: 1458161
+ Total runtime: 425.445 ms
+(8 rows)
+
+
+\echo ===Q2 selective columns with filter: high-value lines in Nov 2018===
+===Q2 selective columns with filter: high-value lines in Nov 2018===
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT date_key, user_key, item_key, gross_amount
+FROM fact_order_line_mot
+WHERE year_month = 201811
+  AND gross_amount >= 5000
+ORDER BY gross_amount DESC
+LIMIT 100;
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=145908.97..145909.22 rows=100 width=20) (actual time=187.502..187.518 rows=100 loops=1)
+   ->  Sort  (cost=145908.97..145915.05 rows=2430 width=20) (actual time=187.500..187.509 rows=100 loops=1)
+         Sort Key: gross_amount DESC
+         Sort Method: top-N heapsort  Memory: 40kB
+         ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=2430 width=20) (actual time=0.287..186.766 rows=1305 loops=1)
+               Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+               Rows Removed by Filter: 1456856
+               ->  Memory Engine returned rows: 1458161
+ Total runtime: 187.586 ms
+(9 rows)
+
+
+\echo ===Q3 full scan with multiple aggregations: annual BI summary===
+===Q3 full scan with multiple aggregations: annual BI summary===
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT COUNT(*) AS total_lines,
+       SUM(quantity) AS total_units,
+       CAST(AVG(CAST(quantity AS DOUBLE PRECISION)) AS NUMERIC(18,2)) AS avg_units,
+       MAX(unit_price) AS max_price,
+       MIN(unit_price) AS min_price,
+       CAST(SUM(gross_amount) AS NUMERIC(18,2)) AS total_gross_amount,
+       CAST(AVG(gross_amount) AS NUMERIC(18,2)) AS avg_gross_amount
+FROM fact_order_line_mot;
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=174979.33..174979.35 rows=1 width=124) (actual time=805.311..805.311 rows=1 loops=1)
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=20) (actual time=0.014..194.493 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 806.342 ms
+(4 rows)
+

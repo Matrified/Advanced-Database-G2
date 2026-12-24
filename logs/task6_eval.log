@@ -1,0 +1,37 @@
+questions with gold article in corpus: 2477 of 2477
+vector plan uses HNSW: True
+evaluated 20
+evaluated 40
+evaluated 60
+evaluated 80
+evaluated 100
+{
+  "questions_evaluated": 100,
+  "seed": 42,
+  "top_k": 10,
+  "corpus_documents": 645,
+  "vector": {
+    "recall5": 0.95,
+    "mrr": 0.8903,
+    "ndcg10": 0.6658,
+    "ms": 3.51
+  },
+  "bm25": {
+    "recall5": 0.93,
+    "mrr": 0.8004,
+    "ndcg10": 0.5544,
+    "ms": 1.64
+  },
+  "metric_defs": {
+    "recall5": "share of questions with a gold-title chunk in top 5",
+    "mrr": "mean reciprocal rank of the first gold-title chunk (top 10)",
+    "ndcg10": "binary NDCG@10 divided by the ideal DCG (ideal list = min(gold-article chunks, 10) relevant chunks)",
+    "ms": "mean query time in milliseconds (embedding excluded for vector)"
+  }
+}
+vector Recall@5 misses: 5
+MISS: where was the last world cup tournament held | gold: FIFA World Cup hosts | vector top1: 2002 FIFA World Cup | bm25 recall5: 1
+MISS: where were the last 4 world cups held | gold: FIFA World Cup hosts | vector top1: England–Germany football rivalry | bm25 recall5: 1
+MISS: who is the actor who plays david budd | gold: Richard Madden | vector top1: David Bailie | bm25 recall5: 0
+MISS: who played harry in the amazing spider man 2 | gold: Dane DeHaan | vector top1: Spider-Man in film | bm25 recall5: 0
+MISS: who plays allison clark on grey's anatomy | gold: Liza Weil | vector top1: Jessica Capshaw | bm25 recall5: 1

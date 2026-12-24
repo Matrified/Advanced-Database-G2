@@ -1,0 +1,23 @@
+documents: 645
+chunks: 17628
+inserted 2048/17628  (15s)
+inserted 4096/17628  (29s)
+inserted 6144/17628  (44s)
+inserted 8192/17628  (57s)
+inserted 10240/17628  (73s)
+inserted 12288/17628  (87s)
+inserted 14336/17628  (102s)
+inserted 16384/17628  (118s)
+inserted total: 17628 seconds: 126.6
+db count, titles, docs: (17628, 645, 645)
+Traceback (most recent call last):
+  File "C:\Users\hadia\Desktop\CLASSWORK\2630  (Current Classwork)\Advanced Database\Assignment 1\scripts\rag\02_build_vector_table.py", line 135, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hadia\Desktop\CLASSWORK\2630  (Current Classwork)\Advanced Database\Assignment 1\scripts\rag\02_build_vector_table.py", line 117, in main
+    cur.execute("CREATE INDEX idx_rag_embedding_hnsw ON rag_documents USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 200)")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+

@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS rag_dim_test;
+CREATE TABLE rag_dim_test (id INT, embedding VECTOR(4));
+NOTICE:  table "rag_dim_test" does not exist, skipping
+INSERT INTO rag_dim_test SELECT g, array_fill(0.01::float8, ARRAY[4])::vector FROM generate_series(1,10) g;
+CREATE INDEX idx_dim_test ON rag_dim_test USING hnsw (embedding vector_l2_ops) WITH (m = 16, ef_construction = 64);
+SELECT COUNT(*) FROM rag_dim_test;
+ count 
+-------
+    10
+(1 row)
+
+EXIT 0

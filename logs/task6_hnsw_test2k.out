@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS rag_hnsw_test;
+NOTICE:  table "rag_hnsw_test" does not exist, skipping
+CREATE TABLE rag_hnsw_test (chunk_id INT, embedding VECTOR(384));
+INSERT INTO rag_hnsw_test SELECT chunk_id, embedding FROM rag_documents LIMIT 2000;
+CREATE INDEX idx_test_hnsw ON rag_hnsw_test USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+connection to server was lost
+EXIT 137

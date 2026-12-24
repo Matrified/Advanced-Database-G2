@@ -1,0 +1,12 @@
+SELECT count(*) AS rag_chunks FROM rag_documents;
+ rag_chunks 
+------------
+      17628
+(1 row)
+
+SELECT count(*) AS fact_rows FROM fact_order_line;
+ fact_rows 
+-----------
+   1458161
+(1 row)
+

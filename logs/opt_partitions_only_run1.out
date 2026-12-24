@@ -1,0 +1,67 @@
+-- 01_task5_query_template.sql  (Task 5)
+-- The Task 4.4 complex query, with an explicit month filter on the fact table
+-- (f.year_month BETWEEN 201810 AND 201812) so that partition pruning can work.
+-- The filter gives the same answer as "year = 2018 AND quarter = 4".
+-- fact_order_line_part is replaced by scripts/etl/05_bench_task5.py
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT c.cid1_name                                             AS category,
+       COUNT(*)                                                AS order_lines,
+       SUM(f.quantity)                                         AS units,
+       CAST(SUM(f.gross_amount) AS NUMERIC(18,2))              AS revenue_cny,
+       COUNT(DISTINCT f.user_key)                              AS buyers,
+       CAST(AVG(i.listed_price) AS NUMERIC(10,2))              AS avg_listed_price,
+       CASE
+           WHEN SUM(f.gross_amount) >= 5000000 AND AVG(i.listed_price) >= 150 THEN 'Invest - expand range'
+           WHEN SUM(f.gross_amount) >= 1500000 THEN 'Monitor - keep stock'
+           ELSE 'Review - low value'
+       END                                                     AS action_segment
+FROM fact_order_line_part f
+JOIN dim_date     d ON f.date_key    = d.date_key
+JOIN dim_user     u ON f.user_key    = u.user_key
+JOIN dim_item     i ON f.item_key    = i.item_key
+JOIN dim_category c ON i.category_key = c.category_key
+WHERE d.year = 2018
+  AND d.quarter = 4
+  AND f.year_month BETWEEN 201810 AND 201812
+  AND c.category_key <> 0
+  AND i.listed_price IS NOT NULL
+GROUP BY c.cid1_name
+ORDER BY revenue_cny DESC;
+                                                                                            QUERY PLAN                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=1433.53..1433.53 rows=3 width=231) (actual time=119237.316..119237.318 rows=38 loops=1)
+   ->  Vector Sort  (cost=1433.52..1433.53 rows=3 width=231) (actual time=119237.310..119237.311 rows=38 loops=1)
+         Sort Key: ((sum(f.gross_amount))::numeric(18,2)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=1433.34..1433.50 rows=3 width=231) (actual time=119230.995..119231.001 rows=38 loops=1)
+               Group By Key: c.cid1_name
+               ->  Vector Sort  (cost=1433.34..1433.35 rows=3 width=47) (actual time=118830.262..119049.391 rows=437241 loops=1)
+                     Sort Key: c.cid1_name
+                     Sort Method: external merge  Disk: 29144kB
+                     ->  Vector Sonic Hash Join  (cost=1036.38..1433.32 rows=3 width=47) (actual time=116728.929..116799.523 rows=437241 loops=1)
+                           Hash Cond: (c.category_key = i.category_key)
+                           ->  CStore Scan on dim_category c  (cost=0.00..384.55 rows=3298 width=14) (actual time=0.159..0.316 rows=3298 loops=1)
+                                 Filter: (category_key <> 0)
+                                 Rows Removed by Filter: 1
+                           ->  Vector Nest Loop  (cost=0.00..1036.34 rows=3 width=41) (actual time=6.001..116189.481 rows=437241 loops=1)
+                                 ->  Vector Nest Loop  (cost=0.00..574.12 rows=2 width=30) (actual time=5.409..57384.133 rows=463673 loops=1)
+                                       ->  Vector Nest Loop  (cost=0.00..381.91 rows=2 width=30) (actual time=4.940..5006.197 rows=463673 loops=1)
+                                             Join Filter: (f.date_key = d.date_key)
+                                             ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.140..0.230 rows=92 loops=1)
+                                                   Filter: ((year = 2018) AND (quarter = 4))
+                                                   Rows Removed by Filter: 274
+                                             ->  Vector Materialize  (cost=0.00..7.73 rows=5 width=34) (actual time=14.351..4829.047 rows=42657916 loops=92)
+                                                   ->  Vector Partition Iterator  (cost=0.00..7.70 rows=5 width=34) (actual time=3.934..36.874 rows=463673 loops=1)
+                                                         Iterations: 3
+                                                         ->  Partitioned CStore Scan on fact_order_line_part f  (cost=0.00..7.70 rows=5 width=34) (actual time=10.279..36.409 rows=463673 loops=3)
+                                                               Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                                               Selected Partitions:  9..11
+                                       ->  CStore Index Only Scan using dim_user_pkey on dim_user u  (cost=0.00..96.10 rows=1 width=4) (actual time=2931.174..3153.229 rows=463673 loops=463673)
+                                             Index Cond: (user_key = $2)
+                                 ->  CStore Index Scan using dim_item_pkey on dim_item i  (cost=0.00..231.10 rows=1 width=19) (actual time=9917.729..10144.688 rows=437241 loops=463673)
+                                       Index Cond: (item_key = $3)
+                                       Filter: ((listed_price IS NOT NULL) AND (category_key <> 0))
+                                       Rows Removed by Filter: 26432
+ Total runtime: 119244.583 ms
+(34 rows)
+

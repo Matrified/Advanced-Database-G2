@@ -1,0 +1,13 @@
+stage,run,total_runtime_ms
+baseline,2,2854.925
+baseline,3,2842.796
+baseline,4,2894.945
+indexes_only,2,2956.375
+indexes_only,3,2948.487
+indexes_only,4,2831.905
+partitions_only,2,2884.844
+partitions_only,3,3175.177
+partitions_only,4,3157.26
+both,2,2896.425
+both,3,3046.316
+both,4,2887.646

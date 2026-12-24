@@ -1,0 +1,76 @@
+SET query_dop = 4;
+-- 01_task5_query_template.sql  (Task 5)
+-- The Task 4.4 complex query, with an explicit month filter on the fact table
+-- (f.year_month BETWEEN 201810 AND 201812) so that partition pruning can work.
+-- The filter gives the same answer as "year = 2018 AND quarter = 4".
+-- fact_order_line is replaced by scripts/etl/05_bench_task5.py
+EXPLAIN (ANALYZE, TIMING ON)
+SELECT c.cid1_name                                             AS category,
+       COUNT(*)                                                AS order_lines,
+       SUM(f.quantity)                                         AS units,
+       CAST(SUM(f.gross_amount) AS NUMERIC(18,2))              AS revenue_cny,
+       COUNT(DISTINCT f.user_key)                              AS buyers,
+       CAST(AVG(i.listed_price) AS NUMERIC(10,2))              AS avg_listed_price,
+       CASE
+           WHEN SUM(f.gross_amount) >= 5000000 AND AVG(i.listed_price) >= 150 THEN 'Invest - expand range'
+           WHEN SUM(f.gross_amount) >= 1500000 THEN 'Monitor - keep stock'
+           ELSE 'Review - low value'
+       END                                                     AS action_segment
+FROM fact_order_line f
+JOIN dim_date     d ON f.date_key    = d.date_key
+JOIN dim_user     u ON f.user_key    = u.user_key
+JOIN dim_item     i ON f.item_key    = i.item_key
+JOIN dim_category c ON i.category_key = c.category_key
+WHERE d.year = 2018
+  AND d.quarter = 4
+  AND f.year_month BETWEEN 201810 AND 201812
+  AND c.category_key <> 0
+  AND i.listed_price IS NOT NULL
+GROUP BY c.cid1_name
+ORDER BY revenue_cny DESC;
+                                                                                              QUERY PLAN                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=40388.01..40388.01 rows=41 width=408) (actual time=[389.917,389.918]..[389.917,389.918], rows=38)
+   ->  Vector Sort  (cost=40387.91..40388.01 rows=41 width=408) (actual time=[389.911,389.911]..[389.911,389.911], rows=38)
+         Sort Key: ((sum((sum(f.gross_amount))))::numeric(18,2)) DESC
+         Sort Method: quicksort  Memory: 14kB ~ 14kB
+         ->  Vector Hash Aggregate  (cost=40385.68..40386.81 rows=41 width=408) (actual time=[389.699,389.700]..[389.699,389.700], rows=38)
+               Group By Key: c.cid1_name
+               ->  Vector Sonic Hash Aggregate  (cost=40384.14..40384.76 rows=41 width=224) (actual time=[343.037,367.134]..[343.037,367.134], rows=164185)
+                     Group By Key: c.cid1_name, f.user_key
+ Expand Times: 8
+                     ->  Vector Sonic Hash Join  (cost=13104.38..36652.87 rows=149251 width=40) (actual time=[16.758,167.668]..[16.758,167.668], rows=437241)
+                           Hash Cond: (i.category_key = c.category_key)
+                           Max Memory Used : 304kB
+                           Min Memory Used : 304kB
+                           ->  Vector Sonic Hash Join  (cost=12678.60..34174.89 rows=149251 width=34) (actual time=[16.315,141.517]..[16.315,141.517], rows=437241)
+                                 Hash Cond: (f.user_key = u.user_key)
+                                 Max Memory Used : 1349kB
+                                 Min Memory Used : 1349kB
+                                 ->  Vector Streaming(type: LOCAL GATHER dop: 1/4)  (cost=10728.60..30172.69 rows=149251 width=34) (actual time=[14.227,112.964]..[14.227,112.964], rows=437241)
+                                       ->  Vector Sonic Hash Join  (cost=10728.60..26383.12 rows=149251 width=34) (actual time=[8.884,54.009]..[12.607,77.584], rows=437241)
+                                             Hash Cond: (f.item_key = i.item_key)
+                                             Max Memory Used : 2792kB
+                                             Min Memory Used : 2792kB
+                                             ->  Vector Streaming(type: BROADCAST dop: 4/4)  (cost=3377.32..18279.90 rows=404056 width=23) (actual time=[0.036,13.875]..[0.096,35.821], rows=1854692)
+                                                   ->  Vector Sonic Hash Join  (cost=3377.32..11176.21 rows=101014 width=23) (actual time=[0.417,19.201]..[0.909,20.805], rows=463673)
+                                                         Hash Cond: (f.date_key = d.date_key)
+                                                         Max Memory Used : 82kB
+                                                         Min Memory Used : 82kB
+                                                         ->  CStore Scan on fact_order_line f  (cost=0.00..7199.74 rows=462140 width=27) (actual time=[0.189,14.824]..[0.414,15.926], rows=463673)
+                                                               Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                                               Rows Removed by Filter: 994488
+                                                         ->  Vector Streaming(type: BROADCAST dop: 4/1)  (cost=0.00..3376.32 rows=320 width=4) (actual time=[0.010,0.010]..[0.034,0.034], rows=368)
+                                                               ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=[0.291,0.326]..[0.291,0.326], rows=92)
+                                                                     Filter: ((year = 2018) AND (quarter = 4))
+                                                                     Rows Removed by Filter: 274
+                                             ->  CStore Scan on dim_item i  (cost=0.00..5940.90 rows=451323 width=19) (actual time=[0.238,4.479]..[0.565,6.157], rows=452601)
+                                                   Filter: ((listed_price IS NOT NULL) AND (category_key <> 0))
+                                                   Rows Removed by Filter: 84998
+                                 ->  CStore Scan on dim_user u  (cost=0.00..700.00 rows=100000 width=4) (actual time=[0.029,0.300]..[0.029,0.300], rows=100000)
+                           ->  CStore Scan on dim_category c  (cost=0.00..384.55 rows=3298 width=14) (actual time=[0.106,0.141]..[0.106,0.141], rows=3298)
+                                 Filter: (category_key <> 0)
+                                 Rows Removed by Filter: 1
+ Total runtime: 398.039 ms
+(42 rows)
+

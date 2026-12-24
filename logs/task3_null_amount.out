@@ -1,0 +1,12 @@
+SELECT COUNT(*) AS null_amount_rows, COUNT(DISTINCT item_key) AS null_items FROM fact_order_line WHERE gross_amount IS NULL;
+ null_amount_rows | null_items 
+------------------+------------
+           125587 |      84998
+(1 row)
+
+SELECT COUNT(*) AS distinct_ordered_items FROM (SELECT DISTINCT item_id FROM stg_order) t;
+ distinct_ordered_items 
+------------------------
+                 538290
+(1 row)
+

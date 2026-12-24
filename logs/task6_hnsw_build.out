@@ -1,0 +1,3 @@
+SET statement_timeout = 0;
+CREATE INDEX idx_rag_embedding_hnsw ON rag_documents USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+EXIT 137

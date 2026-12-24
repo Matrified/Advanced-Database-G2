@@ -1,0 +1,23 @@
+-- 02_call_sp_monthly_category_report.sql
+-- Execute the stored procedure for November 2018 (the 11.11 shopping peak) with a
+-- 1,000,000 CNY revenue floor, then read the manager report (first 5 rows).
+CALL sp_monthly_category_report(201811, 1000000);
+INFO:  Monthly category report refreshed for 201811
+ sp_monthly_category_report 
+----------------------------
+ 
+(1 row)
+
+SELECT year_month, revenue_rank, category, order_lines, units, revenue_cny, buyers, generated_at
+FROM report_monthly_category
+ORDER BY revenue_rank
+LIMIT 5;
+ year_month | revenue_rank |  category  | order_lines | units | revenue_cny | buyers |        generated_at        
+------------+--------------+------------+-------------+-------+-------------+--------+----------------------------
+     201811 |            1 | 家用电器   |        9415 | 10434 | 11974338.31 |   6578 | 2026-12-24 16:51:36.127049
+     201811 |            2 | 电脑、办公 |       10806 | 16775 |  6643046.86 |   5173 | 2026-12-24 16:51:36.127049
+     201811 |            3 | 手机通讯   |        6335 |  7097 |  4208295.32 |   4445 | 2026-12-24 16:51:36.127049
+     201811 |            4 | 食品饮料   |       40212 | 76424 |  3112087.58 |   8969 | 2026-12-24 16:51:36.127049
+     201811 |            5 | 母婴       |       11884 | 18465 |  2551569.02 |   4389 | 2026-12-24 16:51:36.127049
+(5 rows)
+

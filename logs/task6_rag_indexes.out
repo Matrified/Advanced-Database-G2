@@ -1,0 +1,33 @@
+-- 02_rag_indexes.sql  (Task 6.2 / 6.4 indexes)
+-- HNSW vector index for semantic retrieval and a BM25 full-text index on the same
+-- content column for the keyword-retrieval comparison.
+--
+-- Note on the operator class: openGauss 7.0.0-RC3 (build 01b7e318) crashes the server
+-- when an HNSW index is built with vector_cosine_ops (tested with 10 rows and 384 dims,
+-- exit code 137). vector_l2_ops works. All-minilm embeddings have unit length, so the
+-- L2 order and the cosine order are the same. The tables were loaded with L2 vectors.
+DROP INDEX IF EXISTS idx_rag_embedding_hnsw;
+DROP INDEX IF EXISTS idx_rag_bm25;
+CREATE INDEX idx_rag_embedding_hnsw ON rag_documents
+USING hnsw (embedding vector_l2_ops) WITH (m = 16, ef_construction = 64);
+NOTICE:  index "idx_rag_embedding_hnsw" does not exist, skipping
+NOTICE:  index "idx_rag_bm25" does not exist, skipping
+NOTICE:  hnsw graph no longer fits into maintenance_work_mem after 7407 tuples
+DETAIL:  Building will take significantly more time.
+HINT:  Increase maintenance_work_mem to speed up builds.
+CREATE INDEX idx_rag_bm25 ON rag_documents USING bm25 (content);
+SELECT indexname, indexdef FROM pg_indexes WHERE tablename = 'rag_documents' ORDER BY indexname;
+       indexname        |                                                                    indexdef                                                                     
+------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------
+ idx_rag_bm25           | CREATE INDEX idx_rag_bm25 ON rag_documents USING bm25 (content) TABLESPACE pg_default
+ idx_rag_embedding_hnsw | CREATE INDEX idx_rag_embedding_hnsw ON rag_documents USING hnsw (embedding vector_l2_ops) WITH (m=16, ef_construction=64) TABLESPACE pg_default
+ rag_documents_pkey     | CREATE UNIQUE INDEX rag_documents_pkey ON rag_documents USING btree (chunk_id) TABLESPACE pg_default
+(3 rows)
+
+SELECT COUNT(*) AS rag_chunks FROM rag_documents;
+ rag_chunks 
+------------
+      17628
+(1 row)
+
+EXIT 0
