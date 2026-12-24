@@ -1,0 +1,71 @@
+[
+  {
+    "question": "who determines the size of the supreme court",
+    "gold_answer": "Congress added",
+    "retrieved": [
+      {
+        "title": "Supreme Court of the United States",
+        "chunk_no": 1,
+        "cosine": 0.6576
+      },
+      {
+        "title": "Supreme Court of the United States",
+        "chunk_no": 11,
+        "cosine": 0.6456
+      },
+      {
+        "title": "Supreme Court of the United States",
+        "chunk_no": 0,
+        "cosine": 0.6223
+      }
+    ],
+    "answer_without_retrieval": "The size of the Supreme Court is determined by the qualifications of the individual justices, not the number of members.",
+    "answer_with_rag": "The context does not provide any information about who determines the size of the Supreme Court. It focuses on the composition and history of the Court but does not mention any specific person or group making that determination.\n\nAnswer: The context does not contain the information needed to determine who decides the size of the Supreme Court."
+  },
+  {
+    "question": "where is the supreme court of the united states located",
+    "gold_answer": "Washington, D.C.,",
+    "retrieved": [
+      {
+        "title": "Supreme Court of the United States",
+        "chunk_no": 0,
+        "cosine": 0.7084
+      },
+      {
+        "title": "Supreme Court of the United States",
+        "chunk_no": 103,
+        "cosine": 0.6544
+      },
+      {
+        "title": "Supreme Court of the United States",
+        "chunk_no": 1,
+        "cosine": 0.6336
+      }
+    ],
+    "answer_without_retrieval": "The Supreme Court of the United States is located in Washington, D.C.",
+    "answer_with_rag": "The Supreme Court of the United States is located in Washington, D.C."
+  },
+  {
+    "question": "when is halley's comet coming around again",
+    "gold_answer": "mid-2061.",
+    "retrieved": [
+      {
+        "title": "Halley's Comet",
+        "chunk_no": 34,
+        "cosine": 0.7574
+      },
+      {
+        "title": "Halley's Comet",
+        "chunk_no": 0,
+        "cosine": 0.7455
+      },
+      {
+        "title": "Halley's Comet",
+        "chunk_no": 42,
+        "cosine": 0.7151
+      }
+    ],
+    "answer_without_retrieval": "Halley's Comet will come around again in 2039.",
+    "answer_with_rag": "Halley's Comet will return again in mid-2061, following a 74–79 year cycle, with its perihelion expected in July 2061."
+  }
+]

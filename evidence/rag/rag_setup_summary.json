@@ -1,0 +1,9 @@
+{
+  "documents": 645,
+  "chunks": 17628,
+  "embedding_model": "all-minilm",
+  "embedding_dim": 384,
+  "index": "HNSW m=16 ef_construction=64 L2 (vector_l2_ops); BM25 on content",
+  "load_seconds": 126.6,
+  "source": "values from logs/task6_build_vector.log (inserted total: 17628 seconds: 126.6), logs/task6_rag_indexes.out and evidence/rag/rag_examples queries"
+}
