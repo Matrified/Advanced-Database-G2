@@ -1,0 +1,24 @@
+{
+  "user_order": {
+    "valid_rows": 1458161,
+    "TRUNCATED_SECONDS_FIXED": 12005,
+    "DT_MISMATCH_FIXED": 0,
+    "DUPLICATE_ORDER_ROW": 337,
+    "INVALID_DATETIME": 0,
+    "NON_POSITIVE_QUANTITY": 0,
+    "BAD_FIELD_COUNT": 0,
+    "fix_log_rows_written": 5000,
+    "distinct_ordered_items": 538290
+  },
+  "item_info": {
+    "malformed_quote_REJECTED": 98,
+    "missing_price_KEPT_NULL": 84997,
+    "items_scanned": 6882866,
+    "ordered_items_kept": 537598,
+    "ordered_items_not_found": 692
+  },
+  "user": {
+    "valid_rows": 100000,
+    "rejected": 0
+  }
+}

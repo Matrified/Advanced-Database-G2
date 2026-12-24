@@ -1,0 +1,18 @@
+{
+  "ordered_items": 538290,
+  "items_in_item_info": 537598,
+  "ordered_items_missing_from_item_info": 692,
+  "order_rows_pointing_to_missing_items": 2856,
+  "sample_missing_item_ids": [
+    "100000065653",
+    "100000699363",
+    "100000800040",
+    "100000800224",
+    "100000800230",
+    "100000812195",
+    "100001812765",
+    "10006593714",
+    "10033183794",
+    "10044512197"
+  ]
+}

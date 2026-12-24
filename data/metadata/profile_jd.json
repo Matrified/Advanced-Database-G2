@@ -1,0 +1,192 @@
+{
+  "user": {
+    "rows": 100000,
+    "columns": [
+      "user_id",
+      "gender",
+      "age_range"
+    ],
+    "gender_counts": {
+      "0": 59500,
+      "1": 40500
+    },
+    "age_range_counts": {
+      "21~25": 16355,
+      "31~35": 22965,
+      "26~30": 27859,
+      "46~50": 4881,
+      "41~45": 7383,
+      "36~40": 13464,
+      "16~20": 2927,
+      "61~65": 505,
+      "71~": 155,
+      "51~55": 2219,
+      "56~60": 1027,
+      "66~70": 254,
+      "11~15": 6
+    }
+  },
+  "user_order": {
+    "rows": 1458498,
+    "columns": [
+      "user_id",
+      "item_id",
+      "count",
+      "datetime",
+      "dt"
+    ],
+    "distinct_users": 66394,
+    "distinct_items": 538290,
+    "datetime_min": "2018-02-18 00:03:08",
+    "datetime_max": "2019-02-18 23:58:28",
+    "distinct_days": 366,
+    "most_busy_days": [
+      [
+        "2018-11-11",
+        39121
+      ],
+      [
+        "2018-12-12",
+        17982
+      ],
+      [
+        "2018-06-18",
+        17731
+      ],
+      [
+        "2018-11-01",
+        9792
+      ],
+      [
+        "2018-11-10",
+        9083
+      ]
+    ],
+    "least_busy_days": [
+      [
+        "2019-02-06",
+        1504
+      ],
+      [
+        "2018-02-19",
+        1324
+      ],
+      [
+        "2019-02-05",
+        1165
+      ],
+      [
+        "2019-02-04",
+        1107
+      ],
+      [
+        "2018-02-18",
+        989
+      ]
+    ],
+    "count_distribution_top": [
+      [
+        1,
+        1157328
+      ],
+      [
+        2,
+        192195
+      ],
+      [
+        3,
+        45722
+      ],
+      [
+        4,
+        22781
+      ],
+      [
+        5,
+        13797
+      ],
+      [
+        6,
+        7345
+      ]
+    ],
+    "rows_with_count_le_0": 0,
+    "rows_with_short_datetime": 12005,
+    "duplicate_user_item_datetime_rows": 337,
+    "rows_with_user_not_in_user_file": 0
+  },
+  "item_info": {
+    "rows": 6827234,
+    "columns": [
+      "item_id",
+      "cid1",
+      "cid2",
+      "cid3",
+      "cid1_name",
+      "cid2_name",
+      "cid3_name",
+      "brand_code",
+      "price",
+      "item_name",
+      "seg_name"
+    ],
+    "distinct_item_ids": 6827234,
+    "duplicate_item_id_rows": 0,
+    "order_items_found_in_item_info": 538290,
+    "order_items_missing_from_item_info": 0,
+    "ordered_items_price_count": 449348,
+    "ordered_items_price_nan": 84344,
+    "ordered_items_price_min": 0.01,
+    "ordered_items_price_max": 99999.0,
+    "ordered_items_price_mean": 262.4902350156226,
+    "ordered_items_price_median": 69.0,
+    "ordered_items_price_le_0": 0,
+    "top_cid1_by_ordered_items": [
+      [
+        "食品饮料",
+        52016
+      ],
+      [
+        "服饰内衣",
+        50962
+      ],
+      [
+        "图书",
+        45898
+      ],
+      [
+        "母婴",
+        33612
+      ],
+      [
+        "电脑、办公",
+        32502
+      ],
+      [
+        "运动户外",
+        31133
+      ],
+      [
+        "手机通讯",
+        24611
+      ],
+      [
+        "美妆护肤",
+        20876
+      ],
+      [
+        "家用电器",
+        20070
+      ],
+      [
+        "厨具",
+        19965
+      ]
+    ],
+    "distinct_cid1_in_ordered_items": 40
+  },
+  "notes": [
+    "Raw files are read-only. user_click (2.49 GB) was not profiled in this run.",
+    "Row counts match the official README: user 100,000; user_order 1,458,499; item_info 6,882,867."
+  ]
+}
