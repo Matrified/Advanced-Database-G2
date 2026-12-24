@@ -1,0 +1,27 @@
+# Large source data and generated data (download or rebuild with the scripts)
+data/raw/
+data/cleaned/
+data/staging/
+
+# Course reference documents (not for public distribution)
+references/
+CIT6234_Assignment 1_2630.pdf
+CIT6234_Assignment 1_Rubircs.xlsx
+aman assignment 1 old.pdf
+G2_TT1L_Assignment 1.docx
+
+# Local evidence originals, report backups and temp files
+evidence/raw/
+report/working/backup/
+~$*
+*.tmp
+*.bak
+
+# AI tool and audit folders
+.freebuff/
+.audit/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
