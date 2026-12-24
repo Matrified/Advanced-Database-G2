@@ -59,3 +59,12 @@ Still needed from the group before upload to eBwise (deadline 27 Dec 2026, 11:59
 3. Four reflections, 150-200 words each, in section 7.2 (edit `scripts/report/content_2.py` or the docx).
 4. Signed Appendix A statement.
 Then: rebuild (step 9 in `docs/IMPLEMENTATION_GUIDE.md`), check the PDF, upload.
+
+## Refinement pass (25 Dec 2026)
+
+- Diagrams rebuilt as editable draw.io files in diagrams/source/ and exported (PNG 2x, SVG, PDF) to diagrams/exports/; placed on landscape pages in the report.
+- Report restyled to monochrome Times New Roman 12 pt, 1.5 spacing; student IDs filled; reflections drafted (163-174 words each); Appendix A contributions filled; Appendix C lists the real Git commits.
+- New guides: SCREENSHOT_CAPTURE_GUIDE.md (S01-S31 with exact commands), MANUAL_EVIDENCE_GUIDE.md, REFLECTIONS_GUIDE.md, GIT_EVIDENCE_GUIDE.md, FINAL_SUBMISSION_CHECKLIST.md, DATABASE_HOWTO.md.
+- Printable worksheets: docs/worksheets/S03_brainstorm_sketch_plan.pdf, S04_grain_worksheet_blank.pdf, S04_grain_worksheet_answers.pdf.
+- Git repository Matrified/Advanced-Database-G2 now has 8 commits (main branch, pushed 25 Dec 2026).
+- STILL PENDING: 28 computer screenshots (S01, S03, S04, S06-S30), 3 hand-made photos (S02, S05, S31), member confirmation of reflections/contributions, close the program locking evidence/evidence_register.csv and rename evidence_register_v2.csv (or rerun scripts/docs/make_evidence_guides.py), rebuild + export, upload to eBwise by 27 Dec 2026 23:59.
