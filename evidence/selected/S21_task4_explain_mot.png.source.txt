@@ -1,3 +1,0 @@
-raw=S21_task4_explain_mot.png
-raw_size=2582x1550
-crop_box=(0,70,1654,1418)

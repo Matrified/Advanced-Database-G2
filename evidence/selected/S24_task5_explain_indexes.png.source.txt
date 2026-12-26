@@ -1,3 +1,0 @@
-raw=S24_task5_explain_indexes.png
-raw_size=2582x1550
-crop_box=(0,70,1972,1418)

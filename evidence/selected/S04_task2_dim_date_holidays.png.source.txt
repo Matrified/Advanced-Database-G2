@@ -1,3 +1,0 @@
-raw=S04_task2_dim_date_holidays.png
-raw_size=2582x1550
-crop_box=(0,70,1908,1104)

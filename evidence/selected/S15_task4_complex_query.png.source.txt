@@ -1,3 +1,0 @@
-raw=S15_task4_complex_query.png
-raw_size=2582x1550
-crop_box=(0,70,1842,978)

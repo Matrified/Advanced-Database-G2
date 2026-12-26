@@ -1,3 +1,0 @@
-raw=S06_task2_holiday_vs_weekday.png
-raw_size=2582x1550
-crop_box=(0,50,2578,852)

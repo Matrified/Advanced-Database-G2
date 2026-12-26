@@ -1,3 +1,0 @@
-raw=S12_task4_sp_output.png
-raw_size=2582x1550
-crop_box=(0,70,1324,704)

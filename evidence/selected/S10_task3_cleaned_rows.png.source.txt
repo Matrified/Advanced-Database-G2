@@ -1,3 +1,0 @@
-raw=S10_task3_cleaned_rows.png
-raw_size=2582x1550
-crop_box=(0,78,1610,486)

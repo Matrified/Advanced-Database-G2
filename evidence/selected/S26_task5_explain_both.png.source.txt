@@ -1,3 +1,0 @@
-raw=S26_task5_explain_both.png
-raw_size=2582x1550
-crop_box=(0,70,2226,1460)

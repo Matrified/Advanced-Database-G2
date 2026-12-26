@@ -1,3 +1,0 @@
-raw=S28_task6_rag_indexes.png
-raw_size=2582x1550
-crop_box=(0,70,2282,494)

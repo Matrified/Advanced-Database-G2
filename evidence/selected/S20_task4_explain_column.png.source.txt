@@ -1,3 +1,0 @@
-raw=S20_task4_explain_column.png
-raw_size=2582x1550
-crop_box=(0,70,1620,1418)

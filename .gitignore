@@ -25,3 +25,6 @@ report/working/backup/
 __pycache__/
 *.pyc
 *.pyo
+
+# Old work and database dump, kept on this computer only
+/backup_2026-12-26/

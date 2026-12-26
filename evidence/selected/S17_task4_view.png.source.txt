@@ -1,3 +1,0 @@
-raw=S17_task4_view.png
-raw_size=2582x1550
-crop_box=(0,70,2436,746)
