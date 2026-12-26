@@ -1,0 +1,20 @@
+      category      | right_yuan | wrong_yuan | pct  
+--------------------+------------+------------+------
+ Unknown            |            |            |     
+ Home Appliances    |   11974338 |   12070943 |   .8
+ Computers & Office |    6643047 |    6654357 |   .2
+ Mobile Phones      |    4208295 |    4201007 |  -.2
+ Food & Drinks      |    3112088 |    3085122 |  -.9
+ Mother & Baby      |    2551569 |    2570987 |   .8
+ Home Improvement   |    2412612 |    2408101 |  -.2
+ Clothing           |    2079781 |    2095262 |   .7
+ Digital Devices    |    1850446 |    1824605 | -1.4
+ Sports & Outdoors  |    1842472 |    1843692 |   .1
+ Health Care        |    1579274 |    1580550 |   .1
+ Beauty             |    1545538 |    1557231 |   .8
+ Furniture          |    1252368 |    1241641 |  -.9
+ Cleaning & Paper   |    1217782 |    1186958 | -2.5
+ Alcohol            |    1124331 |    1139965 |  1.4
+ Personal Care      |    1074224 |    1054587 | -1.8
+(16 rows)
+

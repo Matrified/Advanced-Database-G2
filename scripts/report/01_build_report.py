@@ -1,4 +1,4 @@
-"""Build the report: report/G2_TT1L_Assignment1.docx
+"""Build the report: report/G2_TT1L_Assignment1_FINAL.docx
 
 Code comes from the tested scripts, diagrams from diagrams/, pictures from screenshots/ and
 handwritten/. A picture that does not exist yet becomes a yellow box. Numbers that must be
@@ -7,7 +7,6 @@ read from a picture are in SEEN; until they are filled in, the report shows a ye
 Usage: python scripts/report/01_build_report.py [file name.docx]
 """
 import shutil
-import subprocess
 import sys
 import time
 
@@ -16,7 +15,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm, Pt
 from docx_parts import ROOT, Report, element, missing, numbers
 
-OUT = ROOT / "report" / (sys.argv[1] if len(sys.argv) > 1 else "G2_TT1L_Assignment1.docx")
+OUT = ROOT / "report" / (sys.argv[1] if len(sys.argv) > 1 else "G2_TT1L_Assignment1_FINAL.docx")
 SHOT = "screenshots/"
 MEMBERS = [("Hadi Abdulla", "242UC243PP"), ("Toh Shi Jun", "252UC254RW"),
            ("Lee Xin Wei", "251UC2517T"), ("Teoh Xing Ru", "263UC243Z9")]
@@ -46,8 +45,8 @@ def seen(key, picture):
     return SEEN.get(key, f"[[from {picture}]]")
 
 
-def executed(r, key, picture):
-    r.p("**Executed:** " + seen(key, picture))
+def executed(r, key, picture, label):
+    r.p("**Executed:** " + seen(key, picture) + " ({" + label + "})")
 
 
 def cover(r):
@@ -112,6 +111,7 @@ def task1(r):
         "It has no location column, so we cannot compare cities or provinces."])
 
     r.h2("1.2 Business processes")
+    r.p("{processes} describes three processes behind the data. Each one supports a different decision.", keep=True)
     r.table("processes", "Three business processes of the shop", ["Process", "Description", "Data captured", "Management decision"], [
         ["Order placement", "A customer buys one or more products at the same time. Each product becomes one line "
          "with its own quantity.", "user_id, order date and time, item_id, quantity",
@@ -134,7 +134,7 @@ def task1(r):
     r.p("**Design change.** In the sketch, CATEGORY is one box with the names of all three levels. When we checked it "
         "against the rules of 3NF, it failed: `cid2_name` depends on `cid2`, and `cid1_name` depends on `cid1`, not on "
         "the key `cid3`. The name of a top category would be repeated in every small category below it. We split the "
-        "box into three tables, so each name is stored once.")
+        "box into three tables, so each name is stored once. {nf} checks the final model against each normal form.")
     r.table("nf", "How the model meets each normal form", ["Form", "Rule", "How our design meets it"], [
         ["1NF", "One value in each cell, and a key for each row",
          "Every item of a basket has its own row. We left out the source column seg_name, because it stores a list of "
@@ -167,10 +167,15 @@ def task2(r):
     r.p("**What is lost at a higher level.** With one row for each basket we would keep the total, but not know which "
         "products and categories were in it, or how many units of each were bought. The category reports in Task 4 "
         "would be impossible.")
-    r.p("**A query that would be wrong at order level.** “Revenue of each category in November 2018.” Of the 790,148 "
-        "baskets, 96,992 contain items from more than one top category. At order level each of them could carry only one "
-        "category, so a basket with a phone and a pack of tissues would count fully as Mobile Phones, or fully as "
-        "Cleaning & Paper. Both results are wrong.")
+    r.p("**A query that would be wrong at order level:** the revenue of each category in November 2018.", keep=True)
+    r.code("SELECT c.cid1_name_en AS category, ROUND(SUM(f.gross_amount), 0) AS revenue_yuan\nFROM fact_order_line f\n"
+           "JOIN dim_item     i ON i.item_key     = f.item_key\nJOIN dim_category c ON c.category_key = i.category_key\n"
+           "WHERE f.year_month = 201811\nGROUP BY c.cid1_name_en;")
+    r.p("Of the 790,148 baskets, 96,992 contain items from more than one top category, but a row for a whole basket can carry only "
+        "one. We tested this by giving each basket to the category with its largest amount. Cleaning & Paper then shows 1,186,958 "
+        "yuan instead of 1,217,782, which is 2.5% too low, because cheap items bought together with something expensive are counted "
+        "in the other category. Home Appliances shows 12,070,943 yuan instead of 11,974,338, which is too high.")
+    r.p("{grain} compares the number of rows at each grain, and {worksheet} is our worksheet.", keep=True)
     r.table("grain", "Row count at our grain and at two other grains", ["Grain", "Rows"], [
         ["Order line (our choice)", "1,458,161"], ["Basket (one user at one time)", "790,148"],
         ["Day", "366"]], [8, 4], right=(1,))
@@ -186,19 +191,25 @@ def task2(r):
     r.p("Spring Festival 2018 began on 15 February, three days before our data starts, so only four of its seven days are "
         "in the table. The New Year holiday of 2019 began on 30 December 2018, so two of its days are in the "
         "fourth quarter of 2018.")
+    r.p("{dateattr} lists the attributes we use most. {quarters} counts the holidays in each quarter.", keep=True)
+    r.table("dateattr", "Attributes of dim_date and how a manager uses them", ["Attribute", "Use for a manager"], [
+        ["day_name, is_weekend", "Compares weekdays with weekends when planning delivery staff"],
+        ["month_name, quarter, year", "Groups sales into the periods used in reports, such as the last quarter of 2018 in Task 4.4"],
+        ["year_month", "Follows growth from month to month, as in Task 4.7"],
+        ["is_holiday, holiday_name", "Shows which festivals raise or lower orders, so stock can be planned before each one"]], [5.0, 11.0], size=9.5)
     r.sql("sql/dimensions/02_date_checks.sql", "SELECT 'Q'", "-- 3.")
     r.picture(SHOT + "13_date_quarters.png", "quarters", "Number of holidays in each quarter", width=13)
     r.p("**Distribution:** Q1: 12 holidays, Q2: 9 holidays, Q3: 3 holidays, Q4: 9 holidays. Q1 holds days of both "
         "years: four in 2018 and eight in 2019.")
     r.p("**Do orders rise or fall on holidays?** We compared the average number of order lines on a holiday, on a "
-        "weekend that is not a holiday, and on a weekday that is not a holiday.", keep=True)
+        "weekend that is not a holiday, and on a weekday that is not a holiday ({volume}).", keep=True)
     r.sql("sql/dimensions/02_date_checks.sql", "SELECT CASE WHEN")
     r.picture(SHOT + "14_date_volume.png", "volume", "Order lines per day by type of day", width=14)
     r.p("They fall. A holiday has 3,473.1 order lines on average and a weekday has 4,003.2, which is 13.2% fewer. The real "
         "drop is larger, because the Dragon Boat holiday of 16 to 18 June 2018 fell on JD’s yearly 18 June sale. Without those "
         "three days, holidays average 2,825.7 lines, 29.4% below a weekday. {festivals} shows how different the "
         "holidays are. For a manager this means that Spring Festival is a time to plan fewer orders, while a sale "
-        "matters more than the calendar.")
+        "matters more than the calendar: the busiest day of all was 11 November 2018, with 39,110 order lines. It is not a public holiday, but it is the day of the Singles’ Day sale.")
     r.table("festivals", "Order lines per day in each holiday", ["Holiday", "Days in data", "Order lines", "Lines per day"], [
         ["Spring Festival 2018", "4", "5,769", "1,442.3"], ["Qingming Festival", "3", "7,578", "2,526.0"],
         ["Labour Day", "3", "8,604", "2,868.0"], ["Dragon Boat Festival", "3", "29,841", "9,947.0"],
@@ -208,8 +219,8 @@ def task2(r):
     r.h3("Other dimensions")
     r.p("Each dimension has its own integer key. `user_key`, `item_key` and `category_key` are numbers we generate "
         "while loading. `date_key` is the date written as a number, such as 20181111, and `time_key` is the hour. "
-        "The fact table stores only these keys. If JD changes its own product ids, our history does not break.")
-    r.table("dims", "Attributes of the other dimensions and how a manager uses them", ["Dimension and key", "Attribute", "Use for a manager"], [
+        "The fact table stores only these keys. If JD changes its own product ids, our history does not break. {dims} explains the attributes.")
+    r.table("dims", "Attributes of the other four dimensions and how a manager uses them", ["Dimension and key", "Attribute", "Use for a manager"], [
         ["dim_user\n(user_key)", "user_id", "Finds one customer again in the source system"],
         ["", "gender_code", "Compares two customer groups. The source gives only 0 and 1 and does not say which is which."],
         ["", "age_range", "Shows the exact age range from the profile"],
@@ -226,6 +237,7 @@ def task2(r):
         ["", "is_evening_peak", "Separates 19:00 to 23:59, when a flash sale could run"]], [3.6, 3.7, 8.7], size=9.5)
 
     r.h2("2.4 Facts")
+    r.p("{facts} shows across which dimensions each fact can be added.", keep=True)
     r.table("facts", "Facts and how they can be added", ["Fact", "Across time", "Across product", "Across geography", "Type"], [
         ["quantity", "Can be added", "Can be added", "No location in the data", "Fully additive"],
         ["gross_amount", "Can be added", "Can be added", "No location in the data", "Fully additive"],
@@ -244,7 +256,7 @@ def task2(r):
 
     r.h2("Deliverable: DDL for the column-store tables")
     r.p("All six tables use `WITH (ORIENTATION = COLUMN)`. Column-store tables in openGauss do not support foreign keys, "
-        "so the links are written as comments and checked by the orphan query in Task 3.3.")
+        "so the links are written as comments and checked by the orphan query in Task 3.3. {ddl} shows the finished fact table in the database.")
     r.sql("sql/dimensions/01_dimensions_ddl.sql")
     r.sql("sql/fact_tables/01_fact_ddl.sql")
     r.picture(SHOT + "23_ddl_fact.png", "ddl", "The fact table in the database. The last line shows orientation=column.")
@@ -264,6 +276,7 @@ def task3(r):
         "**Load.** The clean rows fill the 3NF tables, then the dimensions, then the fact table. The last script checks the result."])
 
     r.h2("3.2 Data cleaning and quality checks")
+    r.p("{rules} lists every problem we found in the files and how we handled it.", keep=True)
     r.table("rules", "Problems found, what we did, and how many rows", ["File", "Problem", "Action", "Rows"], [
         ["user_order", "Same user, item and time twice", "Rejected, first row kept", "338"],
         ["user_order", "Seconds missing in the time", "Seconds set to 00", "11,980"],
@@ -288,7 +301,7 @@ def task3(r):
     r.picture(SHOT + "25_dq_clean.png", "clean", "The same line numbers after cleaning")
     r.p("**4. Error log.** Rejected rows go to `etl_reject_log` and repaired rows to `etl_fix_log`. Both keep the file, "
         "the line number, an issue code, the action, the original value and the time. Anyone can go back to the "
-        "source line and check our decision.", keep=True)
+        "source line and check our decision. {log} shows the entries for our seven problem rows.", keep=True)
     r.picture(SHOT + "26_dq_log updated.png", "log", "Log entries for the seven problem rows")
     r.p("We keep products without a price, because the order itself is real and still counts in units. Filling in an average "
         "price would invent revenue. As a result, 125,587 of the 1,458,161 fact rows have no amount, and `SUM` skips them.")
@@ -300,7 +313,7 @@ def task3(r):
     r.p("The comment in the code describes a mistake we made. Our first version joined on `CAST(order_datetime AS DATE)`. "
         "Our database runs in Oracle compatibility mode, where this keeps the time of day, so only orders placed exactly "
         "at midnight matched. Only 93 rows were loaded. The row count check showed the problem, and joining on the date number fixed it.")
-    r.p("These checks run after every load:", keep=True)
+    r.p("These checks run after every load. {verify} shows the results.", keep=True)
     r.sql("sql/etl/06_verify.sql", "-- 1.", size=8)
     r.picture(SHOT + "27_verify.png", "verify", "Results of the three verification queries", height=11)
     r.bullets([
@@ -321,7 +334,7 @@ def task4(r):
     r.picture(SHOT + "28_t41_procedure.png", "sp", "First five rows of the report for November 2018")
     r.p("**What it tells a manager:** Home Appliances earned the most in November 2018, 11,974,338 yuan from 6,578 buyers, "
         "1.8 times as much as Computers & Office in second place.")
-    executed(r, "t41", "28_t41_procedure.png")
+    executed(r, "t41", "28_t41_procedure.png", "sp")
 
     r.h2("4.2 Trigger: unusually large orders")
     r.p("A very large quantity can be a typing mistake or a reseller. The rule is that more than 100 units of one item "
@@ -335,7 +348,7 @@ def task4(r):
     r.picture(SHOT + "31_t42_blocked.png", "trg3", "The order of 600 units is refused")
     r.p("**What it tells a manager:** the 150-unit order went through and is on the list to be checked, while the 600-unit "
         "order was stopped before it was saved.")
-    r.p("**Executed:** 2026-12-27 00:27:34 ({trg1}) and 2026-12-27 00:29:14 ({trg2})")
+    r.p("**Executed:** 2026-12-27 00:27:34 ({trg1}) and 2026-12-27 00:29:14 ({trg2}). The refused order is in {trg3}.")
 
     r.h2("4.3 User-defined function: repeat buyers")
     r.p("The function measures loyalty to a product. It counts how many of its buyers bought it again on another day, and "
@@ -346,7 +359,7 @@ def task4(r):
     r.picture(SHOT + "32_t43_function.png", "fn", "Repeat-buyer level of the five best-selling cleaning and paper items")
     r.p("**What it tells a manager:** about one in five buyers of the two best-selling tissue products came back for more, "
         "so a repeat-delivery offer fits these products better than the last detergent on the list, with 6.6%.")
-    executed(r, "t43", "32_t43_function.png")
+    executed(r, "t43", "32_t43_function.png", "fn")
 
     r.h2("4.4 Complex query: where to invest")
     r.p("The question is: based on the last quarter of 2018, which categories should we invest in, watch or review? A "
@@ -356,7 +369,7 @@ def task4(r):
     r.picture(SHOT + "33_t44_complex.png", "complex", "The action for each of the 38 categories")
     r.p("**What the manager should do:** put next quarter’s extra stock and advertising into Home Appliances, Computers & "
         "Office and Mobile Phones, the only three categories marked Invest.")
-    executed(r, "t44", "33_t44_complex.png")
+    executed(r, "t44", "33_t44_complex.png", "complex")
 
     r.h2("4.5 Grouping with subtotals")
     r.p("`ROLLUP` adds a subtotal for each category and a grand total. `COALESCE` replaces the empty labels of those rows, "
@@ -365,7 +378,7 @@ def task4(r):
     r.picture(SHOT + "34_t45_rollup.png", "rollup", "Largest totals and subtotals of 2018")
     r.p("**What it tells a manager:** Home Appliances depends on premium products, which bring in 48.6 of its 63.7 "
         "million yuan from 27% of its order lines.")
-    executed(r, "t45", "34_t45_rollup.png")
+    executed(r, "t45", "34_t45_rollup.png", "rollup")
 
     r.h2("4.6 View: monthly category revenue")
     r.p("The view hides the joins, so a manager or a reporting tool can read one simple table.")
@@ -374,7 +387,7 @@ def task4(r):
     r.picture(SHOT + "35_t46_view.png", "view", "The view for November 2018")
     r.p("**What it tells a manager:** Food & Drinks has the most buyers of the top five, 8,969, but earns only 3.1 million yuan, so "
         "it brings people in while Home Appliances brings the money.")
-    executed(r, "t46", "35_t46_view.png")
+    executed(r, "t46", "35_t46_view.png", "view")
 
     r.h2("4.7 Window function: monthly growth")
     r.p("**Why a window function:** `LAG` puts last month’s revenue on the same row as this month’s, so growth can be "
@@ -384,7 +397,7 @@ def task4(r):
     r.picture(SHOT + "36_t47_window.png", "window", "Monthly growth of Mobile Phones")
     r.p("**What it tells a manager:** phone sales grew 67.3% in November 2018 and fell 25.1% in December, so stock for "
         "phones should be ready before November.")
-    executed(r, "t47", "36_t47_window.png")
+    executed(r, "t47", "36_t47_window.png", "window")
 
     storage(r)
 
@@ -393,11 +406,11 @@ def storage(r):
     r.h2("4.8 Row-store, column-store and MOT")
     r.p("We loaded the same 1,458,161 rows into three tables with the same columns and the same primary key. Only the "
         "storage engine differs. The amounts are `DOUBLE PRECISION` in all three, because `SUM` on a `NUMERIC` "
-        "column failed in MOT on our version of openGauss.")
+        "column failed in MOT on our version of openGauss. {engines} shows two of the finished tables.")
     r.sql("sql/storage_benchmarks/01_create_tables.sql", "CREATE TABLE fact_order_line_row", "INSERT INTO", size=8)
     r.picture(SHOT + "05_t48_tables.png", "engines", "The column-store and MOT tables. MOT is a foreign table on mot_server.", height=16)
     r.p("We ran three analytical queries, as the task asks, and added a fourth that reads one row, because short lookups are what "
-        "MOT is made for. The first run of each query is not counted, because it also loads data into memory.")
+        "MOT is made for. The first run of each query is not counted, because it also loads data into memory. {q1} to {q4} show the plans, and {t48seen} puts the times side by side.")
 
     r.h3("Query 1: aggregation (monthly revenue report)")
     r.code("EXPLAIN (ANALYZE, COSTS OFF)\nSELECT year_month, COUNT(*) AS order_lines, SUM(gross_amount) AS revenue\n"
@@ -445,7 +458,7 @@ def storage(r):
         ["3. Full scan", "488.645", "47.637", "537.534", "Column, 10.3 times row"],
         ["4. One row", "0.036", "0.901", "0.032", "MOT and row, about equal"]], [3.2, 2.6, 3.0, 2.6, 4.6], right=(1, 2, 3))
     r.p("**Many sessions writing at once.** MOT is designed for this case, so we tested it too. Eight sessions "
-        "each sold one unit 2,000 times, spread over the same 100 products. We ran the test three times for row-store and MOT.")
+        "each sold one unit 2,000 times, spread over the same 100 products. We ran the test three times for row-store and MOT. {writes} has the results.")
     r.table("writes", "Eight sessions updating the same 100 rows", ["Engine", "Updates saved per second", "Updates refused"], [
         ["Row-store", "3,282 to 3,608", "0 of 16,000"], ["MOT", "3,392 to 3,709", "828 to 842 of 16,000 (about 5%)"],
         ["Column-store (200 updates per session, one test)", "1,387", "55 of 1,600"]], [7, 4.4, 4.6])
@@ -462,7 +475,7 @@ def storage(r):
 def task5(r):
     r.h1("Task 5: Performance Optimisation")
     r.p("The query is the one from Task 4.4, word for word. To compare fairly, we made four copies of the fact table with the same "
-        "rows and the same name, each in its own schema. Changing `search_path` chooses the copy, so the query text never changes.")
+        "rows and the same name, each in its own schema. Changing `search_path` chooses the copy, so the query text never changes. {versions} lists the copies, and {t5tables} shows two of them in the database.")
     r.table("versions", "Four versions of the fact table", ["Schema", "Indexes", "Partitions"], [
         ["t5_plain", "None", "None"], ["t5_index", "year_month, date_key, item_key", "None"],
         ["t5_part", "None", "13, one for each month"], ["t5_both", "The same three, inside each partition", "13, one for each month"]],
@@ -490,6 +503,9 @@ def task5(r):
                               ("10_t5_rewritten.png", "t5e", "Extra step: the rewritten query on the partitioned table")):
         r.picture(SHOT + file, label, text, width=26, height=15.2)
     r.turn(False)
+    r.p("{t5times} has two columns of times: the run in {t5a} to {t5d}, and the median of five runs in one earlier session. In the "
+        "single runs the indexes made the query 9.7% slower, the partitions 2.5% faster and both together 1.4% faster. The median "
+        "is the fairer number, and it is also far below 40%.", keep=True)
     r.table("t5times", "Execution time before and after, in ms", ["Optimisation", "Time in the plan above", "Median of 5 runs", "Change in median"], [
         ["Before (no indexes, no partitions)", seen("t5_plain", "06_t5_before.png"), "1,387.05", "–"],
         ["After (indexes only)", seen("t5_index", "07_t5_indexes.png"), "1,269.52", "8.5% faster"],
@@ -506,7 +522,7 @@ def task5(r):
         "The sort does not fit in its memory and writes 26 MB to disk. In {t5a} the joins finish at about 121 ms and the sort at "
         "about 1,067 ms, out of 1,208 ms in total. Neither an index nor a partition removes this step."])
     r.p("**What we would do differently.** We looked for the slow step first and then changed the query. The new version makes one row for "
-        "each buyer in each category, so counting buyers becomes a simple `COUNT(*)` and the sort disappears. It gives the same 38 rows.")
+        "each buyer in each category, so counting buyers becomes a simple `COUNT(*)` and the sort disappears. It gives the same 38 rows. {t5extra} compares it with the original query.")
     r.sql("sql/optimisation/02_rewritten_query.sql", "SELECT category", size=8)
     r.table("t5extra", "Extra tests, median of 5 runs, in ms", ["Test", "Table version", "Time", "Compared with 1,387.05 ms"], [
         ["Original query, 256 MB sort memory", "Plain", "518.81", "62.6% faster"],
@@ -525,7 +541,7 @@ def task6(r):
         "language from a set of long documents.")
     r.p("**Queries and data.** People type short questions in lower case, often without the exact name of the thing they want. The "
         "articles are long and use formal language. For example, one question is “who has the most money in the world in 2018”. "
-        "The right article is titled “The World’s Billionaires”.")
+        "The right article is titled “The World’s Billionaires”. {concepts} compares the two ways to search.")
     r.table("concepts", "Keyword search and vector search", ["", "Keyword search (SQL LIKE, BM25)", "Vector search"], [
         ["What it compares", "The words themselves", "The meaning, as a list of numbers"],
         ["Different words, same meaning", "Missed: “most money” does not match “billionaires”", "Found, because the two texts have similar numbers"],
@@ -546,17 +562,24 @@ def task6(r):
     r.p("**The pipeline** has three steps: cut each article into passages of about 1,000 characters, send them to the model, and copy "
         "the text and the numbers into openGauss. The model reads at most 256 tokens, so a whole article would be cut off. "
         "Neighbouring passages share 150 characters, so a sentence at the border is not lost.")
+    r.sql("scripts/rag/02_build_vector_table.py", "def split", "rows = []", size=8)
     r.sql("scripts/rag/02_build_vector_table.py", "for start in range(0, len(rows), 64)", "print(\"rows in openGauss", size=8)
+    r.p("{ragtable} confirms that all 17,628 records were inserted. {ragsearch} tests the index with a search.")
     r.picture(SHOT + "15_rag_table.png", "ragtable", "The vector table with its indexes, holding 17,628 passages from 645 articles")
     r.picture(SHOT + "16_rag_search.png", "ragsearch", "The five passages nearest to the first passage about Halley’s Comet. The plan uses the HNSW index.")
 
     r.h2("6.3 RAG pipeline")
+    r.p("{ragflow} shows the whole path from question to answer.", keep=True)
     r.picture("diagrams/04_rag_flow.png", "ragflow", "RAG workflow", height=15)
     r.p("The language model is deepseek-r1:1.5b [9], a small model that fits on a laptop. For each question the script asks it twice: once "
-        "with the three nearest passages from openGauss, and once with only the question.")
+        "with the three nearest passages from openGauss, and once with only the question. "
+        "Both models are called through the local Ollama API:", keep=True)
+    r.sql("scripts/rag/common.py", "def ollama", "def run_sql", size=8)
+    r.p("The question script uses these functions:", keep=True)
     r.sql("scripts/rag/03_ask.py", "# 1. Question", "print(\"Question:\"", size=8)
     for n, label, text in ((17, "ans1", "Halley’s Comet"), (18, "ans2", "the richest person in 2018"), (19, "ans3", "the home run record")):
         r.picture(SHOT + f"{n}_rag_answer{n - 16}.png", label, f"Answers with and without retrieval: {text}")
+    r.p("{answers} compares the answers in {ans1}, {ans2} and {ans3} with the correct ones.", keep=True)
     r.table("answers", "Answers compared with the correct answer", ["Question", "Correct", "Without retrieval", "With retrieval"], [
         ["when is halley’s comet coming around again", "mid-2061", seen("a1_without", "17_rag_answer1.png"), seen("a1_with", "17_rag_answer1.png")],
         ["who has the most money in the world in 2018", "Jeff Bezos", seen("a2_without", "18_rag_answer2.png"), seen("a2_with", "18_rag_answer2.png")],
@@ -572,7 +595,7 @@ def task6(r):
     r.h2("6.4 Evaluation")
     r.p("We drew 100 of the 2,477 questions at random and searched for each one in two ways: vector search, and BM25 full-text search, "
         "which openGauss also has. A result is right if it comes from the article that the dataset names. No question "
-        "was used to build the index.")
+        "was used to build the index. {scores} is the output of the script, and {metrics} explains each measure.")
     r.picture(SHOT + "20_rag_scores.png", "scores", "Scores on 100 questions", width=14)
     r.table("metrics", "Search quality on 100 questions", ["Measure", "Meaning", "Vector", "BM25"], [
         ["Recall@5", "Share of questions with a right passage in the first 5", "0.95", "0.93"],
@@ -613,7 +636,7 @@ REFLECTIONS = {"Hadi Abdulla": [
     "at one time as one basket and kept one row for each item line. This matters because 96,992 of the 790,148 baskets mix top "
     "categories, so one row per basket would give wrong category revenue.",
     "If I redid one part without generative AI, I would redo the ERD. I would draw it from the raw files first and find the "
-    "links between the three category levels myself.",
+    "links between the three category levels myself, because the first version kept all three levels in one table and broke 3NF.",
     "One step where AI was wrong was the date dimension. Its first version had 31 public holidays and missed 30 and 31 December "
     "2018, which belong to the 2019 New Year holiday. We corrected it to 33 and ran the holiday comparison again."]}
 CONTRIBUTIONS = {"Hadi Abdulla":
@@ -654,10 +677,10 @@ def references(r):
             "https://www.gjxfj.gov.cn/gjxfj/fgwj/gwywj/webinfo/2018/12/1590610496148873.htm (accessed 26 Dec. 2026).",
             "T. Kwiatkowski et al., “Natural Questions: A Benchmark for Question Answering Research,” Transactions of the Association for "
             "Computational Linguistics, vol. 7, pp. 453–466, 2019, doi: 10.1162/tacl_a_00276.",
-            "orgrctera, “uda_nq_qa,” Hugging Face. https://huggingface.co/datasets/orgrctera/uda_nq_qa",
-            "openGauss, “openGauss Documentation.” https://docs.opengauss.org/en/",
-            "Ollama, “all-minilm.” https://ollama.com/library/all-minilm",
-            "Ollama, “deepseek-r1.” https://ollama.com/library/deepseek-r1"), start=1):
+            "orgrctera, “uda_nq_qa,” Hugging Face. https://huggingface.co/datasets/orgrctera/uda_nq_qa (accessed 27 Dec. 2026).",
+            "openGauss, “openGauss Documentation.” https://docs.opengauss.org/en/ (accessed 27 Dec. 2026).",
+            "Ollama, “all-minilm.” https://ollama.com/library/all-minilm (accessed 27 Dec. 2026).",
+            "Ollama, “deepseek-r1.” https://ollama.com/library/deepseek-r1 (accessed 27 Dec. 2026)."), start=1):
         p = r.doc.add_paragraph()
         p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1), Cm(-1)
         p.paragraph_format.tab_stops.add_tab_stop(Cm(1))
@@ -667,15 +690,8 @@ def references(r):
 def appendix(r):
     r.h1("Appendix: Teamwork Evidence")
     r.h2("A.1 Meeting record")
-    r.table("meetings", "Group meetings", ["Date", "Members present", "Topics", "Decisions"], [["\n", "", "", ""]] * 3, [2.4, 4.0, 4.8, 4.8])
     r.picture(SHOT + "meeting.png", "meeting", "Online group meeting")
     r.h2("A.2 Git commit history")
-    r.p("The group kept its scripts, diagrams, logs and screenshots in one Git repository. {commits} lists every commit from the "
-        "first to the latest at the time of writing, with the account that made it.")
-    log = subprocess.run(["git", "log", "--all", "--reverse", "--date=short", "--format=%ad\t%h\t%an\t%s"], cwd=ROOT,
-                         capture_output=True, encoding="utf-8", check=True).stdout
-    r.table("commits", "Commits in the repository", ["Date", "Commit", "Account", "Change"],
-            [line.split("\t") for line in log.splitlines()], [2.3, 1.9, 2.8, 9.0], size=9)
     r.picture(SHOT + "github_commits.png", "github", "The commits page on GitHub")
 
 

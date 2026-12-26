@@ -1,5 +1,5 @@
 # Open the report in Word, update the table of contents, and save it as a PDF.
-param([string]$Name = 'G2_TT1L_Assignment1')
+param([string]$Name = 'G2_TT1L_Assignment1_FINAL')
 $folder = Join-Path (Split-Path (Split-Path $PSScriptRoot)) 'report'
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
