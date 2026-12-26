@@ -257,7 +257,8 @@ def task3(r):
         ["item_info", "No price", "Kept, price left empty", "84,997"]], [2.4, 6.6, 4.8, 2.2], right=(3,))
     r.p("The real file has missing seconds and duplicates, but no missing users, negative quantities or mixed date formats. To "
         "test those rules we added five bad rows and marked them with `is_simulated = TRUE`. One of the 338 "
-        "duplicates is simulated.")
+        "duplicates is simulated. The file has 12,005 times without seconds. Of these, 25 were duplicates and were rejected, "
+        "so 11,980 were repaired.")
     r.p("**1. Raw data.** {raw} shows line 2, which is correct, two real lines without seconds (55 and 56), and our five "
         "simulated rows.", keep=True)
     r.picture(SHOT + "24_dq_raw.png", "raw", "Raw rows before cleaning: no user, a user that does not exist, quantity −2, "

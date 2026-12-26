@@ -123,3 +123,4 @@ Indexes:
 Has OIDs: no
 Options: orientation=row, compression=no
 
+-- 12,005 raw order times have no seconds; 25 of those lines were rejected as duplicates, 11,980 repaired (checked 2026-12-26)

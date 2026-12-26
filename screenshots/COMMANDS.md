@@ -8,7 +8,7 @@ Every command was tested. Save each picture in `screenshots/` under the name sho
 docker exec -it og7e su - omm -c "gsql -d cit6234 -r -v PROMPT1='%/%R%# '"
 ```
 
-For timings (01 to 10): run the commands once, type `\! clear`, run them again, and capture the second run. Do not use the AI model in the five minutes before.
+For timings (01 to 10): run the commands twice, type `\! clear`, run them a third time, and capture that run. The first run after a break is slow, because the data is not in memory yet. Do not use the AI model in the five minutes before.
 
 **DBeaver pictures.** SQL editor on top, result below, and the status line under the grid, which shows the row count and the time.
 
@@ -230,6 +230,8 @@ You should see: No large sort, about 200 ms.
 ```
 
 You should see: Three psort indexes in both, and 13 partitions in the second.
+
+**When batch 2 is finished, run `SET search_path = public;`** (or log in again). Otherwise the later pictures show the Task 5 copy of the fact table.
 
 ## Batch 3: date dimension (DBeaver)
 

@@ -5,10 +5,10 @@ Status: missing, done or retake. The exact commands are in [COMMANDS.md](COMMAND
 | File | Batch | Status |
 |---|---|---|
 | `01_t48_q1.png` | 1 | done, checked |
-| `02_t48_q2.png` | 1 | missing |
-| `03_t48_q3.png` | 1 | missing |
-| `04_t48_q4.png` | 1 | missing |
-| `05_t48_tables.png` | 1 | missing |
+| `02_t48_q2.png` | 1 | retake: first run, data not in memory yet |
+| `03_t48_q3.png` | 1 | retake: first run, data not in memory yet |
+| `04_t48_q4.png` | 1 | retake: first run, data not in memory yet |
+| `05_t48_tables.png` | 1 | done, checked |
 | `06_t5_before.png` | 2 | missing |
 | `07_t5_indexes.png` | 2 | missing |
 | `08_t5_partitions.png` | 2 | missing |
