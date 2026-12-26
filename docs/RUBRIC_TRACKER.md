@@ -24,7 +24,7 @@ Updated 27 December 2026. The audit below shows how the project stood before the
 | 6.2 | 6 | done, 17,628 passages | - | done | written |
 | 6.3 | 6 | done, three examples | - | done | written |
 | 6.4 | 4 | done, 100 questions | - | done | written |
-| 7.1 | 1 | - | - | - | written |
+| 7.1 | 1 | - | - | - | Hadi's written, three members missing |
 | 7.2 | 2 | - | - | - | Hadi's written, three members missing |
 
 ## Audit before the rebuild
