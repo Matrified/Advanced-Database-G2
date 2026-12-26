@@ -1,0 +1,11 @@
+ source_line |   record_key   |   issue_code    |      action       |              raw_value               
+-------------+----------------+-----------------+-------------------+--------------------------------------
+          55 | 18|1150546     | MISSING_SECONDS | SET_SECONDS_TO_00 | 2018-06-17 15:25:
+          56 | 18|1187782     | MISSING_SECONDS | SET_SECONDS_TO_00 | 2018-06-17 15:25:
+     9000001 | |4803330       | MISSING_USER    | REJECTED          | quantity=1 time=2018-06-10 22:11:02
+     9000002 | 999999|4803330 | UNKNOWN_USER    | REJECTED          | quantity=1 time=2018-06-10 22:11:02
+     9000003 | 0|4803330      | BAD_QUANTITY    | REJECTED          | quantity=-2 time=2018-06-10 22:15:00
+     9000004 | 0|4803330      | BAD_DATE_FORMAT | REJECTED          | quantity=1 time=10/06/2018 22:11
+     9000005 | 0|4803330      | DUPLICATE_ROW   | REJECTED          | quantity=2 time=2018-06-10 22:11:02
+(7 rows)
+

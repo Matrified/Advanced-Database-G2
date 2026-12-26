@@ -1,0 +1,30 @@
+-- Third run in a row, SET search_path = t5_both, public
+Row Adapter (actual time=1328.104..1328.104 rows=38 loops=1)
+   ->  Vector Sort (actual time=1328.098..1328.098 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate (actual time=1321.629..1321.634 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort (actual time=968.800..1154.110 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25880kB
+                     ->  Vector Sonic Hash Join (actual time=23.984..112.862 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join (actual time=23.705..96.212 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join (actual time=0.416..22.484 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  Vector Partition Iterator (actual time=0.131..11.816 rows=463673 loops=1)
+                                             Iterations: 3
+                                             ->  Partitioned CStore Scan on fact_order_line f (actual time=0.189..11.498 rows=463673 loops=3)
+                                                   Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                                   Selected Partitions:  9..11
+                                       ->  CStore Scan on dim_date d (actual time=0.116..0.147 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i (actual time=0.085..13.032 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c (actual time=0.079..0.094 rows=3299 loops=1)
+ Total runtime: 1330.626 ms
+(28 rows)

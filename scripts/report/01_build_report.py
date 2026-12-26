@@ -29,9 +29,10 @@ SEEN = {
     # Task 5, total runtime in each picture, ms
     "t5_plain": "1,207.8", "t5_index": "1,324.9", "t5_part": "1,177.6",
     "t5_rewritten": "198.3",
-    # Task 4 execution time from the DBeaver status line
-    "t41": "0.002 s", "t43": "0.387 s", "t44": "1.417 s", "t45": "4.099 s",
-    "t46": "0.357 s", "t47": "0.278 s",
+    "t5_both": "1,330.6",       # logs/t5_both_plan.out, no picture yet
+    # Task 4, date and time of execution in the DBeaver status line
+    "t41": "2026-12-27 00:17:50", "t43": "2026-12-27 05:28:27", "t44": "2026-12-27 05:29:02",
+    "t45": "2026-12-27 05:31:39", "t46": "2026-12-27 05:32:19", "t47": "2026-12-27 05:34:11",
     # Task 6, answers in the pictures
     "a1_without": "Every 76 years", "a1_with": "2061",
     "a2_without": "China", "a2_with": "Bill Gates",
@@ -88,7 +89,7 @@ def task1(r):
         ["user_order", "1,458,498", "user_id, item_id, count, datetime"],
         ["item_info", "6,882,866", "item_id, three category levels, brand_code, price, item_name"],
         ["user", "100,000", "user_id, gender, age range"]], [3.2, 2.6, 10.2], right=(1,))
-    r.picture(SHOT + "37_dataset_page.png", "dataset", "The dataset page of the authors on GitHub")
+    r.picture(SHOT + "37_dataset_page.png", "dataset", "The dataset page of the authors on GitHub", height=12.5)
     r.p("The first order was placed on 18 February 2018 and the last on 18 February 2019. The order and item counts "
         "above leave out the header line, so they are one lower than on the GitHub page. A fourth file with 52,983,324 "
         "clicks is not used, because our questions are about sales.")
@@ -121,9 +122,9 @@ def task1(r):
          "Which age groups to aim a campaign at"]], [2.9, 5.2, 3.9, 4.0], size=9.5)
 
     r.h2("1.3 ERD, 3NF model and conceptual schema")
-    r.p("{sketch} is our first idea. {erd} is the final model, drawn in draw.io with the real column names of the "
+    r.p("{sketch} is our hand-drawn brainstorming sketch. {erd} is the final model, drawn in draw.io with the real column names of the "
         "tables in our database.")
-    r.picture("handwritten/sketch.jpg", "sketch", "Our first sketch, with one CATEGORY box", height=17)
+    r.picture(SHOT + "handwritten brainstorming erd.jpeg", "sketch", "Our brainstorming sketch, with one CATEGORY box", width=14.5)
     r.picture("diagrams/01_3nf_erd.png", "erd", "ERD of the operational database in third normal form")
     r.p("**Many-to-many relationship.** One basket can hold many items, and one item appears in many baskets. "
         "`oltp_basket_line` resolves this. Its primary key is the basket key plus `item_id`, and it holds the "
@@ -171,7 +172,7 @@ def task2(r):
     r.table("grain", "Row count at our grain and at two other grains", ["Grain", "Rows"], [
         ["Order line (our choice)", "1,458,161"], ["Basket (one user at one time)", "790,148"],
         ["Day", "366"]], [8, 4], right=(1,))
-    r.picture("handwritten/grain_worksheet.jpg", "worksheet", "Our handwritten grain worksheet", height=15)
+    r.picture(SHOT + "handwritten grain sheet.jpeg", "worksheet", "Our handwritten grain worksheet")
 
     r.h2("2.3 Dimensions")
     r.h3("Date dimension")
@@ -286,7 +287,7 @@ def task3(r):
     r.p("**4. Error log.** Rejected rows go to `etl_reject_log` and repaired rows to `etl_fix_log`. Both keep the file, "
         "the line number, an issue code, the action, the original value and the time. Anyone can go back to the "
         "source line and check our decision.", keep=True)
-    r.picture(SHOT + "26_dq_log_retake.png", "log", "Log entries for the seven problem rows")
+    r.output(SHOT + "26_dq_log_new.png", "logs/dq_log_rows.out", "log", "Log entries for the seven problem rows")
     r.p("We keep products without a price, because the order itself is real and still counts in units. Filling in an average "
         "price would invent revenue. As a result, 125,587 of the 1,458,161 fact rows have no amount, and `SUM` skips them.")
 
@@ -299,7 +300,7 @@ def task3(r):
         "at midnight matched. Only 93 rows were loaded. The row count check showed the problem, and joining on the date number fixed it.")
     r.p("These checks run after every load:", keep=True)
     r.sql("sql/etl/06_verify.sql", "-- 1.", size=8)
-    r.picture(SHOT + "27_verify.png", "verify", "Results of the three verification queries")
+    r.picture(SHOT + "27_verify.png", "verify", "Results of the three verification queries", height=11)
     r.bullets([
         "**Row count.** 1,458,503 raw rows minus 342 rejected rows gives 1,458,161, the same as the fact table.",
         "**Orphans.** 0 for every dimension that the fact table points to.",
@@ -308,7 +309,7 @@ def task3(r):
 
 def task4(r):
     r.h1("Task 4: SQL Implementation")
-    r.p("All amounts are in yuan at listed price. Each picture shows the time the statement was run.")
+    r.p("All amounts are in yuan at listed price. The date and time of each run are given below its output.")
 
     r.h2("4.1 Stored procedure: monthly category report")
     r.p("The category manager needs the same report every month. The procedure takes the month and the lowest revenue worth "
@@ -318,7 +319,7 @@ def task4(r):
     r.picture(SHOT + "28_t41_procedure.png", "sp", "First five rows of the report for November 2018")
     r.p("**What it tells a manager:** Home Appliances earned the most in November 2018, 11,974,338 yuan from 6,578 buyers, "
         "1.8 times as much as Computers & Office in second place.")
-    r.p("**Executed:** " + seen("t41", "28_t41_procedure.png") + " (DBeaver status line, picture 28)")
+    executed(r, "t41", "28_t41_procedure.png")
 
     r.h2("4.2 Trigger: unusually large orders")
     r.p("A very large quantity can be a typing mistake or a reseller. The rule is that more than 100 units of one item "
@@ -332,7 +333,7 @@ def task4(r):
     r.picture(SHOT + "31_t42_blocked.png", "trg3", "The order of 600 units is refused")
     r.p("**What it tells a manager:** the 150-unit order went through and is on the list to be checked, while the 600-unit "
         "order was stopped before it was saved.")
-    r.p("**Executed:** no timing: the trigger test is shown in pictures 30 and 31.")
+    r.p("**Executed:** 2026-12-27 00:27:34 ({trg1}) and 2026-12-27 00:29:14 ({trg2})")
 
     r.h2("4.3 User-defined function: repeat buyers")
     r.p("The function measures loyalty to a product. It counts how many of its buyers bought it again on another day, and "
@@ -343,17 +344,17 @@ def task4(r):
     r.picture(SHOT + "32_t43_function.png", "fn", "Repeat-buyer level of the five best-selling cleaning and paper items")
     r.p("**What it tells a manager:** about one in five buyers of the two best-selling tissue products came back for more, "
         "so a repeat-delivery offer fits these products better than the last detergent on the list, with 6.6%.")
-    r.p("**Executed:** " + seen("t43", "32_t43_function.png") + " (DBeaver status line, picture 32)")
+    executed(r, "t43", "32_t43_function.png")
 
     r.h2("4.4 Complex query: where to invest")
     r.p("The question is: based on the last quarter of 2018, which categories should we invest in, watch or review? A "
-        "category is marked Invest if it earned at least 5 million yuan and its products have an average listed price of at least 150 "
+        "category is marked Invest if it earned at least 5 million yuan and the average listed price of its order lines is at least 150 "
         "yuan. It is marked Monitor from 1.5 million yuan. Anything below that is marked Urgent Review.")
     r.sql("sql/analytical_queries/01_complex_query.sql", "SELECT")
-    r.picture(SHOT + "33_t44_complex.png", "complex", "First rows of the category actions")
+    r.picture(SHOT + "33_t44_complex.png", "complex", "The action for each of the 38 categories")
     r.p("**What the manager should do:** put next quarter’s extra stock and advertising into Home Appliances, Computers & "
         "Office and Mobile Phones, the only three categories marked Invest.")
-    r.p("**Executed:** " + seen("t44", "33_t44_complex.png") + " (DBeaver status line, picture 33)")
+    executed(r, "t44", "33_t44_complex.png")
 
     r.h2("4.5 Grouping with subtotals")
     r.p("`ROLLUP` adds a subtotal for each category and a grand total. `COALESCE` replaces the empty labels of those rows, "
@@ -362,7 +363,7 @@ def task4(r):
     r.picture(SHOT + "34_t45_rollup.png", "rollup", "Largest totals and subtotals of 2018")
     r.p("**What it tells a manager:** Home Appliances depends on premium products, which bring in 48.6 of its 63.7 "
         "million yuan from 27% of its order lines.")
-    r.p("**Executed:** " + seen("t45", "34_t45_rollup.png") + " (DBeaver status line, picture 34)")
+    executed(r, "t45", "34_t45_rollup.png")
 
     r.h2("4.6 View: monthly category revenue")
     r.p("The view hides the joins, so a manager or a reporting tool can read one simple table.")
@@ -371,7 +372,7 @@ def task4(r):
     r.picture(SHOT + "35_t46_view.png", "view", "The view for November 2018")
     r.p("**What it tells a manager:** Food & Drinks has the most buyers of the top five, 8,969, but earns only 3.1 million yuan, so "
         "it brings people in while Home Appliances brings the money.")
-    r.p("**Executed:** " + seen("t46", "35_t46_view.png") + " (DBeaver status line, picture 35)")
+    executed(r, "t46", "35_t46_view.png")
 
     r.h2("4.7 Window function: monthly growth")
     r.p("**Why a window function:** `LAG` puts last month’s revenue on the same row as this month’s, so growth can be "
@@ -381,7 +382,7 @@ def task4(r):
     r.picture(SHOT + "36_t47_window.png", "window", "Monthly growth of Mobile Phones")
     r.p("**What it tells a manager:** phone sales grew 67.3% in November 2018 and fell 25.1% in December, so stock for "
         "phones should be ready before November.")
-    r.p("**Executed:** " + seen("t47", "36_t47_window.png") + " (DBeaver status line, picture 36)")
+    executed(r, "t47", "36_t47_window.png")
 
     storage(r)
 
@@ -475,7 +476,7 @@ def task5(r):
     r.p("`ANALYZE` matters. Without it the database does not know how many rows each partition holds and can choose a slow plan.")
     r.picture(SHOT + "11_t5_tables.png", "t5tables", "The indexed version, and the version with indexes and 13 partitions")
     r.h2("5.3 Before and after")
-    r.p("Each picture on the next pages shows the same query on another version of the table. The first, uncounted run "
+    r.p("The next pages show the plan of the same query on each version of the table. The first, uncounted run "
         "loaded the data into memory.")
     r.code("SET search_path = t5_plain, public;     -- then t5_index, t5_part and t5_both\nEXPLAIN (ANALYZE, COSTS OFF)\n"
            "SELECT ...                              -- the query of Task 4.4")
@@ -485,9 +486,12 @@ def task5(r):
                               ("08_t5_partitions.png", "t5c", "After: partitions only. The plan reads partitions 9 to 11."),
                               ("09_t5_both.png", "t5d", "After: indexes and partitions"),
                               ("10_t5_rewritten.png", "t5e", "Extra step: the rewritten query on the partitioned table")):
-        r.picture(SHOT + file, label, text, width=26, height=15.2)
+        if file.startswith("09"):
+            r.output(SHOT + file, "logs/t5_both_plan.out", label, text, code_width=720, width=26, height=15.2)
+        else:
+            r.picture(SHOT + file, label, text, width=26, height=15.2)
     r.turn(False)
-    r.table("t5times", "Execution time before and after, in ms", ["Optimisation", "Time in the picture", "Median of 5 runs", "Change in median"], [
+    r.table("t5times", "Execution time before and after, in ms", ["Optimisation", "Time in the plan above", "Median of 5 runs", "Change in median"], [
         ["Before (no indexes, no partitions)", seen("t5_plain", "06_t5_before.png"), "1,387.05", "–"],
         ["After (indexes only)", seen("t5_index", "07_t5_indexes.png"), "1,269.52", "8.5% faster"],
         ["After (partitions only)", seen("t5_part", "08_t5_partitions.png"), "1,229.02", "11.4% faster"],
@@ -495,12 +499,12 @@ def task5(r):
     r.h2("5.4 Why the gain is below 40%")
     r.bullets([
         "**The indexes are not used.** No plan contains an index scan. The query needs 463,673 of the 1,458,161 rows, about one "
-        "in three. Reading the needed columns from start to end is cheaper than looking up that many rows through an index. The small "
-        "difference in the second row of {t5times} is normal variation between runs.",
+        "in three. Reading the needed columns from start to end is cheaper than looking up that many rows through an index. In {t5b} the query "
+        "is slower than before and in the median it is faster, so the difference is normal variation between runs.",
         "**The partitions work, but on a small part of the query.** The plan reads only partitions 9 to 11 (October to December), and the scan "
-        "of the fact table drops from about 32 ms in picture 06 to about 10 ms in picture 08. That saves little when the whole query takes 1,300 ms.",
+        "of the fact table drops from about 32 ms ({t5a}) to about 10 ms ({t5c}). That saves little when the whole query takes more than 1,100 ms.",
         "**Most of the time goes to one sort.** `COUNT(DISTINCT user_key)` makes openGauss sort 437,241 joined rows by category. "
-        "The sort does not fit in its memory and writes 26 MB to disk. In picture 06 the joins finish at about 121 ms and the sort at "
+        "The sort does not fit in its memory and writes 26 MB to disk. In {t5a} the joins finish at about 121 ms and the sort at "
         "about 1,067 ms, out of 1,208 ms in total. Neither an index nor a partition removes this step."])
     r.p("**What we would do differently.** We looked for the slow step first and then changed the query. The new version makes one row for "
         "each buyer in each category, so counting buyers becomes a simple `COUNT(*)` and the sort disappears. It gives the same 38 rows.")
@@ -575,8 +579,10 @@ def task6(r):
         ["Recall@5", "Share of questions with a right passage in the first 5", "0.95", "0.93"],
         ["MRR", "How near the top the first right passage is (1 = always first)", "0.89", "0.80"],
         ["NDCG@10", "How good the order of the first 10 is (1 = perfect)", "0.67", "0.55"],
-        ["Median time", "Time for one search in openGauss (picture 20)", "1.8 ms", "2.6 ms"]], [2.7, 8.1, 2.5, 2.5], right=(2, 3))
-    r.p("Vector search is better on all three quality measures. BM25 is a little quicker, but both are too fast for a user to notice.")
+        ["Median time", "Time for one search in openGauss", "1.8 ms", "2.6 ms"]], [2.7, 8.1, 2.5, 2.5], right=(2, 3))
+    r.p("Vector search is better on all three quality measures. "
+        "The search times change from run to run. Here vector search was quicker, but in an earlier run it took 1.6 ms and BM25 0.9 ms. "
+        "Both are too fast for a user to notice.")
     r.p("**Which questions favour which method**", keep=True)
     r.bullets([
         "**Vector search** wins when the question and the article use different words. Examples are “who has the most money in the world in "
@@ -600,17 +606,35 @@ def task6(r):
         "the answer was not in the passages given to the model. Scoring passages would show this."])
 
 
+# Each member writes their own. A name without an entry stays marked in the report.
+REFLECTIONS = {"Hadi Abdulla": [
+    "I led Task 1, Tasks 2.1 and 2.2, and the SQL in Tasks 4.1 to 4.7. I used generative AI for much of the code, then ran "
+    "the queries on my laptop and checked the results.",
+    "Our hardest design decision was what counts as one order, because the JD.com data has no order number. We treated one user "
+    "at one time as one basket and kept one row for each item line. This matters because 96,992 of the 790,148 baskets mix top "
+    "categories, so one row per basket would give wrong category revenue.",
+    "If I redid one part without generative AI, I would redo the ERD. I would draw it from the raw files first and find the "
+    "links between the three category levels myself.",
+    "One step where AI was wrong was the date dimension. Its first version had 31 public holidays and missed 30 and 31 December "
+    "2018, which belong to the 2019 New Year holiday. We corrected it to 33 and ran the holiday comparison again."]}
+CONTRIBUTIONS = {"Hadi Abdulla":
+    "Led Tasks 1, 2.1, 2.2 and 4.1 to 4.7. Also built and ran the database, ETL, Tasks 4.8, 5 and 6, took the screenshots and "
+    "assembled the report, with generative AI assistance."}
+
+
 def task7(r):
     r.h1("Task 7: Reflections and Contribution")
     r.h2("7.1 Individual reflections")
-    for n, (name, number) in enumerate(MEMBERS):
-        p = r.doc.add_paragraph()
-        p.paragraph_format.space_before, p.paragraph_format.keep_with_next = Pt(10), True
-        run = p.add_run(f"{name} ({number})"); run.bold = True
-        r.p(f"[[Reflection of {name}, 150 to 200 words, written by this member]]")
+    for name, number in MEMBERS:
+        r.h3(f"{name} ({number})")
+        for text in REFLECTIONS.get(name, [f"[[Reflection of {name}]]"]):
+            r.p(text)
     r.h2("7.2 Contribution statement")
-    r.picture("handwritten/contribution_statement.jpg", "contribution", "Contribution statement signed by all four members", height=19)
+    r.p("We declare that the work below was done by each member, and that every member can run and explain it.")
     r.p("The scripts, diagrams and results are in the group’s Git repository: https://github.com/Matrified/Advanced-Database-G2")
+    r.table("contribution", "Contribution of each member", ["Name and student ID", "Contribution", "Signature", "Date"],
+            [[f"{name}\n{number}", CONTRIBUTIONS.get(name, f"[[Contribution of {name}]]") + "\n", "", ""] for name, number in MEMBERS],
+            [3.4, 6.8, 3.6, 2.2])
 
 
 def references(r):

@@ -2,30 +2,30 @@
 
 ## Status now
 
-Updated 26 December 2026. The audit below shows how the project stood before the rebuild.
+Updated 27 December 2026. The audit below shows how the project stood before the rebuild.
 
 | Line | Marks | Database and scripts | Diagram | Pictures and handwriting | Report text |
 |---|---:|---|---|---|---|
-| 1.1 | 3 | - | - | missing | written |
+| 1.1 | 3 | - | - | done | written |
 | 1.2 | 5 | - | - | - | written |
-| 1.3 | 8 | done, three category tables | drawn, Hadi to review | sketch missing | written |
+| 1.3 | 8 | done, three category tables | done | done | written |
 | 2.1 | 3 | - | - | - | written |
-| 2.2 | 3 | done, order_line_no added | drawn, Hadi to review | worksheet missing | written |
-| 2.3 | 8 | done, 33 holidays | - | missing | written |
+| 2.2 | 3 | done, order_line_no added | done | done | written |
+| 2.3 | 8 | done, 33 holidays | - | done | written |
 | 2.4 | 2 | done | - | - | written |
-| DDL | 4 | done | - | missing | written |
-| 3.1 | 4 | done | drawn, Hadi to review | - | written |
-| 3.2 | 4 | done, 5 simulated bad rows | - | missing | written |
-| 3.3 | 4 | done, 0 orphans | - | missing | written |
-| 4.1 to 4.7 | 7 | done | - | missing | written |
-| 4.8 | 12 | done, timings saved | - | 1 of 5 done | written |
-| 5 | 10 | done, timings saved | - | missing | written |
-| 6.1 | 4 | - | drawn, Hadi to review | - | written |
-| 6.2 | 6 | done, 17,628 passages | - | missing | written |
-| 6.3 | 6 | done, three examples | - | missing | written |
-| 6.4 | 4 | done, 100 questions | - | missing | written |
+| DDL | 4 | done | - | done | written |
+| 3.1 | 4 | done | done | - | written |
+| 3.2 | 4 | done, 5 simulated bad rows | - | picture 26 to retake | written |
+| 3.3 | 4 | done, 0 orphans | - | done | written |
+| 4.1 to 4.7 | 7 | done | - | done | written |
+| 4.8 | 12 | done, timings saved | - | done | written |
+| 5 | 10 | done, timings saved | - | picture 09 missing | written |
+| 6.1 | 4 | - | done | - | written |
+| 6.2 | 6 | done, 17,628 passages | - | done | written |
+| 6.3 | 6 | done, three examples | - | done | written |
+| 6.4 | 4 | done, 100 questions | - | done | written |
 | 7.1 | 1 | - | - | - | written |
-| 7.2 | 2 | - | - | - | each member writes their own |
+| 7.2 | 2 | - | - | - | Hadi's written, three members missing |
 
 ## Audit before the rebuild
 
