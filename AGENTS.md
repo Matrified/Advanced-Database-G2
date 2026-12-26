@@ -19,7 +19,7 @@ Read these files before you change anything:
 - Never invent numbers, timings, row counts, screenshots or group discussions. Every number in the report must come from a real command output saved in `logs/` or shown in `screenshots/`.
 - Every SQL script must run on the installed openGauss version. Test it, then save it.
 - SQL files live in `sql/<area>/`, Python scripts in `scripts/<area>/`. Use one naming style: `NN_topic.sql` or `nn_topic.py`.
-- Keep credentials out of the repository. Use `sql/environment/env.example` for names only.
+- Keep credentials out of the repository. The scripts run through the container and need no password.
 - Update `docs/RUBRIC_TRACKER.md` and `docs/IMPLEMENTATION_LOG.md` after each completed step.
 - One task = one SQL script. Do not duplicate an existing implementation.
 - Use the same fact grain and dimension keys in the ERD, the DDL, the ETL and the report.

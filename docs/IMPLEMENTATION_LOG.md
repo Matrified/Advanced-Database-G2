@@ -44,3 +44,4 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 - 100 questions scored again, with the same result as before: `logs/rag_evaluation.out`.
 - The Task 6 scripts now run SQL through the container, so they need no password.
 - Timings are about three times slower while the AI model is in memory. Take timing screenshots with the model unloaded.
+- Task 5 extra timings saved in `logs/times_task5_extra.csv`: the rewritten query takes 228.3 ms on the plain table and 203.1 ms on the partitioned one. The original query with 256 MB of sort memory takes 518.8 ms.
