@@ -60,4 +60,4 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 - The Executed lines in Task 4 show the date and time from the DBeaver status line.
 - Pictures 09 and 26 retaken by Hadi and checked.
 - Appendix added: a blank meeting record and the real commit history, read from Git when the report is built.
-- Final audit: numbers checked again in the database, the wrong-grain example measured (`logs/wrong_grain.out`), dim_date attributes and the Task 6 helper code added. The one report is `report/G2_TT1L_Assignment1_FINAL`.
+- Final audit: numbers checked again in the database, the wrong-grain example measured (`logs/wrong_grain.out`), dim_date attributes and the Task 6 helper code added. The one report is `report/G2_TT1L_Assignment1`.

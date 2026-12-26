@@ -1,4 +1,4 @@
-"""Build the report: report/G2_TT1L_Assignment1_FINAL.docx
+"""Build the report: report/G2_TT1L_Assignment1.docx
 
 Code comes from the tested scripts, diagrams from diagrams/, pictures from screenshots/ and
 handwritten/. A picture that does not exist yet becomes a yellow box. Numbers that must be
@@ -15,7 +15,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm, Pt
 from docx_parts import ROOT, Report, element, missing, numbers
 
-OUT = ROOT / "report" / (sys.argv[1] if len(sys.argv) > 1 else "G2_TT1L_Assignment1_FINAL.docx")
+OUT = ROOT / "report" / (sys.argv[1] if len(sys.argv) > 1 else "G2_TT1L_Assignment1.docx")
 SHOT = "screenshots/"
 MEMBERS = [("Hadi Abdulla", "242UC243PP"), ("Toh Shi Jun", "252UC254RW"),
            ("Lee Xin Wei", "251UC2517T"), ("Teoh Xing Ru", "263UC243Z9")]
