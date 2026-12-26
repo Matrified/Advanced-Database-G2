@@ -58,4 +58,5 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 
 - Handwritten sketch and grain worksheet, Hadi's reflection and Hadi's contribution line added. Signature boxes are empty.
 - The Executed lines in Task 4 show the date and time from the DBeaver status line.
-- Pictures 09 and 26 are not usable yet. The report shows the text output in `logs/t5_both_plan.out` and `logs/dq_log_rows.out`; the pictures replace it when they exist.
+- Pictures 09 and 26 retaken by Hadi and checked.
+- Appendix added: a blank meeting record and the real commit history, read from Git when the report is built.

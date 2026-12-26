@@ -164,16 +164,16 @@ class Report:
         p.paragraph_format.space_after, p.paragraph_format.line_spacing = Pt(0), 0.7
 
     # ---- code -------------------------------------------------------------
-    def code(self, text, size=8.5, width=442, keep=False):
+    def code(self, text, size=8.5):
         """Code as real text in a light box, so it can be copied and may run over a page."""
         lines = text.strip("\n").split("\n")
-        size = min(size, int(2 * width / (0.55 * max(len(x) for x in lines))) / 2)   # no line may wrap
+        size = min(size, int(2 * 442 / (0.55 * max(len(x) for x in lines))) / 2)   # no line may wrap
         for n, line in enumerate(lines):
             p = self.doc.add_paragraph()
             f = p.paragraph_format
             f.space_after, f.line_spacing = Pt(8 if n == len(lines) - 1 else 0), 1.0
             f.left_indent, f.right_indent = Cm(0.2), Cm(0.2)
-            f.keep_with_next = len(lines) <= 45 and (keep or n < len(lines) - 1)
+            f.keep_with_next = len(lines) <= 45 and n < len(lines) - 1
             borders = element("w:pBdr")
             for side in ("top", "left", "bottom", "right"):
                 borders.append(element("w:" + side, val="single", sz=4, space=4, color="BFBFBF"))
@@ -221,15 +221,6 @@ class Report:
             p.paragraph_format.keep_with_next = True
             p.add_run(f"TO ADD: {path}").bold = True
         self.caption("Figure", label, caption)
-
-    def output(self, picture, log, label, caption, code_width=442, **size):
-        """The screenshot if it exists, otherwise the saved text output of the same query."""
-        if (ROOT / picture).exists():
-            return self.picture(picture, label, caption, **size)
-        missing.append(picture + " (text output used instead)")
-        lines = (ROOT / log).read_text(encoding="utf-8").rstrip().split("\n")
-        self.code("\n".join(x.rstrip() for x in lines if not x.startswith("-- ")), width=code_width, keep=True)
-        self.caption("Figure", label, caption + " (text output of gsql)")
 
     def turn(self, landscape):
         s = self.doc.add_section(WD_SECTION.NEW_PAGE)

@@ -15,11 +15,11 @@ Updated 27 December 2026. The audit below shows how the project stood before the
 | 2.4 | 2 | done | - | - | written |
 | DDL | 4 | done | - | done | written |
 | 3.1 | 4 | done | done | - | written |
-| 3.2 | 4 | done, 5 simulated bad rows | - | picture 26 to retake | written |
+| 3.2 | 4 | done, 5 simulated bad rows | - | done | written |
 | 3.3 | 4 | done, 0 orphans | - | done | written |
 | 4.1 to 4.7 | 7 | done | - | done | written |
 | 4.8 | 12 | done, timings saved | - | done | written |
-| 5 | 10 | done, timings saved | - | picture 09 missing | written |
+| 5 | 10 | done, timings saved | - | done | written |
 | 6.1 | 4 | - | done | - | written |
 | 6.2 | 6 | done, 17,628 passages | - | done | written |
 | 6.3 | 6 | done, three examples | - | done | written |

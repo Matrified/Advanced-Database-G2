@@ -12,7 +12,7 @@ Status: missing, done or retake. The exact commands are in [COMMANDS.md](COMMAND
 | `06_t5_before.png` | 2 | done, checked |
 | `07_t5_indexes.png` | 2 | done, checked |
 | `08_t5_partitions.png` | 2 | done, checked |
-| `09_t5_both.png` | 2 | missing: the report shows the text output for now |
+| `09_t5_both.png` | 2 | done, checked |
 | `10_t5_rewritten.png` | 2 | done, checked |
 | `11_t5_tables.png` | 2 | done, checked |
 | `12_date_holidays.png` | 3 | done, checked |
@@ -29,7 +29,7 @@ Status: missing, done or retake. The exact commands are in [COMMANDS.md](COMMAND
 | `23_ddl_fact.png` | 5 | done, checked |
 | `24_dq_raw.png` | 5 | done, checked |
 | `25_dq_clean.png` | 5 | done, checked |
-| `26_dq_log.png` | 5 | retake as `26_dq_log_new.png`: the grid shows the previous query |
+| `26_dq_log updated.png` | 5 | done, checked |
 | `27_verify.png` | 5 | done, checked |
 | `28_t41_procedure.png` | 6 | done, checked |
 | `29_t42_before.png` | 6 | done, checked |
@@ -43,3 +43,5 @@ Status: missing, done or retake. The exact commands are in [COMMANDS.md](COMMAND
 | `37_dataset_page.png` | 7 | done, checked |
 | `handwritten brainstorming erd.jpeg` | - | done, checked |
 | `handwritten grain sheet.jpeg` | - | done, checked |
+| `meeting.png` | - | missing: a real group meeting |
+| `github_commits.png` | - | missing: the GitHub commits page, after the push |

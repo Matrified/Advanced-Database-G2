@@ -4,9 +4,11 @@ Code comes from the tested scripts, diagrams from diagrams/, pictures from scree
 handwritten/. A picture that does not exist yet becomes a yellow box. Numbers that must be
 read from a picture are in SEEN; until they are filled in, the report shows a yellow mark.
 
-Usage: python scripts/report/01_build_report.py
+Usage: python scripts/report/01_build_report.py [file name.docx]
 """
 import shutil
+import subprocess
+import sys
 import time
 
 import docx_parts
@@ -14,7 +16,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm, Pt
 from docx_parts import ROOT, Report, element, missing, numbers
 
-OUT = ROOT / "report" / "G2_TT1L_Assignment1.docx"
+OUT = ROOT / "report" / (sys.argv[1] if len(sys.argv) > 1 else "G2_TT1L_Assignment1.docx")
 SHOT = "screenshots/"
 MEMBERS = [("Hadi Abdulla", "242UC243PP"), ("Toh Shi Jun", "252UC254RW"),
            ("Lee Xin Wei", "251UC2517T"), ("Teoh Xing Ru", "263UC243Z9")]
@@ -29,7 +31,7 @@ SEEN = {
     # Task 5, total runtime in each picture, ms
     "t5_plain": "1,207.8", "t5_index": "1,324.9", "t5_part": "1,177.6",
     "t5_rewritten": "198.3",
-    "t5_both": "1,330.6",       # logs/t5_both_plan.out, no picture yet
+    "t5_both": "1,190.7",
     # Task 4, date and time of execution in the DBeaver status line
     "t41": "2026-12-27 00:17:50", "t43": "2026-12-27 05:28:27", "t44": "2026-12-27 05:29:02",
     "t45": "2026-12-27 05:31:39", "t46": "2026-12-27 05:32:19", "t47": "2026-12-27 05:34:11",
@@ -287,7 +289,7 @@ def task3(r):
     r.p("**4. Error log.** Rejected rows go to `etl_reject_log` and repaired rows to `etl_fix_log`. Both keep the file, "
         "the line number, an issue code, the action, the original value and the time. Anyone can go back to the "
         "source line and check our decision.", keep=True)
-    r.output(SHOT + "26_dq_log_new.png", "logs/dq_log_rows.out", "log", "Log entries for the seven problem rows")
+    r.picture(SHOT + "26_dq_log updated.png", "log", "Log entries for the seven problem rows")
     r.p("We keep products without a price, because the order itself is real and still counts in units. Filling in an average "
         "price would invent revenue. As a result, 125,587 of the 1,458,161 fact rows have no amount, and `SUM` skips them.")
 
@@ -486,10 +488,7 @@ def task5(r):
                               ("08_t5_partitions.png", "t5c", "After: partitions only. The plan reads partitions 9 to 11."),
                               ("09_t5_both.png", "t5d", "After: indexes and partitions"),
                               ("10_t5_rewritten.png", "t5e", "Extra step: the rewritten query on the partitioned table")):
-        if file.startswith("09"):
-            r.output(SHOT + file, "logs/t5_both_plan.out", label, text, code_width=720, width=26, height=15.2)
-        else:
-            r.picture(SHOT + file, label, text, width=26, height=15.2)
+        r.picture(SHOT + file, label, text, width=26, height=15.2)
     r.turn(False)
     r.table("t5times", "Execution time before and after, in ms", ["Optimisation", "Time in the plan above", "Median of 5 runs", "Change in median"], [
         ["Before (no indexes, no partitions)", seen("t5_plain", "06_t5_before.png"), "1,387.05", "–"],
@@ -618,8 +617,14 @@ REFLECTIONS = {"Hadi Abdulla": [
     "One step where AI was wrong was the date dimension. Its first version had 31 public holidays and missed 30 and 31 December "
     "2018, which belong to the 2019 New Year holiday. We corrected it to 33 and ran the holiday comparison again."]}
 CONTRIBUTIONS = {"Hadi Abdulla":
-    "Led Tasks 1, 2.1, 2.2 and 4.1 to 4.7. Also built and ran the database, ETL, Tasks 4.8, 5 and 6, took the screenshots and "
-    "assembled the report, with generative AI assistance."}
+    "Led the project and did most of the implementation.\n"
+    "**Task 1:** chose the JD.com dataset, described the business processes and prepared the 3NF design, including the hand-drawn "
+    "ERD sketch.\n"
+    "**Tasks 2.1 and 2.2:** selected the business process, declared the grain and completed the grain worksheet.\n"
+    "**Tasks 4.1 to 4.7:** ran and tested the stored procedure, trigger, function, complex query, ROLLUP, view and window query.\n"
+    "**Also:** set up openGauss on my laptop, ran the ETL checks, storage comparison, optimisation tests and RAG scripts, took the "
+    "report screenshots, managed the GitHub repository and assembled the report.\n"
+    "Generative AI supported the coding, diagrams and writing, and I ran the queries to check the results."}
 
 
 def task7(r):
@@ -634,7 +639,7 @@ def task7(r):
     r.p("The scripts, diagrams and results are in the group’s Git repository: https://github.com/Matrified/Advanced-Database-G2")
     r.table("contribution", "Contribution of each member", ["Name and student ID", "Contribution", "Signature", "Date"],
             [[f"{name}\n{number}", CONTRIBUTIONS.get(name, f"[[Contribution of {name}]]") + "\n", "", ""] for name, number in MEMBERS],
-            [3.4, 6.8, 3.6, 2.2])
+            [2.9, 8.2, 3.0, 1.9])
 
 
 def references(r):
@@ -659,6 +664,21 @@ def references(r):
         r.write(p, f"[{n}]\t{text}", 10.5)
 
 
+def appendix(r):
+    r.h1("Appendix: Teamwork Evidence")
+    r.h2("A.1 Meeting record")
+    r.table("meetings", "Group meetings", ["Date", "Members present", "Topics", "Decisions"], [["\n", "", "", ""]] * 3, [2.4, 4.0, 4.8, 4.8])
+    r.picture(SHOT + "meeting.png", "meeting", "Online group meeting")
+    r.h2("A.2 Git commit history")
+    r.p("The group kept its scripts, diagrams, logs and screenshots in one Git repository. {commits} lists every commit from the "
+        "first to the latest at the time of writing, with the account that made it.")
+    log = subprocess.run(["git", "log", "--all", "--reverse", "--date=short", "--format=%ad\t%h\t%an\t%s"], cwd=ROOT,
+                         capture_output=True, encoding="utf-8", check=True).stdout
+    r.table("commits", "Commits in the repository", ["Date", "Commit", "Account", "Change"],
+            [line.split("\t") for line in log.splitlines()], [2.3, 1.9, 2.8, 9.0], size=9)
+    r.picture(SHOT + "github_commits.png", "github", "The commits page on GitHub")
+
+
 def build():
     r = Report()
     first = r.doc.sections[0]
@@ -667,7 +687,7 @@ def build():
     p.add_run("CIT6234 Advanced Database, Assignment 1, Group G2 TT1L").font.size = Pt(9)
     p = first.footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r.field(p, "PAGE", "1")
-    for part in (cover, contents, task1, task2, task3, task4, task5, task6, task7, references):
+    for part in (cover, contents, task1, task2, task3, task4, task5, task6, task7, references, appendix):
         part(r)
     for section in r.doc.sections[1:]:
         section.different_first_page_header_footer = False
