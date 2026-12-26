@@ -6,17 +6,17 @@ These rules apply to every agent or person who changes this project.
 
 Read these files before you change anything:
 
-1. `references/assignment_guidelines.pdf` — official task text.
-2. `references/rubric.xlsx` — official mark allocation and penalties.
+1. `CIT6234_Assignment 1_2630.pdf` — official task text.
+2. `CIT6234_Assignment 1_Rubircs.xlsx` — official mark allocation and penalties.
 3. `docs/RUBRIC_TRACKER.md` — current status of each rubric criterion.
-4. `docs/DATASET_RECOMMENDATION.md` — the approved dataset and schema.
+4. `docs/IMPLEMENTATION_LOG.md` — the approved dataset, schema and changes.
 
 ## 2. Hard rules
 
 - The dataset and the schema must have written approval in `docs/IMPLEMENTATION_LOG.md` before any database work starts.
-- Do not edit the four original files in the project root. Work on the copies in `references/` and `report/working/`.
-- Never overwrite the working report without a timestamped backup in `report/working/backup/`.
-- Never invent numbers, timings, row counts, screenshots or group discussions. Every number in the report must come from a real command output saved in `evidence/` or `logs/`.
+- Do not edit the four original files in the project root. Work on the report in `report/`.
+- Never overwrite the working report without a timestamped backup in `report/backup/`.
+- Never invent numbers, timings, row counts, screenshots or group discussions. Every number in the report must come from a real command output saved in `logs/` or shown in `screenshots/`.
 - Every SQL script must run on the installed openGauss version. Test it, then save it.
 - SQL files live in `sql/<area>/`, Python scripts in `scripts/<area>/`. Use one naming style: `NN_topic.sql` or `nn_topic.py`.
 - Keep credentials out of the repository. Use `sql/environment/env.example` for names only.
@@ -26,7 +26,7 @@ Read these files before you change anything:
 
 ## 3. Rubric facts to remember
 
-- Total is 100 marks. The rubric sub-items add up to 100. The PDF task headings add up to 107. Use the rubric sub-items (see `docs/REFERENCE_AUDIT.md`).
+- Total is 100 marks. The rubric sub-items add up to 100. The PDF task headings add up to 107. Use the rubric sub-items.
 - Automatic penalties exist for: no hand-drawn ERD photo, no handwritten grain worksheet, a query with `(0 rows)` and no explanation, no data quality issue, orphan fact rows with no explanation, missing screenshots, no `EXPLAIN ANALYZE` timing, identical reflections.
 
 ## 4. Environment

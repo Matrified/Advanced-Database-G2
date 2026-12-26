@@ -1,0 +1,48 @@
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=231.09..231.09 rows=1 width=42) (actual time=0.111..0.113 rows=1 loops=1)
+   ->  CStore Index Scan using fact_order_line_col_pkey on fact_order_line_col  (cost=0.00..231.09 rows=1 width=42) (actual time=0.108..0.110 rows=1 loops=1)
+         Index Cond: (order_line_no = 700000)
+ Total runtime: 2.343 ms
+(4 rows)
+
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=231.09..231.09 rows=1 width=42) (actual time=0.067..0.068 rows=1 loops=1)
+   ->  CStore Index Scan using fact_order_line_col_pkey on fact_order_line_col  (cost=0.00..231.09 rows=1 width=42) (actual time=0.065..0.066 rows=1 loops=1)
+         Index Cond: (order_line_no = 700000)
+ Total runtime: 0.922 ms
+(4 rows)
+
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=231.09..231.09 rows=1 width=42) (actual time=0.055..0.056 rows=1 loops=1)
+   ->  CStore Index Scan using fact_order_line_col_pkey on fact_order_line_col  (cost=0.00..231.09 rows=1 width=42) (actual time=0.053..0.054 rows=1 loops=1)
+         Index Cond: (order_line_no = 700000)
+ Total runtime: 0.901 ms
+(4 rows)
+
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=231.09..231.09 rows=1 width=42) (actual time=0.057..0.058 rows=1 loops=1)
+   ->  CStore Index Scan using fact_order_line_col_pkey on fact_order_line_col  (cost=0.00..231.09 rows=1 width=42) (actual time=0.055..0.056 rows=1 loops=1)
+         Index Cond: (order_line_no = 700000)
+ Total runtime: 0.907 ms
+(4 rows)
+
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=231.09..231.09 rows=1 width=42) (actual time=0.049..0.050 rows=1 loops=1)
+   ->  CStore Index Scan using fact_order_line_col_pkey on fact_order_line_col  (cost=0.00..231.09 rows=1 width=42) (actual time=0.048..0.049 rows=1 loops=1)
+         Index Cond: (order_line_no = 700000)
+ Total runtime: 0.778 ms
+(4 rows)
+
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=231.09..231.09 rows=1 width=42) (actual time=0.050..0.052 rows=1 loops=1)
+   ->  CStore Index Scan using fact_order_line_col_pkey on fact_order_line_col  (cost=0.00..231.09 rows=1 width=42) (actual time=0.048..0.049 rows=1 loops=1)
+         Index Cond: (order_line_no = 700000)
+ Total runtime: 0.797 ms
+(4 rows)
+

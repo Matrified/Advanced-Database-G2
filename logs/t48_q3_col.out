@@ -1,0 +1,48 @@
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=31005.59..31005.59 rows=1 width=116) (actual time=47.960..47.962 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=31005.58..31005.59 rows=1 width=116) (actual time=47.957..47.957 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=20) (actual time=0.055..12.048 rows=1458161 loops=1)
+ Total runtime: 48.612 ms
+(4 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=31005.59..31005.59 rows=1 width=116) (actual time=43.750..43.751 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=31005.58..31005.59 rows=1 width=116) (actual time=43.748..43.748 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=20) (actual time=0.064..9.065 rows=1458161 loops=1)
+ Total runtime: 44.397 ms
+(4 rows)
+
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=31005.59..31005.59 rows=1 width=116) (actual time=49.759..49.760 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=31005.58..31005.59 rows=1 width=116) (actual time=49.754..49.754 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=20) (actual time=0.049..10.339 rows=1458161 loops=1)
+ Total runtime: 50.465 ms
+(4 rows)
+
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=31005.59..31005.59 rows=1 width=116) (actual time=51.249..51.250 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=31005.58..31005.59 rows=1 width=116) (actual time=51.246..51.246 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=20) (actual time=0.059..10.497 rows=1458161 loops=1)
+ Total runtime: 51.925 ms
+(4 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=31005.59..31005.59 rows=1 width=116) (actual time=44.068..44.069 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=31005.58..31005.59 rows=1 width=116) (actual time=44.065..44.066 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=20) (actual time=0.055..9.269 rows=1458161 loops=1)
+ Total runtime: 44.747 ms
+(4 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=31005.59..31005.59 rows=1 width=116) (actual time=46.999..46.999 rows=1 loops=1)
+   ->  Vector Aggregate  (cost=31005.58..31005.59 rows=1 width=116) (actual time=46.997..46.997 rows=1 loops=1)
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=20) (actual time=0.056..9.851 rows=1458161 loops=1)
+ Total runtime: 47.637 ms
+(4 rows)
+

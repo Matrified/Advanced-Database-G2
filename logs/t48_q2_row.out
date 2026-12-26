@@ -1,0 +1,48 @@
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_order_line_row  (cost=0.00..35391.42 rows=960 width=16) (actual time=0.163..127.369 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+ Total runtime: 127.812 ms
+(4 rows)
+
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_order_line_row  (cost=0.00..35391.42 rows=960 width=16) (actual time=0.229..118.615 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+ Total runtime: 118.765 ms
+(4 rows)
+
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_order_line_row  (cost=0.00..35391.42 rows=960 width=16) (actual time=0.231..119.878 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+ Total runtime: 120.101 ms
+(4 rows)
+
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_order_line_row  (cost=0.00..35391.42 rows=960 width=16) (actual time=0.180..125.621 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+ Total runtime: 125.809 ms
+(4 rows)
+
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_order_line_row  (cost=0.00..35391.42 rows=960 width=16) (actual time=0.175..118.690 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+ Total runtime: 118.865 ms
+(4 rows)
+
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on fact_order_line_row  (cost=0.00..35391.42 rows=960 width=16) (actual time=0.219..117.825 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+ Total runtime: 118.025 ms
+(4 rows)
+

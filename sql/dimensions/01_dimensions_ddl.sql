@@ -1,68 +1,53 @@
--- 01_dimensions_ddl.sql
--- Column-store dimension tables (Task 2 deliverable, WITH (ORIENTATION = COLUMN)).
--- Every dimension has a surrogate key (except dim_date: the smart key YYYYMMDD is the key,
--- stated in the report; dim_time: hour 0-23 is the key).
-DROP TABLE IF EXISTS dim_date;
-DROP TABLE IF EXISTS dim_time;
-DROP TABLE IF EXISTS dim_user;
-DROP TABLE IF EXISTS dim_category;
-DROP TABLE IF EXISTS dim_item;
-
--- 1. Date dimension: 2018-02-18 .. 2019-02-18, China public holidays
+-- Dimension tables, column-store.
 CREATE TABLE dim_date (
-    date_key      INT NOT NULL PRIMARY KEY,
-    full_date     DATE NOT NULL,
-    day_of_week   SMALLINT,
-    day_name      VARCHAR(10),
-    day_of_month  SMALLINT,
-    month_number  SMALLINT,
-    month_name    VARCHAR(12),
-    quarter       SMALLINT,
-    year          SMALLINT,
-    week_of_year  SMALLINT,
-    year_month    INT,
-    is_weekend    BOOLEAN,
-    is_holiday    BOOLEAN,
-    holiday_name  VARCHAR(60)
+    date_key       INT NOT NULL PRIMARY KEY,   -- YYYYMMDD
+    full_date      DATE NOT NULL,
+    day_name       VARCHAR(10) NOT NULL,
+    day_of_week    SMALLINT NOT NULL,          -- 1 = Monday
+    day_of_month   SMALLINT NOT NULL,
+    week_of_year   SMALLINT NOT NULL,
+    month_number   SMALLINT NOT NULL,
+    month_name     VARCHAR(10) NOT NULL,
+    quarter        SMALLINT NOT NULL,
+    year           SMALLINT NOT NULL,
+    year_month     INT NOT NULL,               -- YYYYMM
+    is_weekend     BOOLEAN NOT NULL,
+    is_holiday     BOOLEAN NOT NULL,
+    holiday_name   VARCHAR(30)
 ) WITH (ORIENTATION = COLUMN);
 
--- 2. Time of day dimension (hour)
 CREATE TABLE dim_time (
-    time_key       SMALLINT NOT NULL PRIMARY KEY,
-    hour_24        SMALLINT,
-    hour_label     VARCHAR(5),      -- '00:00' .. '23:00'
-    period_of_day  VARCHAR(12),     -- Night / Morning / Afternoon / Evening
-    is_evening_peak BOOLEAN
+    time_key         SMALLINT NOT NULL PRIMARY KEY,   -- hour, 0 to 23
+    hour_label       VARCHAR(5) NOT NULL,
+    period_of_day    VARCHAR(10) NOT NULL,
+    is_evening_peak  BOOLEAN NOT NULL                 -- 19:00 to 23:59
 ) WITH (ORIENTATION = COLUMN);
 
--- 3. User dimension (surrogate key user_key; natural key user_id kept for traceability)
 CREATE TABLE dim_user (
-    user_key    INT NOT NULL PRIMARY KEY,
-    user_id     INT,
-    gender_desc VARCHAR(20),
-    age_range   VARCHAR(10),
-    age_band    VARCHAR(20)         -- Young (16-25) / Adult (26-40) / Middle (41-55) / Senior (56+)
+    user_key     INT NOT NULL PRIMARY KEY,
+    user_id      INT NOT NULL,
+    gender_code  SMALLINT NOT NULL,        -- 0 or 1; the source does not say which is which
+    age_range    VARCHAR(10) NOT NULL,
+    age_band     VARCHAR(20) NOT NULL
 ) WITH (ORIENTATION = COLUMN);
 
--- 4. Category dimension (3 levels of the JD catalogue)
 CREATE TABLE dim_category (
-    category_key INT NOT NULL PRIMARY KEY,
-    cid1         INT,
-    cid1_name    VARCHAR(100),
-    cid2         INT,
-    cid2_name    VARCHAR(100),
-    cid3         INT,
-    cid3_name    VARCHAR(100)
+    category_key  INT NOT NULL PRIMARY KEY,    -- 0 = Unknown
+    cid1          INT NOT NULL,
+    cid1_name     VARCHAR(100) NOT NULL,
+    cid1_name_en  VARCHAR(40) NOT NULL,
+    cid2          INT NOT NULL,
+    cid2_name     VARCHAR(100) NOT NULL,
+    cid3          INT NOT NULL,
+    cid3_name     VARCHAR(100) NOT NULL
 ) WITH (ORIENTATION = COLUMN);
 
--- 5. Item dimension (surrogate key item_key; snowflakes to dim_category)
 CREATE TABLE dim_item (
-    item_key     INT NOT NULL PRIMARY KEY,
-    item_id      BIGINT,
-    item_name    TEXT,
-    brand_code   VARCHAR(20),
-    listed_price NUMERIC(10,2),
-    price_band   VARCHAR(10),       -- Low / Medium / High / Premium / Unknown
-    category_key INT NOT NULL,      -- 0 = Unknown category member
-    cid3         INT
+    item_key      INT NOT NULL PRIMARY KEY,    -- 0 = Unknown
+    item_id       BIGINT NOT NULL,
+    item_name     TEXT,
+    brand_code    VARCHAR(20),
+    listed_price  NUMERIC(10,2),
+    price_band    VARCHAR(10) NOT NULL,
+    category_key  INT NOT NULL                 -- link to dim_category
 ) WITH (ORIENTATION = COLUMN);

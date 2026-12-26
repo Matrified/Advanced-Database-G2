@@ -1,0 +1,11 @@
+stock_row: 16000 of 16000 updates saved in 4.5 s = 3566 per second, 0 refused
+stock_mot: 15163 of 16000 updates saved in 4.1 s = 3709 per second, 837 refused
+    837 ERROR:  Commit: could not serialize access due to concurrent update(0)
+stock_row: 16000 of 16000 updates saved in 4.4 s = 3608 per second, 0 refused
+stock_mot: 15158 of 16000 updates saved in 4.2 s = 3570 per second, 842 refused
+    842 ERROR:  Commit: could not serialize access due to concurrent update(0)
+stock_row: 16000 of 16000 updates saved in 4.9 s = 3282 per second, 0 refused
+stock_mot: 15172 of 16000 updates saved in 4.5 s = 3392 per second, 828 refused
+    828 ERROR:  Commit: could not serialize access due to concurrent update(0)
+stock_col: 1545 of 1600 updates saved in 1.1 s = 1387 per second, 55 refused
+     55 ERROR:  These rows have been deleted or updated

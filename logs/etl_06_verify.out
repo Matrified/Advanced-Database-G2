@@ -1,0 +1,20 @@
+       source        | row_count 
+---------------------+-----------
+ Source (raw)        |   1458503
+ Rejected and logged |       342
+ Fact table          |   1458161
+(3 rows)
+
+ dimension | orphans 
+-----------+---------
+ dim_date  |       0
+ dim_time  |       0
+ dim_user  |       0
+ dim_item  |       0
+(4 rows)
+
+   min    |   max    
+----------+----------
+ 20180218 | 20190218
+(1 row)
+

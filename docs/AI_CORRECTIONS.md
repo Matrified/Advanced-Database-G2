@@ -13,3 +13,6 @@ Real mistakes only. Each member can draw on these for the reflection, in their o
 | 7 | The indexes were B-tree | They are psort, the column-store index type | Read the live table definition |
 | 8 | Growth of +265.8% and −63.2% in the first and last months | Those months are incomplete, so the figures mean nothing | Checked the first and last order dates |
 | 9 | An AI check query was assumed safe | It crashed the database | Container stopped; restarted and recounted |
+| 10 | The rebuilt load joined on `CAST(order_datetime AS DATE)` | In this openGauss mode the cast keeps the time of day, so only 93 of 1,458,161 rows were loaded | The row count check after loading |
+| 11 | Indexes and partitions were expected to speed up the Task 4.4 query | The indexes are not used, and most of the time goes to one sort for COUNT(DISTINCT) | EXPLAIN ANALYZE |
+| 12 | MOT was expected to be faster than row-store when many sessions write at once | On this laptop they are equal, and MOT refuses about 5% of the updates | Test with 8 sessions |

@@ -1,0 +1,180 @@
+                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=56757.86..56757.86 rows=41 width=214) (actual time=1486.206..1486.208 rows=38 loops=1)
+   ->  Vector Sort  (cost=56757.76..56757.86 rows=41 width=214) (actual time=1486.200..1486.201 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=53371.62..56756.66 rows=41 width=214) (actual time=1478.432..1478.437 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort  (cost=53371.62..53747.61 rows=150396 width=38) (actual time=1109.322..1306.527 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25888kB
+                     ->  Vector Sonic Hash Join  (cost=16548.27..40438.76 rows=150396 width=38) (actual time=47.751..234.323 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join  (cost=16042.73..37865.28 rows=150396 width=30) (actual time=46.598..215.811 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join  (cost=369.20..20306.36 rows=101715 width=19) (actual time=2.778..115.628 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  CStore Scan on fact_order_line f  (cost=0.00..17523.97 rows=465348 width=23) (actual time=2.506..103.588 rows=463673 loops=1)
+                                             Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                             Rows Removed by Filter: 994488
+                                       ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.159..0.170 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i  (cost=0.00..10023.60 rows=451995 width=19) (actual time=0.168..34.668 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c  (cost=0.00..464.30 rows=3299 width=16) (actual time=0.753..0.875 rows=3299 loops=1)
+ Total runtime: 1488.891 ms
+(26 rows)
+
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=56757.86..56757.86 rows=41 width=214) (actual time=1456.097..1456.098 rows=38 loops=1)
+   ->  Vector Sort  (cost=56757.76..56757.86 rows=41 width=214) (actual time=1456.092..1456.092 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=53371.62..56756.66 rows=41 width=214) (actual time=1449.318..1449.323 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort  (cost=53371.62..53747.61 rows=150396 width=38) (actual time=1088.054..1283.601 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25888kB
+                     ->  Vector Sonic Hash Join  (cost=16548.27..40438.76 rows=150396 width=38) (actual time=25.099..165.778 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join  (cost=16042.73..37865.28 rows=150396 width=30) (actual time=24.876..145.154 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join  (cost=369.20..20306.36 rows=101715 width=19) (actual time=0.480..55.966 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  CStore Scan on fact_order_line f  (cost=0.00..17523.97 rows=465348 width=23) (actual time=0.144..42.099 rows=463673 loops=1)
+                                             Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                             Rows Removed by Filter: 994488
+                                       ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.151..0.163 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i  (cost=0.00..10023.60 rows=451995 width=19) (actual time=0.080..13.938 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c  (cost=0.00..464.30 rows=3299 width=16) (actual time=0.039..0.055 rows=3299 loops=1)
+ Total runtime: 1458.716 ms
+(26 rows)
+
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=56757.86..56757.86 rows=41 width=214) (actual time=1385.122..1385.124 rows=38 loops=1)
+   ->  Vector Sort  (cost=56757.76..56757.86 rows=41 width=214) (actual time=1385.117..1385.118 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=53371.62..56756.66 rows=41 width=214) (actual time=1378.711..1378.714 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort  (cost=53371.62..53747.61 rows=150396 width=38) (actual time=1028.525..1221.438 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25888kB
+                     ->  Vector Sonic Hash Join  (cost=16548.27..40438.76 rows=150396 width=38) (actual time=23.712..149.111 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join  (cost=16042.73..37865.28 rows=150396 width=30) (actual time=23.503..130.193 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join  (cost=369.20..20306.36 rows=101715 width=19) (actual time=0.426..49.571 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  CStore Scan on fact_order_line f  (cost=0.00..17523.97 rows=465348 width=23) (actual time=0.150..37.302 rows=463673 loops=1)
+                                             Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                             Rows Removed by Filter: 994488
+                                       ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.134..0.147 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i  (cost=0.00..10023.60 rows=451995 width=19) (actual time=0.085..13.304 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c  (cost=0.00..464.30 rows=3299 width=16) (actual time=0.037..0.055 rows=3299 loops=1)
+ Total runtime: 1387.050 ms
+(26 rows)
+
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=56757.86..56757.86 rows=41 width=214) (actual time=1405.227..1405.229 rows=38 loops=1)
+   ->  Vector Sort  (cost=56757.76..56757.86 rows=41 width=214) (actual time=1405.222..1405.222 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=53371.62..56756.66 rows=41 width=214) (actual time=1398.165..1398.169 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort  (cost=53371.62..53747.61 rows=150396 width=38) (actual time=1019.782..1225.840 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25888kB
+                     ->  Vector Sonic Hash Join  (cost=16548.27..40438.76 rows=150396 width=38) (actual time=20.136..142.127 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join  (cost=16042.73..37865.28 rows=150396 width=30) (actual time=19.956..124.045 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join  (cost=369.20..20306.36 rows=101715 width=19) (actual time=0.365..47.613 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  CStore Scan on fact_order_line f  (cost=0.00..17523.97 rows=465348 width=23) (actual time=0.128..35.915 rows=463673 loops=1)
+                                             Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                             Rows Removed by Filter: 994488
+                                       ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.120..0.131 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i  (cost=0.00..10023.60 rows=451995 width=19) (actual time=0.073..11.255 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c  (cost=0.00..464.30 rows=3299 width=16) (actual time=0.036..0.049 rows=3299 loops=1)
+ Total runtime: 1407.052 ms
+(26 rows)
+
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=56757.86..56757.86 rows=41 width=214) (actual time=1375.324..1375.327 rows=38 loops=1)
+   ->  Vector Sort  (cost=56757.76..56757.86 rows=41 width=214) (actual time=1375.320..1375.321 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=53371.62..56756.66 rows=41 width=214) (actual time=1369.232..1369.237 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort  (cost=53371.62..53747.61 rows=150396 width=38) (actual time=1011.520..1209.292 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25888kB
+                     ->  Vector Sonic Hash Join  (cost=16548.27..40438.76 rows=150396 width=38) (actual time=20.909..143.018 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join  (cost=16042.73..37865.28 rows=150396 width=30) (actual time=20.709..124.661 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join  (cost=369.20..20306.36 rows=101715 width=19) (actual time=0.367..48.814 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  CStore Scan on fact_order_line f  (cost=0.00..17523.97 rows=465348 width=23) (actual time=0.120..36.584 rows=463673 loops=1)
+                                             Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                             Rows Removed by Filter: 994488
+                                       ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.123..0.133 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i  (cost=0.00..10023.60 rows=451995 width=19) (actual time=0.088..11.984 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c  (cost=0.00..464.30 rows=3299 width=16) (actual time=0.035..0.051 rows=3299 loops=1)
+ Total runtime: 1377.218 ms
+(26 rows)
+
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=56757.86..56757.86 rows=41 width=214) (actual time=1308.858..1308.860 rows=38 loops=1)
+   ->  Vector Sort  (cost=56757.76..56757.86 rows=41 width=214) (actual time=1308.853..1308.853 rows=38 loops=1)
+         Sort Key: (round(sum(f.gross_amount), 0)) DESC
+         Sort Method: quicksort  Memory: 14kB
+         ->  Vector Sort Aggregate  (cost=53371.62..56756.66 rows=41 width=214) (actual time=1301.475..1301.479 rows=38 loops=1)
+               Group By Key: c.cid1_name_en
+               ->  Vector Sort  (cost=53371.62..53747.61 rows=150396 width=38) (actual time=971.437..1149.793 rows=437241 loops=1)
+                     Sort Key: c.cid1_name_en
+                     Sort Method: external merge  Disk: 25888kB
+                     ->  Vector Sonic Hash Join  (cost=16548.27..40438.76 rows=150396 width=38) (actual time=19.801..138.007 rows=437241 loops=1)
+                           Hash Cond: (i.category_key = c.category_key)
+                           ->  Vector Sonic Hash Join  (cost=16042.73..37865.28 rows=150396 width=30) (actual time=19.592..120.782 rows=437241 loops=1)
+                                 Hash Cond: (f.item_key = i.item_key)
+                                 ->  Vector Sonic Hash Join  (cost=369.20..20306.36 rows=101715 width=19) (actual time=0.356..46.290 rows=463673 loops=1)
+                                       Hash Cond: (f.date_key = d.date_key)
+                                       ->  CStore Scan on fact_order_line f  (cost=0.00..17523.97 rows=465348 width=23) (actual time=0.129..34.609 rows=463673 loops=1)
+                                             Filter: ((year_month >= 201810) AND (year_month <= 201812))
+                                             Rows Removed by Filter: 994488
+                                       ->  CStore Scan on dim_date d  (cost=0.00..368.20 rows=80 width=4) (actual time=0.109..0.120 rows=92 loops=1)
+                                             Filter: ((year = 2018) AND (quarter = 4))
+                                             Rows Removed by Filter: 274
+                                 ->  CStore Scan on dim_item i  (cost=0.00..10023.60 rows=451995 width=19) (actual time=0.078..11.074 rows=452601 loops=1)
+                                       Filter: (listed_price IS NOT NULL)
+                                       Rows Removed by Filter: 84998
+                           ->  CStore Scan on dim_category c  (cost=0.00..464.30 rows=3299 width=16) (actual time=0.041..0.056 rows=3299 loops=1)
+ Total runtime: 1310.814 ms
+(26 rows)
+

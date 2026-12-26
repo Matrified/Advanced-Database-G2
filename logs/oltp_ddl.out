@@ -1,0 +1,7 @@
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_user_pkey" for table "oltp_user"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_category_level1_pkey" for table "oltp_category_level1"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_category_level2_pkey" for table "oltp_category_level2"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_category_level3_pkey" for table "oltp_category_level3"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_item_pkey" for table "oltp_item"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_basket_pkey" for table "oltp_basket"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "oltp_basket_line_pkey" for table "oltp_basket_line"

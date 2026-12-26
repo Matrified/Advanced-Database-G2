@@ -1,0 +1,1 @@
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "fact_order_line_pkey" for table "fact_order_line"

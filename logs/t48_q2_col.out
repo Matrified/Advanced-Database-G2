@@ -1,0 +1,54 @@
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=16423.97..16423.97 rows=1029 width=16) (actual time=0.205..27.143 rows=1305 loops=1)
+   ->  CStore Scan on fact_order_line_col  (cost=0.00..16423.97 rows=1029 width=16) (actual time=0.202..26.973 rows=1305 loops=1)
+         Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+         Rows Removed by Filter: 1456856
+ Total runtime: 27.702 ms
+(5 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=16423.97..16423.97 rows=1029 width=16) (actual time=0.133..24.538 rows=1305 loops=1)
+   ->  CStore Scan on fact_order_line_col  (cost=0.00..16423.97 rows=1029 width=16) (actual time=0.132..24.362 rows=1305 loops=1)
+         Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+         Rows Removed by Filter: 1456856
+ Total runtime: 25.184 ms
+(5 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=16423.97..16423.97 rows=1029 width=16) (actual time=0.133..27.912 rows=1305 loops=1)
+   ->  CStore Scan on fact_order_line_col  (cost=0.00..16423.97 rows=1029 width=16) (actual time=0.131..27.743 rows=1305 loops=1)
+         Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+         Rows Removed by Filter: 1456856
+ Total runtime: 28.552 ms
+(5 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=16423.97..16423.97 rows=1029 width=16) (actual time=0.168..29.411 rows=1305 loops=1)
+   ->  CStore Scan on fact_order_line_col  (cost=0.00..16423.97 rows=1029 width=16) (actual time=0.165..29.228 rows=1305 loops=1)
+         Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+         Rows Removed by Filter: 1456856
+ Total runtime: 30.164 ms
+(5 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=16423.97..16423.97 rows=1029 width=16) (actual time=0.244..26.236 rows=1305 loops=1)
+   ->  CStore Scan on fact_order_line_col  (cost=0.00..16423.97 rows=1029 width=16) (actual time=0.243..26.095 rows=1305 loops=1)
+         Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+         Rows Removed by Filter: 1456856
+ Total runtime: 26.865 ms
+(5 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=16423.97..16423.97 rows=1029 width=16) (actual time=0.139..26.381 rows=1305 loops=1)
+   ->  CStore Scan on fact_order_line_col  (cost=0.00..16423.97 rows=1029 width=16) (actual time=0.136..26.223 rows=1305 loops=1)
+         Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+         Rows Removed by Filter: 1456856
+ Total runtime: 27.012 ms
+(5 rows)
+

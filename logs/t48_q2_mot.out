@@ -1,0 +1,54 @@
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1047 width=16) (actual time=0.214..172.462 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+   ->  Memory Engine returned rows: 1458161
+ Total runtime: 172.743 ms
+(5 rows)
+
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1047 width=16) (actual time=0.406..179.206 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+   ->  Memory Engine returned rows: 1458161
+ Total runtime: 179.517 ms
+(5 rows)
+
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1047 width=16) (actual time=0.288..166.386 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+   ->  Memory Engine returned rows: 1458161
+ Total runtime: 166.585 ms
+(5 rows)
+
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1047 width=16) (actual time=0.380..164.867 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+   ->  Memory Engine returned rows: 1458161
+ Total runtime: 165.065 ms
+(5 rows)
+
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1047 width=16) (actual time=0.271..154.033 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+   ->  Memory Engine returned rows: 1458161
+ Total runtime: 154.585 ms
+(5 rows)
+
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1047 width=16) (actual time=0.261..156.288 rows=1305 loops=1)
+   Filter: ((gross_amount >= 5000::double precision) AND (year_month = 201811))
+   Rows Removed by Filter: 1456856
+   ->  Memory Engine returned rows: 1458161
+ Total runtime: 156.466 ms
+(5 rows)
+

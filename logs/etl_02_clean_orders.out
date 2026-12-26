@@ -1,0 +1,14 @@
+      issue_code       |       action       | row_count 
+-----------------------+--------------------+-----------
+ MISSING_PRICE         | KEPT_WITHOUT_PRICE |     84997
+ DUPLICATE_ROW         | REJECTED           |       338
+ WRONG_FIELD_COUNT     | REJECTED           |        76
+ UNCLOSED_QUOTE        | REJECTED           |        22
+ BAD_QUANTITY          | REJECTED           |         1
+ BAD_DATE_FORMAT       | REJECTED           |         1
+ UNKNOWN_USER          | REJECTED           |         1
+ MISSING_USER          | REJECTED           |         1
+ MISSING_SECONDS       | SET_SECONDS_TO_00  |     11980
+ ITEM_NOT_IN_ITEM_INFO | USED_UNKNOWN_ITEM  |       692
+(10 rows)
+

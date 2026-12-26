@@ -1,0 +1,54 @@
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=20069.50..20069.50 rows=13 width=28) (actual time=30.177..30.178 rows=13 loops=1)
+   ->  Vector Hash Aggregate  (cost=20069.37..20069.50 rows=13 width=28) (actual time=30.158..30.159 rows=13 loops=1)
+         Group By Key: year_month
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=12) (actual time=0.480..8.840 rows=1458161 loops=1)
+ Total runtime: 30.764 ms
+(5 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=20069.50..20069.50 rows=13 width=28) (actual time=27.090..27.092 rows=13 loops=1)
+   ->  Vector Hash Aggregate  (cost=20069.37..20069.50 rows=13 width=28) (actual time=27.088..27.089 rows=13 loops=1)
+         Group By Key: year_month
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=12) (actual time=0.051..6.254 rows=1458161 loops=1)
+ Total runtime: 27.583 ms
+(5 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=20069.50..20069.50 rows=13 width=28) (actual time=25.541..25.542 rows=13 loops=1)
+   ->  Vector Hash Aggregate  (cost=20069.37..20069.50 rows=13 width=28) (actual time=25.538..25.539 rows=13 loops=1)
+         Group By Key: year_month
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=12) (actual time=0.041..5.818 rows=1458161 loops=1)
+ Total runtime: 25.983 ms
+(5 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=20069.50..20069.50 rows=13 width=28) (actual time=21.779..21.779 rows=13 loops=1)
+   ->  Vector Hash Aggregate  (cost=20069.37..20069.50 rows=13 width=28) (actual time=21.776..21.776 rows=13 loops=1)
+         Group By Key: year_month
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=12) (actual time=0.041..5.201 rows=1458161 loops=1)
+ Total runtime: 22.192 ms
+(5 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=20069.50..20069.50 rows=13 width=28) (actual time=22.522..22.522 rows=13 loops=1)
+   ->  Vector Hash Aggregate  (cost=20069.37..20069.50 rows=13 width=28) (actual time=22.517..22.517 rows=13 loops=1)
+         Group By Key: year_month
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=12) (actual time=0.035..5.428 rows=1458161 loops=1)
+ Total runtime: 22.875 ms
+(5 rows)
+
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Row Adapter  (cost=20069.50..20069.50 rows=13 width=28) (actual time=24.812..24.813 rows=13 loops=1)
+   ->  Vector Hash Aggregate  (cost=20069.37..20069.50 rows=13 width=28) (actual time=24.808..24.809 rows=13 loops=1)
+         Group By Key: year_month
+         ->  CStore Scan on fact_order_line_col  (cost=0.00..9133.16 rows=1458161 width=12) (actual time=0.044..5.705 rows=1458161 loops=1)
+ Total runtime: 25.243 ms
+(5 rows)
+

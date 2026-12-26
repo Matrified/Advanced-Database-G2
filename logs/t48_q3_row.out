@@ -1,0 +1,42 @@
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=49973.03..49973.04 rows=1 width=116) (actual time=468.011..468.011 rows=1 loops=1)
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=20) (actual time=0.006..85.904 rows=1458161 loops=1)
+ Total runtime: 469.229 ms
+(3 rows)
+
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=49973.03..49973.04 rows=1 width=116) (actual time=480.766..480.766 rows=1 loops=1)
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=20) (actual time=0.006..88.803 rows=1458161 loops=1)
+ Total runtime: 481.667 ms
+(3 rows)
+
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=49973.03..49973.04 rows=1 width=116) (actual time=502.082..502.082 rows=1 loops=1)
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=20) (actual time=0.006..92.727 rows=1458161 loops=1)
+ Total runtime: 503.039 ms
+(3 rows)
+
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=49973.03..49973.04 rows=1 width=116) (actual time=499.024..499.024 rows=1 loops=1)
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=20) (actual time=0.006..92.380 rows=1458161 loops=1)
+ Total runtime: 500.160 ms
+(3 rows)
+
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=49973.03..49973.04 rows=1 width=116) (actual time=460.827..460.827 rows=1 loops=1)
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=20) (actual time=0.007..85.717 rows=1458161 loops=1)
+ Total runtime: 461.730 ms
+(3 rows)
+
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=49973.03..49973.04 rows=1 width=116) (actual time=487.091..487.091 rows=1 loops=1)
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=20) (actual time=0.009..90.230 rows=1458161 loops=1)
+ Total runtime: 488.645 ms
+(3 rows)
+

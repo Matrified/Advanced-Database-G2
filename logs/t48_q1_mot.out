@@ -1,0 +1,54 @@
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=156752.31..156752.44 rows=13 width=28) (actual time=457.247..457.250 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=12) (actual time=0.022..196.021 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 457.869 ms
+(5 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=156752.31..156752.44 rows=13 width=28) (actual time=426.449..426.451 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=12) (actual time=0.014..174.756 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 426.937 ms
+(5 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=156752.31..156752.44 rows=13 width=28) (actual time=393.128..393.131 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=12) (actual time=0.013..162.289 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 393.555 ms
+(5 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=156752.31..156752.44 rows=13 width=28) (actual time=432.052..432.054 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=12) (actual time=0.011..178.727 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 432.473 ms
+(5 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=156752.31..156752.44 rows=13 width=28) (actual time=427.554..427.556 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=12) (actual time=0.011..173.720 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 427.978 ms
+(5 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=156752.31..156752.44 rows=13 width=28) (actual time=412.663..412.664 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Foreign Scan on fact_order_line_mot  (cost=0.10..145816.10 rows=1458161 width=12) (actual time=0.011..168.959 rows=1458161 loops=1)
+         ->  Memory Engine returned rows: 1458161
+ Total runtime: 413.043 ms
+(5 rows)
+

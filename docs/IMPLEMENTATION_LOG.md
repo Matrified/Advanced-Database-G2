@@ -9,10 +9,11 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 | 2026-12-26 | Dataset JD.com IJCAI 2019, and Natural Questions for Task 6 | Approved by Hadi |
 | 2026-12-26 | Split the category table into three levels | Approved by Hadi |
 | 2026-12-26 | Add 30 and 31 Dec 2018 as holidays | Approved by Hadi |
-| | Add a row identifier to the fact table | Waiting |
-| | Add a raw order table with labelled bad rows | Waiting |
-| | Four fact tables for Task 5 (plain, indexes, partitions, both) | Waiting |
-| | English names for the 41 top categories | Waiting |
+| 2026-12-26 | Add a row identifier to the fact table | Approved by Hadi |
+| 2026-12-26 | Add a raw order table with labelled bad rows | Approved by Hadi |
+| 2026-12-26 | Four fact tables for Task 5 (plain, indexes, partitions, both) | Approved by Hadi |
+| 2026-12-26 | New folder paths in AGENTS.md | Approved by Hadi |
+| 2026-12-26 | English names for the 41 top categories | Approved by Hadi |
 
 ## Step 0 — 2026-12-26
 
@@ -23,3 +24,15 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 - A check query on the vector table (`vector_norm`) crashed the database. It was started again and every row count matched. Do not use `vector_norm` on this build.
 - `report_monthly_category` was refreshed for November 2018 by a test run of the procedure.
 - 12 checked files brought back: dimension DDL, verification, procedure, trigger, function, grouping, view and the run script.
+
+## Database rebuild — 2026-12-26
+
+- Neither fix zip was in Downloads, so the SQL was written again. DBeaver 25.0.2 was already in `C:\bin\dbeaver`, so nothing was installed.
+- The old tables were moved to schema `old_version` (four were renamed with `old_`). `sql/undo/02_undo.sql` puts them back; it was run once and worked.
+- New load: 1,458,503 raw rows (5 simulated) minus 342 rejected = 1,458,161 fact rows. 0 orphans.
+- Compared with the old tables: same order rows, same totals (2,236,451 units, 329,628,822.65 yuan), only 30 and 31 Dec 2018 changed in the calendar.
+- `seg_name` was left out of `oltp_item`. It is a list of words in one column, which breaks 1NF, and it only repeats the item name.
+- `gender_desc` became `gender_code`, because the source does not say what 0 and 1 mean.
+- The user-defined function now measures repeat buyers instead of units sold.
+- The database time zone was set to Asia/Kuala_Lumpur, so screenshots show the local time.
+- Task 4.8 and Task 5 timed again: `logs/times_storage.csv`, `logs/times_task5.csv`.

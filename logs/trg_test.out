@@ -1,0 +1,10 @@
+ log_id | user_id | item_id | quantity | action | logged_at 
+--------+---------+---------+----------+--------+-----------
+(0 rows)
+
+ log_id | user_id | item_id | quantity |       action       |      logged_at      
+--------+---------+---------+----------+--------------------+---------------------
+      1 |       0 | 4803330 |      150 | FLAGGED_FOR_REVIEW | 2026-12-26 12:30:15
+(1 row)
+
+ERROR:  600 units is above the 500 unit limit. Manager approval is needed.

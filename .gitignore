@@ -2,6 +2,7 @@
 data/raw/
 data/cleaned/
 data/staging/
+data/rejected/
 
 # Course reference documents (not for public distribution)
 references/

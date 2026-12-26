@@ -1,0 +1,7 @@
+  table_name   | row_count 
+---------------+-----------
+ stg_order_raw |   1458503
+ stg_user      |    100000
+ stg_item      |    537598
+(3 rows)
+

@@ -1,0 +1,54 @@
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.00..4.26 rows=1 width=42) (actual time=0.031..0.031 rows=1 loops=1)
+   ->  Memory Engine returned rows: 1
+    ->  Index Scan on: fact_order_line_mot_pkey
+          Index Cond: (fact_order_line_mot.order_line_no = 700000)
+ Total runtime: 0.072 ms
+(5 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.00..4.26 rows=1 width=42) (actual time=0.010..0.010 rows=1 loops=1)
+   ->  Memory Engine returned rows: 1
+    ->  Index Scan on: fact_order_line_mot_pkey
+          Index Cond: (fact_order_line_mot.order_line_no = 700000)
+ Total runtime: 0.033 ms
+(5 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.00..4.26 rows=1 width=42) (actual time=0.006..0.006 rows=1 loops=1)
+   ->  Memory Engine returned rows: 1
+    ->  Index Scan on: fact_order_line_mot_pkey
+          Index Cond: (fact_order_line_mot.order_line_no = 700000)
+ Total runtime: 0.029 ms
+(5 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.00..4.26 rows=1 width=42) (actual time=0.006..0.006 rows=1 loops=1)
+   ->  Memory Engine returned rows: 1
+    ->  Index Scan on: fact_order_line_mot_pkey
+          Index Cond: (fact_order_line_mot.order_line_no = 700000)
+ Total runtime: 0.032 ms
+(5 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.00..4.26 rows=1 width=42) (actual time=0.008..0.008 rows=1 loops=1)
+   ->  Memory Engine returned rows: 1
+    ->  Index Scan on: fact_order_line_mot_pkey
+          Index Cond: (fact_order_line_mot.order_line_no = 700000)
+ Total runtime: 0.040 ms
+(5 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on fact_order_line_mot  (cost=0.00..4.26 rows=1 width=42) (actual time=0.006..0.006 rows=1 loops=1)
+   ->  Memory Engine returned rows: 1
+    ->  Index Scan on: fact_order_line_mot_pkey
+          Index Cond: (fact_order_line_mot.order_line_no = 700000)
+ Total runtime: 0.027 ms
+(5 rows)
+

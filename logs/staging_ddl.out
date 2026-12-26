@@ -1,0 +1,7 @@
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "stg_order_pkey" for table "stg_order"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "stg_user_pkey" for table "stg_user"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "stg_item_pkey" for table "stg_item"
+NOTICE:  CREATE TABLE will create implicit sequence "etl_reject_log_reject_id_seq1" for serial column "etl_reject_log.reject_id"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "etl_reject_log_pkey" for table "etl_reject_log"
+NOTICE:  CREATE TABLE will create implicit sequence "etl_fix_log_fix_id_seq1" for serial column "etl_fix_log.fix_id"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "etl_fix_log_pkey" for table "etl_fix_log"

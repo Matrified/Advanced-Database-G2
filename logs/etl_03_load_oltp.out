@@ -1,0 +1,11 @@
+      table_name      | row_count 
+----------------------+-----------
+ oltp_user            |    100000
+ oltp_category_level1 |        41
+ oltp_category_level2 |       363
+ oltp_category_level3 |      3299
+ oltp_item            |    538290
+ oltp_basket          |    790148
+ oltp_basket_line     |   1458161
+(7 rows)
+

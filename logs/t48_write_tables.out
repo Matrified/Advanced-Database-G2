@@ -1,0 +1,3 @@
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "stock_row_pkey" for table "stock_row"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "stock_col_pkey" for table "stock_col"
+NOTICE:  CREATE FOREIGN TABLE / PRIMARY KEY will create constraint "stock_mot_pkey" for foreign table "stock_mot"

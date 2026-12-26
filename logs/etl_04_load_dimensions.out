@@ -1,0 +1,9 @@
+  table_name  | row_count 
+--------------+-----------
+ dim_date     |       366
+ dim_time     |        24
+ dim_user     |    100000
+ dim_category |      3299
+ dim_item     |    537599
+(5 rows)
+

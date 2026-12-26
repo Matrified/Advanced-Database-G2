@@ -1,0 +1,48 @@
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ [Bypass]
+ Index Scan using fact_order_line_row_pkey on fact_order_line_row  (cost=0.00..8.27 rows=1 width=42) (actual time=0.015..0.015 rows=1 loops=1)
+   Index Cond: (order_line_no = 700000)
+ Total runtime: 0.042 ms
+(4 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ [Bypass]
+ Index Scan using fact_order_line_row_pkey on fact_order_line_row  (cost=0.00..8.27 rows=1 width=42) (actual time=0.009..0.010 rows=1 loops=1)
+   Index Cond: (order_line_no = 700000)
+ Total runtime: 0.029 ms
+(4 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ [Bypass]
+ Index Scan using fact_order_line_row_pkey on fact_order_line_row  (cost=0.00..8.27 rows=1 width=42) (actual time=0.009..0.010 rows=1 loops=1)
+   Index Cond: (order_line_no = 700000)
+ Total runtime: 0.038 ms
+(4 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ [Bypass]
+ Index Scan using fact_order_line_row_pkey on fact_order_line_row  (cost=0.00..8.27 rows=1 width=42) (actual time=0.008..0.008 rows=1 loops=1)
+   Index Cond: (order_line_no = 700000)
+ Total runtime: 0.037 ms
+(4 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ [Bypass]
+ Index Scan using fact_order_line_row_pkey on fact_order_line_row  (cost=0.00..8.27 rows=1 width=42) (actual time=0.008..0.009 rows=1 loops=1)
+   Index Cond: (order_line_no = 700000)
+ Total runtime: 0.036 ms
+(4 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ [Bypass]
+ Index Scan using fact_order_line_row_pkey on fact_order_line_row  (cost=0.00..8.27 rows=1 width=42) (actual time=0.007..0.008 rows=1 loops=1)
+   Index Cond: (order_line_no = 700000)
+ Total runtime: 0.030 ms
+(4 rows)
+

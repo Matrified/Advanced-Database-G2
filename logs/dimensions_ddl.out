@@ -1,0 +1,5 @@
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "dim_date_pkey" for table "dim_date"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "dim_time_pkey" for table "dim_time"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "dim_user_pkey" for table "dim_user"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "dim_category_pkey" for table "dim_category"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "dim_item_pkey" for table "dim_item"

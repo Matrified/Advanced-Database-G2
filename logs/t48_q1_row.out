@@ -1,0 +1,48 @@
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=39036.82..39036.95 rows=13 width=28) (actual time=369.475..369.477 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=12) (actual time=0.006..146.858 rows=1458161 loops=1)
+ Total runtime: 369.972 ms
+(4 rows)
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=39036.82..39036.95 rows=13 width=28) (actual time=364.488..364.491 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=12) (actual time=0.007..143.587 rows=1458161 loops=1)
+ Total runtime: 364.949 ms
+(4 rows)
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=39036.82..39036.95 rows=13 width=28) (actual time=383.093..383.094 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=12) (actual time=0.006..150.396 rows=1458161 loops=1)
+ Total runtime: 383.583 ms
+(4 rows)
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=39036.82..39036.95 rows=13 width=28) (actual time=376.485..376.485 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=12) (actual time=0.006..146.931 rows=1458161 loops=1)
+ Total runtime: 376.900 ms
+(4 rows)
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=39036.82..39036.95 rows=13 width=28) (actual time=350.087..350.088 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=12) (actual time=0.005..137.861 rows=1458161 loops=1)
+ Total runtime: 350.523 ms
+(4 rows)
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=39036.82..39036.95 rows=13 width=28) (actual time=351.540..351.542 rows=13 loops=1)
+   Group By Key: year_month
+   ->  Seq Scan on fact_order_line_row  (cost=0.00..28100.61 rows=1458161 width=12) (actual time=0.004..138.133 rows=1458161 loops=1)
+ Total runtime: 351.968 ms
+(4 rows)
+

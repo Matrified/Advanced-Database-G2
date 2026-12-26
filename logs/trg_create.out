@@ -1,0 +1,2 @@
+NOTICE:  CREATE TABLE will create implicit sequence "order_audit_log_log_id_seq1" for serial column "order_audit_log.log_id"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "order_audit_log_pkey" for table "order_audit_log"

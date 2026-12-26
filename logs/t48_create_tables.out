@@ -1,0 +1,14 @@
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "fact_order_line_row_pkey" for table "fact_order_line_row"
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "fact_order_line_col_pkey" for table "fact_order_line_col"
+NOTICE:  CREATE FOREIGN TABLE / PRIMARY KEY will create constraint "fact_order_line_mot_pkey" for foreign table "fact_order_line_mot"
+ engine | row_count 
+--------+-----------
+ row    |   1458161
+ column |   1458161
+(2 rows)
+
+ engine | row_count 
+--------+-----------
+ MOT    |   1458161
+(1 row)
+

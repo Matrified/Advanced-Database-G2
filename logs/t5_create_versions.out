@@ -1,0 +1,8 @@
+ version  | row_count 
+----------+-----------
+ t5_plain |   1458161
+ t5_index |   1458161
+ t5_part  |   1458161
+ t5_both  |   1458161
+(4 rows)
+
