@@ -1,0 +1,3 @@
+raw=S09_task3_reject_log.png
+raw_size=2582x1550
+crop_box=(0,78,2422,1242)

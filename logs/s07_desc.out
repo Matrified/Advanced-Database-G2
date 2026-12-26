@@ -1,0 +1,20 @@
+\d+ fact_order_line
+                         Table "public.fact_order_line"
+    Column    |     Type      | Modifiers | Storage | Stats target | Description 
+--------------+---------------+-----------+---------+--------------+-------------
+ date_key     | integer       | not null  | plain   |              | 
+ time_key     | smallint      | not null  | plain   |              | 
+ user_key     | integer       | not null  | plain   |              | 
+ item_key     | integer       | not null  | plain   |              | 
+ quantity     | integer       | not null  | plain   |              | 
+ unit_price   | numeric(10,2) |           | main    |              | 
+ gross_amount | numeric(14,2) |           | main    |              | 
+ year_month   | integer       | not null  | plain   |              | 
+Indexes:
+    "idx_fact_order_line_date" psort (date_key) TABLESPACE pg_default
+    "idx_fact_order_line_item" psort (item_key) TABLESPACE pg_default
+    "idx_fact_order_line_user" psort (user_key) TABLESPACE pg_default
+    "idx_fact_order_line_ym" psort (year_month) TABLESPACE pg_default
+Has OIDs: no
+Options: orientation=column, compression=low
+

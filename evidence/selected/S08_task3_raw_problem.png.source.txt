@@ -1,0 +1,3 @@
+raw=S08_task3_raw_problem.png
+raw_size=2582x1550
+crop_box=(0,78,2422,486)

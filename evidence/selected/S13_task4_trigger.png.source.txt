@@ -1,0 +1,3 @@
+raw=S13_task4_trigger.png
+raw_size=2582x1550
+crop_box=(0,70,1180,1398)

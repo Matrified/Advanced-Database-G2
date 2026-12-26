@@ -1,0 +1,3 @@
+raw=S23_task5_explain_baseline.png
+raw_size=2582x1550
+crop_box=(0,70,1972,1418)

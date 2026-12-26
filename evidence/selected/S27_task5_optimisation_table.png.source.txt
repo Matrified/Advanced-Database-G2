@@ -1,0 +1,3 @@
+raw=S27_task5_optimisation_table.png
+raw_size=2582x1550
+crop_box=(0,46,2576,1484)

@@ -20,7 +20,7 @@ SELECT log_id, user_id, item_id, quantity, action, logged_at
 FROM order_audit_log ORDER BY log_id DESC LIMIT 1;
  log_id | user_id | item_id | quantity |       action       |         logged_at          
 --------+---------+---------+----------+--------------------+----------------------------
-      1 |       0 | 4803330 |      150 | FLAGGED_FOR_REVIEW | 2026-12-24 09:17:12.853518
+      2 |       0 | 4803330 |      150 | FLAGGED_FOR_REVIEW | 2026-12-24 18:24:09.222708
 (1 row)
 
 SELECT COUNT(*) AS after_rows FROM oltp_basket_line

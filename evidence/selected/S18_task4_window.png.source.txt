@@ -1,0 +1,3 @@
+raw=S18_task4_window.png
+raw_size=2582x1550
+crop_box=(0,70,1786,1314)

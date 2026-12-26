@@ -1,0 +1,3 @@
+raw=S03_task1_source_row_counts.png
+raw_size=2582x1550
+crop_box=(0,50,2184,1412)
