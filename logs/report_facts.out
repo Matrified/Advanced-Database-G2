@@ -1,0 +1,125 @@
+raw and clean rows
+ source_line | user_id | item_id | quantity |     order_time      | is_simulated 
+-------------+---------+---------+----------+---------------------+--------------
+           2 | 0       | 4803330 | 2        | 2018-06-10 22:11:02 | f
+     9000001 |         | 4803330 | 1        | 2018-06-10 22:11:02 | t
+     9000002 | 999999  | 4803330 | 1        | 2018-06-10 22:11:02 | t
+     9000003 | 0       | 4803330 | -2       | 2018-06-10 22:15:00 | t
+     9000004 | 0       | 4803330 | 1        | 10/06/2018 22:11    | t
+     9000005 | 0       | 4803330 | 2        | 2018-06-10 22:11:02 | t
+(6 rows)
+
+ source_line |   issue_code    |     raw_value     
+-------------+-----------------+-------------------
+          55 | MISSING_SECONDS | 2018-06-17 15:25:
+          56 | MISSING_SECONDS | 2018-06-17 15:25:
+(2 rows)
+
+ source_line |  issue_code   |              raw_value              |    record_key    
+-------------+---------------+-------------------------------------+------------------
+       11519 | DUPLICATE_ROW | quantity=1 time=2018-12-28 21:40:56 | 1007|29995178314
+       19254 | DUPLICATE_ROW | quantity=1 time=2018-04-27 13:16:00 | 1447|1752928
+(2 rows)
+
+basket facts
+ baskets | more_than_one_item | more_than_one_category | largest 
+---------+--------------------+------------------------+---------
+  790148 |             264706 |                  96992 |      77
+(1 row)
+
+holidays one by one
+     holiday_name     | year | days | order_lines | lines_per_day 
+----------------------+------+------+-------------+---------------
+ Spring Festival      | 2018 |    4 |        5769 |        1442.3
+ Qingming Festival    | 2018 |    3 |        7578 |        2526.0
+ Labour Day           | 2018 |    3 |        8604 |        2868.0
+ Dragon Boat Festival | 2018 |    3 |       29841 |        9947.0
+ Mid-Autumn Festival  | 2018 |    3 |       10675 |        3558.3
+ National Day         | 2018 |    7 |       24331 |        3475.9
+ New Year             | 2018 |    2 |        8521 |        4260.5
+ New Year             | 2019 |    1 |        4985 |        4985.0
+ Spring Festival      | 2019 |    7 |       14309 |        2044.1
+(9 rows)
+
+busiest days
+ date_key |     holiday_name     | order_lines 
+----------+----------------------+-------------
+ 20181111 |                      |       39110
+ 20181212 |                      |       17978
+ 20180618 | Dragon Boat Festival |       17664
+ 20181101 |                      |        9790
+ 20181110 |                      |        9081
+ 20180601 |                      |        7896
+(6 rows)
+
+users and items
+ buyers | items_ordered | lines_without_amount | unknown_item_lines |  units  |   revenue    
+--------+---------------+----------------------+--------------------+---------+--------------
+  66394 |        537599 |               125587 |               2856 | 2236451 | 329628822.65
+(1 row)
+
+ ordered_items | without_price 
+---------------+---------------
+        537598 |         84997
+(1 row)
+
+    age_band    | count 
+----------------+-------
+ Adult (26-40)  | 64288
+ Middle (41-55) | 14483
+ Senior (56+)   |  1941
+ Young (16-25)  | 19288
+(4 rows)
+
+shared keys
+ key_groups | rows_in_them 
+------------+--------------
+       6472 |        15666
+(1 row)
+
+sizes
+  e  | pg_size_pretty 
+-----+----------------
+ row | 137 MB
+ col | 66 MB
+(2 rows)
+
+student rights
+ has_table_privilege | has_table_privilege | has_table_privilege | has_table_privilege | has_table_privilege | has_table_privilege | has_sequence_privilege | has_table_privilege 
+---------------------+---------------------+---------------------+---------------------+---------------------+---------------------+------------------------+---------------------
+ t                   | t                   | t                   | t                   | t                   | t                   | t                      | t
+(1 row)
+
+ chunk_id | chunk_no |     title      
+----------+----------+----------------
+      201 |        0 | Halley's Comet
+(1 row)
+
+                                  title                                   | chunk_no | p73 |                                                                          left                                                                          
+--------------------------------------------------------------------------+----------+-----+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ List of Major League Baseball progressive single-season home run leaders |        0 |   0 | The Major League Baseball single-season record for the number of home runs hit by a batter has changed many times over the years. Single-season record
+ List of Major League Baseball progressive single-season home run leaders |        3 |   0 | Chicago teammates also topped the 20 HR mark that season. Of Williamson's total, 25 were hit at home, and only 2 on the road. Noticing the fluke invol
+ List of Major League Baseball progressive single-season home run leaders |        5 |   0 | percentage (total bases / at bats) of .847 stood for the next 80 years. :59, by Ruth, New York (AL), 1921 (154 game schedule) ::Ruth's slugging percen
+(3 rows)
+
+ chunk_no |                                                                                                                                                     left                                                                                                                                                     
+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        0 | Seventeen countries have been FIFA World Cup hosts in the competition's twenty tournaments since the inaugural World Cup in 1930. The organization at first awarded hosting to countries at meetings of FIFA's congress. The choice of location was controversial in the earliest tournaments, given the thr
+(1 row)
+
+                        Table "public.rag_documents"
+  Column   |    Type     | Modifiers | Storage  | Stats target | Description 
+-----------+-------------+-----------+----------+--------------+-------------
+ chunk_id  | integer     | not null  | plain    |              | 
+ doc_id    | integer     | not null  | plain    |              | 
+ title     | text        | not null  | extended |              | 
+ chunk_no  | integer     | not null  | plain    |              | 
+ content   | text        | not null  | extended |              | 
+ embedding | vector(384) | not null  | external |              | 
+Indexes:
+    "rag_documents_pkey" PRIMARY KEY, btree (chunk_id) TABLESPACE pg_default
+    "idx_rag_bm25" bm25 (content) TABLESPACE pg_default
+    "idx_rag_embedding_hnsw" hnsw (embedding vector_l2_ops) WITH (m=16, ef_construction=64) TABLESPACE pg_default
+Has OIDs: no
+Options: orientation=row, compression=no
+

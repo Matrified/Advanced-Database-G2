@@ -1,0 +1,67 @@
+Question: where was the last world cup tournament held
+
+Passages from openGauss:
+  .862  2002 FIFA World Cup, passage 2
+  .879  1994 FIFA World Cup, passage 0
+  .882  2006 FIFA World Cup, passage 0
+
+Without retrieval: The last World Cup was held in 2002.
+
+With retrieval: The last World Cup tournament was held in the United States.
+
+Answer: The United States
+=== run 1
+Question: who has the most money in the world in 2018
+
+Passages from openGauss:
+  .879  The World's Billionaires, passage 4
+  .924  The World's Billionaires, passage 1
+  .931  The World's Billionaires, passage 7
+
+Without retrieval: China had the most money in the world in 2018.
+
+With retrieval: Bill Gates has the most money in the world in 2018.
+=== run 2
+Question: who has the most money in the world in 2018
+
+Passages from openGauss:
+  .879  The World's Billionaires, passage 4
+  .924  The World's Billionaires, passage 1
+  .931  The World's Billionaires, passage 7
+
+Without retrieval: China had the most money in the world in 2018.
+
+With retrieval: Jeff Bezos has the most money in the world in 2018, with a net worth of $112 billion.
+=== run 3
+Question: who has the most money in the world in 2018
+
+Passages from openGauss:
+  .879  The World's Billionaires, passage 4
+  .924  The World's Billionaires, passage 1
+  .931  The World's Billionaires, passage 7
+
+Without retrieval: China had the most money in the world in 2018.
+
+With retrieval: Jeff Bezos has the most money in the world in 2018, with a net worth of $112 billion.
+=== run 4
+Question: who has the most money in the world in 2018
+
+Passages from openGauss:
+  .879  The World's Billionaires, passage 4
+  .924  The World's Billionaires, passage 1
+  .931  The World's Billionaires, passage 7
+
+Without retrieval: China had the most money in the world in 2018.
+
+With retrieval: Jeff Bezos has the most money in the world in 2018, with a net worth of $112 billion.
+=== run 5
+Question: who has the most money in the world in 2018
+
+Passages from openGauss:
+  .879  The World's Billionaires, passage 4
+  .924  The World's Billionaires, passage 1
+  .931  The World's Billionaires, passage 7
+
+Without retrieval: China had the most money in the world in 2018.
+
+With retrieval: Jeff Bezos has the most money in the world in 2018, with a net worth of $112 billion.

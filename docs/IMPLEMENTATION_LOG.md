@@ -45,3 +45,11 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 - The Task 6 scripts now run SQL through the container, so they need no password.
 - Timings are about three times slower while the AI model is in memory. Take timing screenshots with the model unloaded.
 - Task 5 extra timings saved in `logs/times_task5_extra.csv`: the rewritten query takes 228.3 ms on the plain table and 203.1 ms on the partitioned one. The original query with 256 MB of sort memory takes 518.8 ms.
+
+## Report — 2026-12-26
+
+- Report text written for Tasks 1 to 6. `scripts/report/01_build_report.py` builds the Word file and backs up the old one; `02_make_pdf.ps1` makes the PDF.
+- Missing pictures and the numbers read from them are marked in yellow.
+- Extra facts used in the report are in `logs/report_facts.out`.
+- Pictures were numbered again in the order they are taken. The write test is a table, not a picture, because it is run by a script.
+- `scripts/rag/01_fetch_nq_corpus.py` brought back; it sends no project details to the websites.

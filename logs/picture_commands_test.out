@@ -1,0 +1,278 @@
+== dq raw
+ source_line | user_id | item_id | quantity |     order_time      | is_simulated 
+-------------+---------+---------+----------+---------------------+--------------
+           2 | 0       | 4803330 | 2        | 2018-06-10 22:11:02 | f
+          55 | 18      | 1150546 | 2        | 2018-06-17 15:25:   | f
+          56 | 18      | 1187782 | 1        | 2018-06-17 15:25:   | f
+     9000001 |         | 4803330 | 1        | 2018-06-10 22:11:02 | t
+     9000002 | 999999  | 4803330 | 1        | 2018-06-10 22:11:02 | t
+     9000003 | 0       | 4803330 | -2       | 2018-06-10 22:15:00 | t
+     9000004 | 0       | 4803330 | 1        | 10/06/2018 22:11    | t
+     9000005 | 0       | 4803330 | 2        | 2018-06-10 22:11:02 | t
+(8 rows)
+
+== dq clean
+ order_line_no | user_id | item_id | quantity |   order_datetime    
+---------------+---------+---------+----------+---------------------
+             2 |       0 | 4803330 |        2 | 2018-06-10 22:11:02
+            55 |      18 | 1150546 |        2 | 2018-06-17 15:25:00
+            56 |      18 | 1187782 |        1 | 2018-06-17 15:25:00
+(3 rows)
+
+== dq log
+ source_line |   record_key   |   issue_code    |      action       |              raw_value               
+-------------+----------------+-----------------+-------------------+--------------------------------------
+          55 | 18|1150546     | MISSING_SECONDS | SET_SECONDS_TO_00 | 2018-06-17 15:25:
+          56 | 18|1187782     | MISSING_SECONDS | SET_SECONDS_TO_00 | 2018-06-17 15:25:
+     9000001 | |4803330       | MISSING_USER    | REJECTED          | quantity=1 time=2018-06-10 22:11:02
+     9000002 | 999999|4803330 | UNKNOWN_USER    | REJECTED          | quantity=1 time=2018-06-10 22:11:02
+     9000003 | 0|4803330      | BAD_QUANTITY    | REJECTED          | quantity=-2 time=2018-06-10 22:15:00
+     9000004 | 0|4803330      | BAD_DATE_FORMAT | REJECTED          | quantity=1 time=10/06/2018 22:11
+     9000005 | 0|4803330      | DUPLICATE_ROW   | REJECTED          | quantity=2 time=2018-06-10 22:11:02
+(7 rows)
+
+== dq totals
+ source_file |      issue_code       |       action       | row_count 
+-------------+-----------------------+--------------------+-----------
+ item_info   | MISSING_PRICE         | KEPT_WITHOUT_PRICE |     84997
+ user_order  | DUPLICATE_ROW         | REJECTED           |       338
+ item_info   | WRONG_FIELD_COUNT     | REJECTED           |        76
+ item_info   | UNCLOSED_QUOTE        | REJECTED           |        22
+ user_order  | MISSING_USER          | REJECTED           |         1
+ user_order  | BAD_DATE_FORMAT       | REJECTED           |         1
+ user_order  | UNKNOWN_USER          | REJECTED           |         1
+ user_order  | BAD_QUANTITY          | REJECTED           |         1
+ user_order  | MISSING_SECONDS       | SET_SECONDS_TO_00  |     11980
+ user_order  | ITEM_NOT_IN_ITEM_INFO | USED_UNKNOWN_ITEM  |       692
+(10 rows)
+
+== rollup
+      category      | price_band | order_lines |  units  | revenue_yuan 
+--------------------+------------+-------------+---------+--------------
+ All categories     | All prices |     1107389 | 1713551 |    270248738
+ Home Appliances    | All prices |       57057 |   64616 |     63713738
+ Home Appliances    | Premium    |       15196 |   15948 |     48564908
+ Computers & Office | All prices |       70546 |  115227 |     34532154
+ Computers & Office | Premium    |        6382 |    6809 |     24376326
+ Mobile Phones      | All prices |       42743 |   47870 |     22542677
+ Mobile Phones      | Premium    |        5958 |    6103 |     18054433
+ Food & Drinks      | All prices |      237624 |  435571 |     17552760
+ Mother & Baby      | All prices |       77029 |  113375 |     15187558
+ Home Appliances    | High       |       23744 |   25826 |     12361440
+ Home Improvement   | All prices |       24856 |   70933 |     10506124
+ Digital Devices    | All prices |       19976 |   24177 |     10029805
+ Food & Drinks      | Medium     |       65824 |   98799 |      8838118
+ Sports & Outdoors  | All prices |       29030 |   38684 |      8432793
+ Clothing           | All prices |       38529 |   45013 |      8004357
+ Health Care        | All prices |       39135 |   55140 |      7974693
+ Beauty             | All prices |       45081 |   57383 |      7730322
+ Food & Drinks      | Low        |      168441 |  332447 |      7373940
+ Mother & Baby      | High       |       14619 |   21570 |      6796139
+ Furniture          | All prices |        7448 |   10722 |      6777354
+ Cleaning & Paper   | All prices |       76362 |  126901 |      6599290
+ Mother & Baby      | Medium     |       37263 |   53352 |      6346981
+ Personal Care      | All prices |       71613 |  126906 |      5975874
+ Alcohol            | All prices |       11502 |   17803 |      5942555
+ Computers & Office | High       |       11165 |   12691 |      5916954
+ Cleaning & Paper   | Medium     |       30786 |   43323 |      4220894
+ Car Supplies       | All prices |       23170 |   29830 |      4057280
+ Kitchenware        | All prices |       30593 |   40984 |      3955363
+ Fresh Food         | All prices |       43091 |   72950 |      3895117
+ Sports & Outdoors  | High       |        8432 |    8809 |      3877789
+ Books              | All prices |       61139 |   73711 |      3800425
+ Home Textiles      | All prices |       13585 |   19885 |      3681296
+ Clothing           | High       |        7889 |    8946 |      3377001
+ Beauty             | High       |        8303 |    9313 |      3374344
+ Personal Care      | Medium     |       26829 |   36786 |      3370777
+ Beauty             | Medium     |       24385 |   30624 |      3362510
+ Health Care        | High       |        7101 |    8998 |      3246351
+ Clothing           | Medium     |       26225 |   28650 |      3236683
+ Home Improvement   | High       |        4842 |    6818 |      2992407
+ Health Care        | Medium     |       19797 |   25745 |      2981164
+ Computers & Office | Medium     |       20711 |   27522 |      2937167
+ Home Appliances    | Medium     |       15881 |   19792 |      2701505
+ Digital Devices    | High       |        5587 |    6168 |      2639468
+ Alcohol            | High       |        4336 |    6237 |      2524725
+ Toys & Instruments | All prices |       13894 |   15729 |      2448878
+ Shoes              | All prices |        9498 |   10166 |      2373858
+ Household Goods    | All prices |       19785 |   30991 |      2220457
+ Bags & Leather     | All prices |        8311 |    9043 |      2195869
+ Gifts              | All prices |        8814 |   15617 |      2179556
+ Cleaning & Paper   | Low        |       44306 |   82082 |      1989612
+ Fresh Food         | Medium     |       14169 |   20869 |      1945610
+ Personal Care      | Low        |       42684 |   87662 |      1932439
+ Books              | Medium     |       17843 |   22170 |      1898346
+ Home Improvement   | Medium     |        8085 |   16954 |      1756236
+ Pet Supplies       | All prices |       13690 |   21796 |      1749311
+ Kitchenware        | Medium     |       11424 |   13623 |      1484473
+ Mobile Phones      | Medium     |       13038 |   14589 |      1444921
+ Sports & Outdoors  | Medium     |       10950 |   12500 |      1424992
+ Books              | Low        |       41688 |   49892 |      1348956
+ Computers & Office | Low        |       32288 |   68205 |      1301708
+ Fresh Food         | Low        |       27439 |   50352 |      1284716
+ Digital Devices    | Medium     |        8077 |    9884 |      1275391
+ Alcohol            | Medium     |        5864 |    9484 |      1212807
+ Car Supplies       | Medium     |        9269 |   11534 |      1150309
+ Mother & Baby      | Low        |       24570 |   37871 |      1052447
+ Household Goods    | Medium     |        7773 |    9971 |       958064
+ Home Textiles      | Medium     |        6401 |    8457 |       944403
+ Home Improvement   | Low        |       10081 |   45144 |       858369
+ Pet Supplies       | Medium     |        5449 |    7480 |       758299
+ Toys & Instruments | Medium     |        6585 |    6906 |       724121
+ Mobile Phones      | Low        |       20091 |   23291 |       712943
+ Beauty             | Low        |       12098 |   17147 |       540067
+ Kitchenware        | Low        |       15079 |   22843 |       508861
+ Health Care        | Low        |       11784 |   19873 |       498960
+ Household Goods    | Low        |       10542 |   19225 |       436037
+ Car Supplies       | Low        |        9634 |   13185 |       358286
+ Pet Supplies       | Low        |        6682 |   12582 |       320009
+ Sports & Outdoors  | Low        |        8421 |   16137 |       298002
+ Clothing           | Low        |        3739 |    6737 |       173508
+ Toys & Instruments | Low        |        4589 |    6047 |       160337
+ Home Textiles      | Low        |        3044 |    6386 |       152845
+ Farm & Garden      | All prices |        3819 |    6946 |       149821
+ Digital Devices    | Low        |        4184 |    5952 |       135081
+ Gifts              | Low        |        3269 |    9096 |       126452
+ Farm & Garden      | Low        |        3512 |    6507 |        87939
+(85 rows)
+
+== rag search
+     title      | chunk_no | distance 
+----------------+----------+----------
+ Halley's Comet |        0 |    0.000
+ Halley's Comet |       35 |     .684
+ Halley's Comet |        5 |     .696
+ Halley's Comet |       21 |     .713
+ Halley's Comet |       17 |     .720
+(5 rows)
+
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Limit (actual time=1.164..1.190 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Index Scan using rag_documents_pkey on rag_documents (actual time=0.006..0.007 rows=1 loops=1)
+           Index Cond: (chunk_id = 201)
+   ->  Ann Index Scan using idx_rag_embedding_hnsw on rag_documents (actual time=1.164..1.190 rows=5 loops=1)
+         Order By: (embedding <-> $0)
+ Total runtime: 1.264 ms
+(7 rows)
+
+== bm25
+        title         | chunk_no 
+----------------------+----------
+ 1994 FIFA World Cup  |        0
+ FIFA World Cup hosts |        1
+ FIFA World Cup hosts |        8
+ 1982 FIFA World Cup  |        0
+ 2002 FIFA World Cup  |       15
+(5 rows)
+
+ chunk_no |                                                               substr                                                               
+----------+------------------------------------------------------------------------------------------------------------------------------------
+        7 |  ailing body and denied they helped him to hit a baseball. :73, by Barry Bonds, San Francisco Giants (NL), 2001 (162 game schedule
+(1 row)
+
+ passages | articles 
+----------+----------
+    17628 |      645
+(1 row)
+
+ min | round | max  
+-----+-------+------
+ 199 |   989 | 1140
+(1 row)
+
+== sql/procedures/02_call_procedure.sql
+ sp_monthly_category_report 
+----------------------------
+ 
+(1 row)
+
+ year_month | revenue_rank |      category      | order_lines | units | revenue_yuan | buyers |    generated_at     
+------------+--------------+--------------------+-------------+-------+--------------+--------+---------------------
+     201811 |            1 | Home Appliances    |        9415 | 10434 |     11974338 |   6578 | 2026-12-26 21:22:48
+     201811 |            2 | Computers & Office |       10806 | 16775 |      6643047 |   5173 | 2026-12-26 21:22:48
+     201811 |            3 | Mobile Phones      |        6335 |  7097 |      4208295 |   4445 | 2026-12-26 21:22:48
+     201811 |            4 | Food & Drinks      |       40212 | 76424 |      3112088 |   8969 | 2026-12-26 21:22:48
+     201811 |            5 | Mother & Baby      |       11884 | 18465 |      2551569 |   4389 | 2026-12-26 21:22:48
+(5 rows)
+
+== sql/functions/02_use_function.sql
+ item_id |              item_name               | units | repeat_buyers 
+---------+--------------------------------------+-------+---------------
+ 2015246 | 清风（APP）抽纸 柔韧2层200抽软抽     |  1596 | High (19.3%)
+ 2828950 | 维达(Vinda) 抽纸 超韧3层130          |  1401 | High (20.4%)
+  231406 | 蓝月亮 深层洁净洗衣液（薰衣草）1kg/  |  1303 | Medium (8.8%)
+ 1039778 | 卫新 香水洗衣液（薰衣草） 4.26kg     |  1070 | High (16.7%)
+  231415 | 蓝月亮 深层洁净洗衣液（自然清香）1kg |  1032 | Low (6.6%)
+(5 rows)
+
+== sql/analytical_queries/04_use_view.sql
+ year_month |      category      | order_lines | units | revenue_yuan | buyers 
+------------+--------------------+-------------+-------+--------------+--------
+     201811 | Home Appliances    |        9415 | 10434 |     11974338 |   6578
+     201811 | Computers & Office |       10806 | 16775 |      6643047 |   5173
+     201811 | Mobile Phones      |        6335 |  7097 |      4208295 |   4445
+     201811 | Food & Drinks      |       40212 | 76424 |      3112088 |   8969
+     201811 | Mother & Baby      |       11884 | 18465 |      2551569 |   4389
+(5 rows)
+
+== sql/analytical_queries/05_window_growth.sql
+   category    | year_month | revenue_yuan | previous_month | growth_pct 
+---------------+------------+--------------+----------------+------------
+ Mobile Phones |     201803 |      1169939 |                |           
+ Mobile Phones |     201804 |      1059020 |        1169939 |       -9.5
+ Mobile Phones |     201805 |      1527780 |        1059020 |       44.3
+ Mobile Phones |     201806 |      2084041 |        1527780 |       36.4
+ Mobile Phones |     201807 |      1764395 |        2084041 |      -15.3
+ Mobile Phones |     201808 |      2184287 |        1764395 |       23.8
+ Mobile Phones |     201809 |      2531380 |        2184287 |       15.9
+ Mobile Phones |     201810 |      2514756 |        2531380 |        -.7
+ Mobile Phones |     201811 |      4208295 |        2514756 |       67.3
+ Mobile Phones |     201812 |      3150268 |        4208295 |      -25.1
+ Mobile Phones |     201901 |      4308831 |        3150268 |       36.8
+(11 rows)
+
+== 4.4
+      category       | order_lines | revenue_yuan | buyers | avg_price |    action     
+---------------------+-------------+--------------+--------+-----------+---------------
+ Home Appliances     |       22854 |     25332802 |  13967 |      1044 | Invest
+ Computers & Office  |       26607 |     14388421 |  10659 |       494 | Invest
+ Mobile Phones       |       16123 |      9873319 |   9878 |       599 | Invest
+ Food & Drinks       |       96321 |      7363185 |  15783 |        48 | Monitor
+ Mother & Baby       |       29071 |      6080679 |   7608 |       145 | Monitor
+ Clothing            |       20133 |      4824857 |   8163 |       222 | Monitor
+ Home Improvement    |       10369 |      4733342 |   4380 |       337 | Monitor
+ Sports & Outdoors   |       10614 |      3851380 |   5823 |       343 | Monitor
+ Digital Devices     |        7565 |      3828488 |   5400 |       470 | Monitor
+ Health Care         |       15924 |      3400262 |   8409 |       161 | Monitor
+ Beauty              |       18206 |      3384894 |   7859 |       158 | Monitor
+ Furniture           |        2694 |      2879772 |   1898 |      1006 | Monitor
+ Alcohol             |        4566 |      2672765 |   2201 |       415 | Monitor
+ Cleaning & Paper    |       27904 |      2588941 |   9669 |        61 | Monitor
+ Personal Care       |       27483 |      2380638 |   9710 |        60 | Monitor
+ Kitchenware         |       11945 |      1725873 |   6341 |       124 | Monitor
+ Home Textiles       |        5625 |      1696047 |   3298 |       266 | Monitor
+ Car Supplies        |        9393 |      1689648 |   4374 |       148 | Monitor
+ Fresh Food          |       18073 |      1654546 |   3872 |        62 | Monitor
+ Books               |       21623 |      1477620 |   5325 |        55 | Urgent Review
+ Shoes               |        4479 |      1244914 |   2889 |       269 | Urgent Review
+ Household Goods     |        8040 |       983585 |   4424 |        97 | Urgent Review
+ Toys & Instruments  |        4985 |       955920 |   2716 |       185 | Urgent Review
+ Gifts               |        3384 |       933525 |   2355 |       252 | Urgent Review
+ Watches & Clocks    |         938 |       909255 |    813 |       968 | Urgent Review
+ Bags & Leather      |        2801 |       824244 |   2243 |       288 | Urgent Review
+ Jewellery           |        1259 |       769944 |    818 |       593 | Urgent Review
+ Pet Supplies        |        4876 |       703612 |   1595 |       112 | Urgent Review
+ Second-hand Goods   |         196 |       386381 |    166 |      1953 | Urgent Review
+ Prescription Drugs  |        1240 |       373047 |    758 |       135 | Urgent Review
+ Farm & Garden       |        1331 |        54867 |    502 |        29 | Urgent Review
+ Training Courses    |          32 |        41419 |     26 |      1293 | Urgent Review
+ Culture & Education |         289 |        25726 |    138 |        83 | Urgent Review
+ Stamps & Coins      |         205 |        20482 |     56 |        83 | Urgent Review
+ Industrial Supplies |          86 |        18069 |     64 |       173 | Urgent Review
+ Local Services      |           2 |         1485 |      2 |       743 | Urgent Review
+ Film & TV           |           2 |          373 |      2 |       187 | Urgent Review
+ Vehicles            |           3 |            3 |      1 |         1 | Urgent Review
+(38 rows)
+
