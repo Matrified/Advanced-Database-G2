@@ -14,4 +14,6 @@ JD.com order data (IJCAI 2019) in openGauss 7.0.0-RC3, and a small question-answ
 | `docs/` | Audit, log and list of AI corrections |
 | `data/` | Raw and cleaned files, not in git |
 
-Run a script: `scripts/etl/gsql_run.sh sql/etl/03_verify.sql logs/03_verify.out`
+Run a script: `scripts/etl/gsql_run.sh sql/etl/06_verify.sql logs/etl_06_verify.out`
+
+Build everything from the raw files: `scripts/etl/build_all.sh`

@@ -1,0 +1,201 @@
+question,right_article,method,first_result,first_right_position,recall5,mrr,ndcg10,ms
+actor that played gimli in lord of the rings,John Rhys-Davies,vector,John Rhys-Davies,1,1.0,1.0,0.7273298443105218,21.178
+actor that played gimli in lord of the rings,John Rhys-Davies,bm25,John Rhys-Davies,1,1.0,1.0,0.8006937664098819,9.688
+convert us fl oz to imperial fl oz,Fluid ounce,vector,Fluid ounce,1,1.0,1.0,0.9747429528567877,9.651
+convert us fl oz to imperial fl oz,Fluid ounce,bm25,Apothecaries' system,3,1.0,0.3333333333333333,0.16958010263680806,1.962
+how many british soldiers died in the vietnam war,Vietnam War casualties,vector,Vietnam War casualties,1,1.0,1.0,1.0,9.621
+how many british soldiers died in the vietnam war,Vietnam War casualties,bm25,Vietnam War casualties,1,1.0,1.0,0.9305687780632227,1.564
+how many characters does tyler perry play in boo 2,Boo 2! A Madea Halloween,vector,Boo 2! A Madea Halloween,1,1.0,1.0,0.4440973278132557,9.851
+how many characters does tyler perry play in boo 2,Boo 2! A Madea Halloween,bm25,Boo 2! A Madea Halloween,1,1.0,1.0,0.3995688713838975,1.899
+how many premier league titles does steven gerrard have,Steven Gerrard,vector,Steven Gerrard,1,1.0,1.0,1.0,3.917
+how many premier league titles does steven gerrard have,Steven Gerrard,bm25,Steven Gerrard,1,1.0,1.0,0.9266360779006398,1.589
+how many square miles of land surface area are there on the earth,Earth,vector,List of islands by area,2,1.0,0.5,0.6947651160602988,7.32
+how many square miles of land surface area are there on the earth,Earth,bm25,Earth,1,1.0,1.0,0.6437684113853991,1.776
+how many superbowls did brett favre win with the green bay packers,Brett Favre,vector,Brett Favre,1,1.0,1.0,1.0,1.621
+how many superbowls did brett favre win with the green bay packers,Brett Favre,bm25,Brett Favre,1,1.0,1.0,1.0,1.865
+how many times has barcelona beaten real madrid,El Clásico,vector,El Clásico,1,1.0,1.0,0.43735247915031,2.549
+how many times has barcelona beaten real madrid,El Clásico,bm25,El Clásico,1,1.0,1.0,1.0,1.51
+how much is a british stone in weight,Stone (unit),vector,Stone (unit),1,1.0,1.0,1.0,2.464
+how much is a british stone in weight,Stone (unit),bm25,Stone (unit),1,1.0,1.0,0.9363792118010481,1.006
+in what order do you watch planet of the apes,Planet of the Apes,vector,Planet of the Apes,1,1.0,1.0,1.0,4.415
+in what order do you watch planet of the apes,Planet of the Apes,bm25,Planet of the Apes,1,1.0,1.0,1.0,1.214
+last time a canadian team made the stanley cup finals,List of Stanley Cup champions,vector,List of Stanley Cup champions,1,1.0,1.0,1.0,3.61
+last time a canadian team made the stanley cup finals,List of Stanley Cup champions,bm25,List of Stanley Cup champions,1,1.0,1.0,0.9363792118010481,2.195
+mlb record for most hr in a season,List of Major League Baseball progressive single-season home run leaders,vector,List of Major League Baseball progressive single-season home run leaders,1,1.0,1.0,0.6191751866097686,2.998
+mlb record for most hr in a season,List of Major League Baseball progressive single-season home run leaders,bm25,Major League Baseball consecutive games played streaks,4,1.0,0.25,0.17957712468379533,1.424
+mp for north east somerset and leading brexiter,Jacob Rees-Mogg,vector,Jacob Rees-Mogg,1,1.0,1.0,0.9305687780632227,3.89
+mp for north east somerset and leading brexiter,Jacob Rees-Mogg,bm25,Jacob Rees-Mogg,1,1.0,1.0,0.6421867266689009,1.673
+song at the end of waiting to exhale,Waiting to Exhale (soundtrack),vector,Waiting to Exhale (soundtrack),1,1.0,1.0,0.8701249883466592,6.367
+song at the end of waiting to exhale,Waiting to Exhale (soundtrack),bm25,Waiting to Exhale (soundtrack),1,1.0,1.0,1.0,1.44
+top box office movies of all time bollywood,List of highest-grossing Indian films,vector,List of highest-grossing Indian films,1,1.0,1.0,0.9216017310213246,3.035
+top box office movies of all time bollywood,List of highest-grossing Indian films,bm25,List of highest-grossing Indian films,1,1.0,1.0,0.424926013816671,1.385
+war of planet of the apes series movies in order,Planet of the Apes,vector,Planet of the Apes,1,1.0,1.0,1.0,1.297
+war of planet of the apes series movies in order,Planet of the Apes,bm25,Planet of the Apes,1,1.0,1.0,1.0,0.723
+what are the qualifications for being a us supreme court justice,Supreme Court of the United States,vector,Supreme Court of the United States,1,1.0,1.0,1.0,2.607
+what are the qualifications for being a us supreme court justice,Supreme Court of the United States,bm25,Supreme Court of the United States,1,1.0,1.0,1.0,1.02
+what body of water borders japans west coast,Geography of Japan,vector,Geography of Japan,1,1.0,1.0,1.0,2.874
+what body of water borders japans west coast,Geography of Japan,bm25,San Diego,4,1.0,0.25,0.09478836436955078,1.722
+what came out first age of ultron or civil war,List of Marvel Cinematic Universe films,vector,List of Marvel Cinematic Universe films,1,1.0,1.0,0.8572048559638626,2.89
+what came out first age of ultron or civil war,List of Marvel Cinematic Universe films,bm25,List of Marvel Cinematic Universe films,1,1.0,1.0,0.4959389204699465,1.102
+what happens to the winners of america's got talent,America's Got Talent,vector,America's Got Talent,1,1.0,1.0,1.0,4.144
+what happens to the winners of america's got talent,America's Got Talent,bm25,America's Got Talent,1,1.0,1.0,0.6505132600483446,1.885
+what is the current population of miami florida,Miami,vector,Miami,1,1.0,1.0,1.0,2.789
+what is the current population of miami florida,Miami,bm25,Miami,1,1.0,1.0,1.0,1.388
+what is the diameter of the earth in km,Earth,vector,Earth,1,1.0,1.0,0.5925846332364243,1.783
+what is the diameter of the earth in km,Earth,bm25,Natural satellite,2,1.0,0.5,0.3125291152215463,0.94
+what is the highest score by a team in a test cricket innings,List of Test cricket records,vector,List of Test cricket records,1,1.0,1.0,0.2984900352767555,2.29
+what is the highest score by a team in a test cricket innings,List of Test cricket records,bm25,List of awards and achievements of Rahul Dravid,4,1.0,0.25,0.23440650992329987,1.532
+what is the latest release of internet explorer,Internet Explorer version history,vector,Internet Explorer version history,1,1.0,1.0,1.0,3.383
+what is the latest release of internet explorer,Internet Explorer version history,bm25,Internet Explorer version history,1,1.0,1.0,1.0,1.496
+what is the mlb single season homerun record,List of Major League Baseball progressive single-season home run leaders,vector,List of Major League Baseball progressive single-season home run leaders,1,1.0,1.0,0.8550956239938449,1.224
+what is the mlb single season homerun record,List of Major League Baseball progressive single-season home run leaders,bm25,Major League Baseball consecutive games played streaks,,0.0,0.0,0.0,1.236
+what is the next movie after captain america the first avenger,List of Marvel Cinematic Universe films,vector,List of Marvel Cinematic Universe films,1,1.0,1.0,0.7788065869851872,1.168
+what is the next movie after captain america the first avenger,List of Marvel Cinematic Universe films,bm25,List of Marvel Cinematic Universe films,1,1.0,1.0,0.6594803070902427,0.947
+what is the prize america's got talent,America's Got Talent,vector,America's Got Talent,1,1.0,1.0,0.8669479898642709,1.979
+what is the prize america's got talent,America's Got Talent,bm25,America's Got Talent,1,1.0,1.0,0.7818048722226499,0.822
+what music video has most views on youtube,List of most-viewed YouTube videos,vector,List of most-viewed YouTube videos,1,1.0,1.0,0.5298982599625927,2.212
+what music video has most views on youtube,List of most-viewed YouTube videos,bm25,Gangnam Style,2,1.0,0.5,0.13886244387355454,1.272
+what nba team has never won an nba championship,List of NBA franchise post-season droughts,vector,List of NBA franchise post-season droughts,1,1.0,1.0,0.8521705090845474,1.862
+what nba team has never won an nba championship,List of NBA franchise post-season droughts,bm25,List of NBA franchise post-season droughts,1,1.0,1.0,0.6325414799409711,1.142
+what part of the us is hawaii in,Hawaii,vector,Hawaii,1,1.0,1.0,1.0,1.452
+what part of the us is hawaii in,Hawaii,bm25,Hawaii,1,1.0,1.0,1.0,0.723
+when did brazil last host the fifa world cup,FIFA World Cup hosts,vector,1994 FIFA World Cup,2,1.0,0.5,0.2999050316974944,2.341
+when did brazil last host the fifa world cup,FIFA World Cup hosts,bm25,FIFA World Cup hosts,1,1.0,1.0,0.5326208815196265,1.184
+when did man utd last win the premier league,List of English football champions,vector,List of English football champions,1,1.0,1.0,0.43231813227099475,1.3
+when did man utd last win the premier league,List of English football champions,bm25,Thierry Henry,2,1.0,0.5,0.20248323207250624,0.956
+when did service tax rate change to 15,Service Tax,vector,Service Tax,1,1.0,1.0,0.7909506325094736,2.389
+when did service tax rate change to 15,Service Tax,bm25,Service Tax,1,1.0,1.0,0.7273298443105218,1.083
+when did the first ford mustang came out,Ford Mustang (first generation),vector,Ford Mustang (first generation),1,1.0,1.0,1.0,1.587
+when did the first ford mustang came out,Ford Mustang (first generation),bm25,Ford Mustang (first generation),1,1.0,1.0,1.0,0.956
+when did war of the planet of apes come out,Planet of the Apes,vector,Planet of the Apes,1,1.0,1.0,1.0,1.15
+when did war of the planet of apes come out,Planet of the Apes,bm25,Planet of the Apes,1,1.0,1.0,1.0,0.551
+when does americas got talent start this year,America's Got Talent,vector,America's Got Talent,1,1.0,1.0,1.0,1.689
+when does americas got talent start this year,America's Got Talent,bm25,Britain's Got Talent,5,1.0,0.2,0.22716217481924803,1.006
+when does avengers infinity war part 2 come out,List of Marvel Cinematic Universe films,vector,List of Marvel Cinematic Universe films,1,1.0,1.0,0.7827392871477701,0.963
+when does avengers infinity war part 2 come out,List of Marvel Cinematic Universe films,bm25,List of Marvel Cinematic Universe films,1,1.0,1.0,0.643121141594021,0.756
+when was the last time liverpool won the premier league title,List of English football champions,vector,List of English football champions,1,1.0,1.0,0.33013764944712026,1.368
+when was the last time liverpool won the premier league title,List of English football champions,bm25,List of English football champions,1,1.0,1.0,0.22009176629808017,0.912
+when was the last time real madrid won barcelona,El Clásico,vector,Zinedine Zidane,3,1.0,0.3333333333333333,0.28997736516021183,0.922
+when was the last time real madrid won barcelona,El Clásico,bm25,El Clásico,1,1.0,1.0,0.6531466953037821,0.574
+where did jameis winston go to high school,Jameis Winston,vector,Jameis Winston,1,1.0,1.0,1.0,2.049
+where did jameis winston go to high school,Jameis Winston,bm25,Jameis Winston,1,1.0,1.0,0.40350157154648025,1.158
+where did the saying you know what i mean vern come from,Jim Varney,vector,Jim Varney,1,1.0,1.0,0.5326208815196265,2.597
+where did the saying you know what i mean vern come from,Jim Varney,bm25,Jim Varney,1,1.0,1.0,0.2863459897524692,0.954
+where do the ny yankees play home games,Yankee Stadium,vector,Yankee Stadium,1,1.0,1.0,1.0,1.045
+where do the ny yankees play home games,Yankee Stadium,bm25,Yankee Stadium,1,1.0,1.0,0.7000949683025056,1.035
+where is long day journey into night set,Long Day's Journey into Night,vector,Long Day's Journey into Night,1,1.0,1.0,0.4690000933206748,2.359
+where is long day journey into night set,Long Day's Journey into Night,bm25,Long Day's Journey into Night,1,1.0,1.0,0.4690000933206748,1.346
+where is seattle located in the united states,Seattle,vector,Seattle,1,1.0,1.0,1.0,1.209
+where is seattle located in the united states,Seattle,bm25,Seattle,1,1.0,1.0,1.0,1.034
+where is the genesis open being played at,Los Angeles Open,vector,Los Angeles Open,1,1.0,1.0,0.28952298823485745,1.87
+where is the genesis open being played at,Los Angeles Open,bm25,Los Angeles Open,1,1.0,1.0,0.31488013066763093,1.183
+where is today army navy game being played this year,Army–Navy Game,vector,Army–Navy Game,1,1.0,1.0,1.0,1.881
+where is today army navy game being played this year,Army–Navy Game,bm25,Army–Navy Game,1,1.0,1.0,0.9363792118010481,1.111
+where was the last world cup tournament held,FIFA World Cup hosts,vector,2002 FIFA World Cup,,0.0,0.0,0.0,1.09
+where was the last world cup tournament held,FIFA World Cup hosts,bm25,1994 FIFA World Cup,2,1.0,0.5,0.2489083270225946,0.827
+where were the last 4 world cups held,FIFA World Cup hosts,vector,England–Germany football rivalry,,0.0,0.0,0.0,1.046
+where were the last 4 world cups held,FIFA World Cup hosts,bm25,1990 FIFA World Cup,2,1.0,0.5,0.47870393709728,0.692
+which team has never won a nba title,List of NBA franchise post-season droughts,vector,List of NBA franchise post-season droughts,1,1.0,1.0,0.9216017310213246,0.815
+which team has never won a nba title,List of NBA franchise post-season droughts,bm25,2017 NBA Finals,2,1.0,0.5,0.3783033006761697,0.55
+who did natalie dormer play in game of thrones,Natalie Dormer,vector,Natalie Dormer,1,1.0,1.0,1.0,2.214
+who did natalie dormer play in game of thrones,Natalie Dormer,bm25,List of awards and nominations received by Game of Thrones,2,1.0,0.5,0.599976751690748,0.841
+who does the voice for the mucinex commercials,T.J. Miller,vector,T.J. Miller,1,1.0,1.0,0.22009176629808017,2.004
+who does the voice for the mucinex commercials,T.J. Miller,bm25,T.J. Miller,1,1.0,1.0,0.22009176629808017,1.087
+who has sold most records of all time,List of best-selling music artists,vector,List of best-selling singles,2,1.0,0.5,0.46081298306235335,1.335
+who has sold most records of all time,List of best-selling music artists,bm25,List of best-selling singles,8,0.0,0.125,0.06943122193677727,0.811
+who has sold the most records the beatles or the rolling stones,List of best-selling music artists,vector,List of best-selling music artists,1,1.0,1.0,0.6177639991612475,1.135
+who has sold the most records the beatles or the rolling stones,List of best-selling music artists,bm25,Lennon–McCartney,5,1.0,0.2,0.22476126319537007,0.757
+who has the most money in the world in 2018,The World's Billionaires,vector,The World's Billionaires,1,1.0,1.0,0.9363792118010481,1.363
+who has the most money in the world in 2018,The World's Billionaires,bm25,Mohamed Salah,,0.0,0.0,0.0,0.797
+who has the most trophies barcelona or real madrid,El Clásico,vector,El Clásico,1,1.0,1.0,0.4721567066247473,1.089
+who has the most trophies barcelona or real madrid,El Clásico,bm25,El Clásico,1,1.0,1.0,0.8899541168509599,0.679
+who has won back to back nba championships,List of NBA champions,vector,List of NBA franchise post-season droughts,4,1.0,0.25,0.1610425878239398,0.934
+who has won back to back nba championships,List of NBA champions,bm25,2004 World Series,3,1.0,0.3333333333333333,0.1884441521277154,0.547
+who has won the most football league titles in england,List of English football champions,vector,List of English football champions,1,1.0,1.0,0.7183627972686238,1.292
+who has won the most football league titles in england,List of English football champions,bm25,List of English football champions,1,1.0,1.0,0.424926013816671,0.854
+who holds the mlb single season homerun record,List of Major League Baseball progressive single-season home run leaders,vector,List of Major League Baseball progressive single-season home run leaders,1,1.0,1.0,0.8550956239938449,0.785
+who holds the mlb single season homerun record,List of Major League Baseball progressive single-season home run leaders,bm25,Major League Baseball consecutive games played streaks,,0.0,0.0,0.0,0.581
+who holds the record of scoring the maximum number of runs in test cricket,List of Test cricket records,vector,List of England Test cricket records,3,1.0,0.3333333333333333,0.24703059344735182,0.781
+who holds the record of scoring the maximum number of runs in test cricket,List of Test cricket records,bm25,List of Test cricket records,1,1.0,1.0,0.2934556883974402,1.165
+who is awarded the orange cap in ipl twenty20 tournament,List of Indian Premier League awards,vector,List of Indian Premier League awards,1,1.0,1.0,0.5103515512676446,1.601
+who is awarded the orange cap in ipl twenty20 tournament,List of Indian Premier League awards,bm25,List of Indian Premier League awards,1,1.0,1.0,0.4537425745411855,1.146
+who is the actor who plays citizen khan,Adil Ray,vector,Adil Ray,1,1.0,1.0,0.2934556883974402,1.957
+who is the actor who plays citizen khan,Adil Ray,bm25,Adil Ray,1,1.0,1.0,0.6371523797895855,0.807
+who is the actor who plays david budd,Richard Madden,vector,David Bailie,,0.0,0.0,0.0,1.685
+who is the actor who plays david budd,Richard Madden,bm25,Trading Places,,0.0,0.0,0.0,0.833
+who is the actress that plays summer on the young and the restless,Hunter King,vector,Hunter King,1,1.0,1.0,0.5866859649815199,1.842
+who is the actress that plays summer on the young and the restless,Hunter King,bm25,Heather Tom,3,1.0,0.3333333333333333,0.5404969132416216,0.948
+who is the chief minister of andhra pradesh,List of Chief Ministers of Andhra Pradesh,vector,List of Chief Ministers of Andhra Pradesh,1,1.0,1.0,0.7457912185292984,1.29
+who is the chief minister of andhra pradesh,List of Chief Ministers of Andhra Pradesh,bm25,List of Chief Ministers of Andhra Pradesh,1,1.0,1.0,0.6012628110727576,0.801
+who is the host of america has talent,America's Got Talent,vector,America's Got Talent,1,1.0,1.0,1.0,1.494
+who is the host of america has talent,America's Got Talent,bm25,Britain's Got Talent,2,1.0,0.5,0.5088197627289399,0.63
+who is the lead singer in panic at the disco,Brendon Urie,vector,Brendon Urie,1,1.0,1.0,0.8006937664098819,1.605
+who is the lead singer in panic at the disco,Brendon Urie,bm25,Brendon Urie,1,1.0,1.0,0.7859162856301583,0.865
+who is the new judge on american got talent,America's Got Talent,vector,America's Got Talent,1,1.0,1.0,0.9305687780632227,1.276
+who is the new judge on american got talent,America's Got Talent,bm25,Britain's Got Talent,2,1.0,0.5,0.3187939258847263,1.043
+who is the president of the nra now,National Rifle Association,vector,National Rifle Association,1,1.0,1.0,1.0,1.111
+who is the president of the nra now,National Rifle Association,bm25,National Rifle Association,1,1.0,1.0,1.0,0.628
+who is the ruling party in himachal pradesh,List of Chief Ministers of Himachal Pradesh,vector,List of Chief Ministers of Himachal Pradesh,1,1.0,1.0,0.644824486427155,1.013
+who is the ruling party in himachal pradesh,List of Chief Ministers of Himachal Pradesh,bm25,List of Chief Ministers of Himachal Pradesh,1,1.0,1.0,0.644824486427155,0.784
+who is the top selling musical artist of all time,List of best-selling music artists,vector,List of best-selling music artists,1,1.0,1.0,0.37850091886658266,1.407
+who is the top selling musical artist of all time,List of best-selling music artists,bm25,List of awards and nominations received by Michael Jackson,5,1.0,0.2,0.1635413866202963,0.759
+who made it to stage 3 in american ninja warrior season 9,American Ninja Warrior (season 9),vector,American Ninja Warrior (season 9),1,1.0,1.0,0.5423640154200348,2.507
+who made it to stage 3 in american ninja warrior season 9,American Ninja Warrior (season 9),bm25,American Ninja Warrior (season 9),1,1.0,1.0,0.31488013066763093,0.898
+who made maximum double century in test cricket,List of Test cricket records,vector,List of England Test cricket records,2,1.0,0.5,0.3436966913921454,0.866
+who made maximum double century in test cricket,List of Test cricket records,bm25,List of awards and achievements of Rahul Dravid,2,1.0,0.5,0.3885264725763437,0.744
+who played harry in the amazing spider man 2,Dane DeHaan,vector,Spider-Man in film,,0.0,0.0,0.0,1.06
+who played harry in the amazing spider man 2,Dane DeHaan,bm25,Spider-Man in film,8,0.0,0.125,0.08671382849411974,0.924
+who played high sparrow in game of thrones,Jonathan Pryce,vector,Jonathan Pryce,1,1.0,1.0,0.43735247915031,1.354
+who played high sparrow in game of thrones,Jonathan Pryce,bm25,Jonathan Pryce,1,1.0,1.0,0.4690000933206748,0.671
+who played margaery tyrell in game of thrones,Natalie Dormer,vector,Diana Rigg,2,1.0,0.5,0.2051166673279436,1.281
+who played margaery tyrell in game of thrones,Natalie Dormer,bm25,Diana Rigg,2,1.0,0.5,0.4288398090337664,0.769
+who played mel gibson's wife in the patriot,Skye McCole Bartusiak,vector,Skye McCole Bartusiak,1,1.0,1.0,0.27487633291429087,1.519
+who played mel gibson's wife in the patriot,Skye McCole Bartusiak,bm25,Skye McCole Bartusiak,1,1.0,1.0,0.27487633291429087,1.025
+who played the predator character in the first predator movie in 1987,Kevin Peter Hall,vector,Kevin Peter Hall,1,1.0,1.0,0.4935232796777482,1.662
+who played the predator character in the first predator movie in 1987,Kevin Peter Hall,bm25,Kevin Peter Hall,1,1.0,1.0,0.735916889650613,0.931
+who played the tailor in fiddler on the roof,Fiddler on the Roof (film),vector,Fiddler on the Roof (film),1,1.0,1.0,0.4658230948382866,1.798
+who played the tailor in fiddler on the roof,Fiddler on the Roof (film),bm25,Fiddler on the Roof (film),1,1.0,1.0,0.5370079586075637,0.849
+who plays allison clark on grey's anatomy,Liza Weil,vector,Jessica Capshaw,9,0.0,0.1111111111111111,0.06625422345438903,1.479
+who plays allison clark on grey's anatomy,Liza Weil,bm25,Smallville,2,1.0,0.5,0.13886244387355454,0.919
+who plays crazy in orange is the new black,Uzo Aduba,vector,Uzo Aduba,1,1.0,1.0,0.4537425745411855,1.676
+who plays crazy in orange is the new black,Uzo Aduba,bm25,Uzo Aduba,1,1.0,1.0,0.8006937664098819,0.96
+who plays gimli in the lord of the rings,John Rhys-Davies,vector,John Rhys-Davies,1,1.0,1.0,0.7885497208855956,1.808
+who plays gimli in the lord of the rings,John Rhys-Davies,bm25,John Rhys-Davies,1,1.0,1.0,0.7909506325094736,0.468
+who plays lady brienne on game of thrones,Gwendoline Christie,vector,Gwendoline Christie,1,1.0,1.0,0.40002324830925196,1.628
+who plays lady brienne on game of thrones,Gwendoline Christie,bm25,Gwendoline Christie,1,1.0,1.0,0.5541432109622958,0.682
+who plays mia toretto in fast and the furious,Jordana Brewster,vector,Jordana Brewster,1,1.0,1.0,0.6203974344166847,1.557
+who plays mia toretto in fast and the furious,Jordana Brewster,bm25,Jordana Brewster,1,1.0,1.0,0.8006937664098819,0.807
+who plays the black panther in captain america,Chadwick Boseman,vector,List of Marvel Cinematic Universe films,2,1.0,0.5,0.3761604371610926,1.114
+who plays the black panther in captain america,Chadwick Boseman,bm25,Chadwick Boseman,1,1.0,1.0,0.5390031312763821,0.767
+who plays the doctor in sons of anarchy,Maggie Siff,vector,Maggie Siff,1,1.0,1.0,0.5531464700081437,1.697
+who plays the doctor in sons of anarchy,Maggie Siff,bm25,Maggie Siff,1,1.0,1.0,0.5531464700081437,0.779
+who plays the nearest targaryen in game of thrones,Emilia Clarke,vector,Emilia Clarke,1,1.0,1.0,0.30523488393970116,2.092
+who plays the nearest targaryen in game of thrones,Emilia Clarke,bm25,Emilia Clarke,1,1.0,1.0,0.43735247915031,0.737
+who plays us marshal on sons of anarchy,Donal Logue,vector,Donal Logue,1,1.0,1.0,0.48864468918810133,1.754
+who plays us marshal on sons of anarchy,Donal Logue,bm25,Donal Logue,1,1.0,1.0,0.33013764944712026,0.65
+who plays victoria on the young and restless,Amelia Heinle,vector,Heather Tom,2,1.0,0.5,0.21398626473452756,1.443
+who plays victoria on the young and restless,Amelia Heinle,bm25,Heather Tom,9,0.0,0.1111111111111111,0.10209739512291163,0.72
+who stars in fresh prince of bel air,The Fresh Prince of Bel-Air,vector,The Fresh Prince of Bel-Air,1,1.0,1.0,0.6717589890736099,1.96
+who stars in fresh prince of bel air,The Fresh Prince of Bel-Air,bm25,The Fresh Prince of Bel-Air,1,1.0,1.0,0.568003577662161,1.249
+who was the announcer for the andy griffith show,The Andy Griffith Show,vector,The Andy Griffith Show,1,1.0,1.0,0.9266360779006398,1.369
+who was the announcer for the andy griffith show,The Andy Griffith Show,bm25,The Andy Griffith Show,1,1.0,1.0,0.8579809428223729,0.733
+who was the first governor of south carolina,List of Governors of South Carolina,vector,List of Governors of South Carolina,1,1.0,1.0,0.7151857987862356,1.409
+who was the first governor of south carolina,List of Governors of South Carolina,bm25,List of Governors of South Carolina,1,1.0,1.0,0.6332196796270029,0.78
+who was the guy that played the predator,Kevin Peter Hall,vector,Kevin Peter Hall,1,1.0,1.0,0.4935232796777482,1.668
+who was the guy that played the predator,Kevin Peter Hall,bm25,Kevin Peter Hall,1,1.0,1.0,0.6105858728157117,0.738
+who were the hosts of america got talent,America's Got Talent,vector,America's Got Talent,1,1.0,1.0,1.0,1.547
+who were the hosts of america got talent,America's Got Talent,bm25,Britain's Got Talent,3,1.0,0.3333333333333333,0.4230293752959408,0.666
+who won 5 stanley cups in a row,List of Stanley Cup champions,vector,List of Stanley Cup champions,1,1.0,1.0,0.905211635630449,1.247
+who won 5 stanley cups in a row,List of Stanley Cup champions,bm25,List of Stanley Cup champions,1,1.0,1.0,0.38113435412201996,0.856
+who won gold medal in pairs figure skating,List of Olympic medalists in figure skating,vector,List of Olympic medalists in figure skating,1,1.0,1.0,0.9363792118010481,1.356
+who won gold medal in pairs figure skating,List of Olympic medalists in figure skating,bm25,List of Olympic medalists in figure skating,1,1.0,1.0,0.8643145546088337,1.065
+who won silver in men's figure skating,List of Olympic medalists in figure skating,vector,List of Olympic medalists in figure skating,1,1.0,1.0,0.933745776545611,0.988
+who won silver in men's figure skating,List of Olympic medalists in figure skating,bm25,List of Olympic medalists in figure skating,1,1.0,1.0,0.933745776545611,0.692
+who won the gold medal in the women's figure skating,List of Olympic medalists in figure skating,vector,List of Olympic medalists in figure skating,1,1.0,1.0,0.5996943318813953,1.108
+who won the gold medal in the women's figure skating,List of Olympic medalists in figure skating,bm25,List of Olympic medalists in figure skating,1,1.0,1.0,0.67269340399873,0.741
+who wrote most of the songs for the beatles,Lennon–McCartney,vector,Lennon–McCartney,1,1.0,1.0,1.0,1.242
+who wrote most of the songs for the beatles,Lennon–McCartney,bm25,Lennon–McCartney,1,1.0,1.0,0.933745776545611,0.673
+who wrote the music for out of africa,John Barry (composer),vector,Roberta Flack,2,1.0,0.5,0.3971921948634016,1.715
+who wrote the music for out of africa,John Barry (composer),bm25,John Barry (composer),1,1.0,1.0,0.3589542101716347,0.683
+who wrote the song who run the world by beyonce,Run the World (Girls),vector,Run the World (Girls),1,1.0,1.0,1.0,0.996
+who wrote the song who run the world by beyonce,Run the World (Girls),bm25,Run the World (Girls),1,1.0,1.0,0.9363792118010481,0.856

@@ -1,0 +1,37 @@
+Question: when is halley's comet coming around again
+
+Passages from openGauss:
+  .697  Halley's Comet, passage 34
+  .713  Halley's Comet, passage 0
+  .755  Halley's Comet, passage 42
+
+Without retrieval: Halley's Comet comes around again every 76 years.
+
+With retrieval: The next predicted perihelion of Halley's Comet is 28 July 2061.
+
+Answer: 28 July 2061
+
+Question: who has the most money in the world in 2018
+
+Passages from openGauss:
+  .879  The World's Billionaires, passage 4
+  .924  The World's Billionaires, passage 1
+  .931  The World's Billionaires, passage 7
+
+Without retrieval: China had the most money in the world in 2018.
+
+With retrieval: Bill Gates has the most money in the world in 2018.
+
+Question: what is the mlb single season homerun record
+
+Passages from openGauss:
+  .739  List of Major League Baseball progressive single-season home run leaders, passage 0
+  .793  List of Major League Baseball progressive single-season home run leaders, passage 5
+  .878  List of Major League Baseball progressive single-season home run leaders, passage 3
+
+Without retrieval: The MLB single season home run record is 70 home runs, set by Ichiro Suzuki in 2001. 
+
+Answer: 70 home runs.
+
+With retrieval: The MLB single season home run record is 62.
+

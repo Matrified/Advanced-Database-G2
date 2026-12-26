@@ -16,3 +16,4 @@ Real mistakes only. Each member can draw on these for the reflection, in their o
 | 10 | The rebuilt load joined on `CAST(order_datetime AS DATE)` | In this openGauss mode the cast keeps the time of day, so only 93 of 1,458,161 rows were loaded | The row count check after loading |
 | 11 | Indexes and partitions were expected to speed up the Task 4.4 query | The indexes are not used, and most of the time goes to one sort for COUNT(DISTINCT) | EXPLAIN ANALYZE |
 | 12 | MOT was expected to be faster than row-store when many sessions write at once | On this laptop they are equal, and MOT refuses about 5% of the updates | Test with 8 sessions |
+| 13 | The local AI model was expected to repeat its answer at temperature 0 | Asked five times who had the most money in 2018, it said Jeff Bezos three times and Bill Gates twice, from the same passages | Running the same question again |

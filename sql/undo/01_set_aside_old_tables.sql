@@ -35,3 +35,9 @@ ALTER FOREIGN TABLE fact_order_line_mot RENAME TO old_fact_order_line_mot;
 ALTER INDEX etl_reject_log_pkey  RENAME TO old_etl_reject_log_pkey;
 ALTER INDEX etl_fix_log_pkey     RENAME TO old_etl_fix_log_pkey;
 ALTER INDEX order_audit_log_pkey RENAME TO old_order_audit_log_pkey;
+
+-- The passages were loaded again with the new scripts.
+ALTER TABLE rag_documents RENAME TO old_rag_documents;
+ALTER INDEX rag_documents_pkey RENAME TO old_rag_documents_pkey;
+ALTER INDEX idx_rag_bm25 RENAME TO old_idx_rag_bm25;
+ALTER INDEX idx_rag_embedding_hnsw RENAME TO old_idx_rag_embedding_hnsw;

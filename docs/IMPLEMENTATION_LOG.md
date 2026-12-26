@@ -36,3 +36,11 @@ The log of the earlier work is in `backup_2026-12-26/docs/IMPLEMENTATION_LOG.md`
 - The user-defined function now measures repeat buyers instead of units sold.
 - The database time zone was set to Asia/Kuala_Lumpur, so screenshots show the local time.
 - Task 4.8 and Task 5 timed again: `logs/times_storage.csv`, `logs/times_task5.csv`.
+
+## Diagrams and Task 6 — 2026-12-26
+
+- draw.io 33.0.9 installed with winget. Four diagrams drawn in `diagrams/`, exported with `scripts/export_diagrams.sh`.
+- 17,628 passages embedded and loaded again. Every embedding has length 1.0000, so L2 and cosine give the same order.
+- 100 questions scored again, with the same result as before: `logs/rag_evaluation.out`.
+- The Task 6 scripts now run SQL through the container, so they need no password.
+- Timings are about three times slower while the AI model is in memory. Take timing screenshots with the model unloaded.

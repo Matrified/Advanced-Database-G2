@@ -2,6 +2,10 @@
 -- from the raw files with scripts/etl/build_all.sh.
 DROP VIEW IF EXISTS vw_monthly_category_revenue;
 DROP FOREIGN TABLE IF EXISTS fact_order_line_mot;
+DROP FOREIGN TABLE IF EXISTS stock_mot;
+DROP TABLE IF EXISTS stock_row;
+DROP TABLE IF EXISTS stock_col;
+DROP TABLE IF EXISTS rag_documents;
 DROP TABLE IF EXISTS stg_order_raw;
 DROP TABLE IF EXISTS stg_user;
 DROP TABLE IF EXISTS stg_order;
@@ -59,5 +63,11 @@ ALTER FOREIGN TABLE old_fact_order_line_mot RENAME TO fact_order_line_mot;
 ALTER INDEX old_etl_reject_log_pkey RENAME TO etl_reject_log_pkey;
 ALTER INDEX old_etl_fix_log_pkey RENAME TO etl_fix_log_pkey;
 ALTER INDEX old_order_audit_log_pkey RENAME TO order_audit_log_pkey;
+ALTER TABLE old_rag_documents RENAME TO rag_documents;
+ALTER INDEX old_rag_documents_pkey RENAME TO rag_documents_pkey;
+ALTER INDEX old_idx_rag_bm25 RENAME TO idx_rag_bm25;
+ALTER INDEX old_idx_rag_embedding_hnsw RENAME TO idx_rag_embedding_hnsw;
 
+DROP FUNCTION IF EXISTS fn_repeat_buyer_level(INT);
+ALTER DATABASE cit6234 RESET timezone;
 DROP SCHEMA old_version;
